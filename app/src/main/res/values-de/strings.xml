@@ -1473,7 +1473,7 @@
     <string name="enh_checksum_sub">SHA256SUMS-Einträge prüfen</string>
     <string name="enh_checksum_hint">SHA256SUMS einfügen</string>
     <string name="enh_touring_title">Tour und Widget</string>
-    <string name="enh_touring_sub">Höhe, Kompass, GPX, Widget &amp; Pod</string>
+    <string name="enh_touring_sub">Höhe, Kompass, GPX, Widget und Pod</string>
     <string name="enh_touring_note">Rein lokale Telemetrie ohne Cloud-Upload.</string>
     <string name="enh_automation_title">Automatisierung</string>
     <string name="enh_automation_sub">Tasker-/MacroDroid-Aktionen</string>

@@ -120,7 +120,11 @@ fun MainScreen(
                     BridgeCard(
                         headlineText(p), rememberSub(p, state), androidAutoSide(state), dashSide(state),
                         on = p.phase != Phase.STOPPED, elapsed = elapsed, onToggle = onToggle, withButton = false,
-                        aaOverlay = { if (PodLook.serverBadgeShown(p)) ServerBadge(state.server.networkOn, extras.onOpenServer, Modifier.align(Alignment.TopEnd)) },
+                        aaOverlay = {
+                            if (PodLook.serverBadgeShown(p)) {
+                                ServerBadge(state.server.networkOn, extras.onOpenServer, Modifier.align(Alignment.TopEnd))
+                            }
+                        },
                         stopping = p.stopping,
                     )
                     ModeButtons(p, state.lockModeOn, extras, PodLook.podSide(p, state.podInUse))

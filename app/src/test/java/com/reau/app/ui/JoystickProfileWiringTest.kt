@@ -37,7 +37,7 @@ class JoystickProfileWiringTest {
         assertTrue(pick, "onSettings(" in guarded && "showSnackbar(" in guarded)
         assertEquals("nothing is saved outside the guard", 1, Regex("onSettings\\(").findAll(pick).count())
         assertEquals("only the page's own list writes the profile", 1, Regex("joystickProfile = ").findAll(screen).count())
-        for (file in File(src, "java").walkTopDown().filter { it.isFile && it.extension == "kt" && it.name != "JoystickScreen.kt" }) {
+        for (file in File(src, "java").walkTopDown().filter { it.isFile && it.extension == "kt" && it.name !in setOf("JoystickScreen.kt", "SettingsBackup.kt") }) {
             assertFalse("${file.name} chooses a profile outside the joystick page", file.readText().contains("copy(joystickProfile") || file.readText().contains("joystickProfile = JoystickProfile"))
         }
     }

@@ -46,4 +46,5 @@ jobs:
         run: ./gradlew :app:testDebugUnitTest --stacktrace
 
       - name: Run Detekt
+        if: ${{ !cancelled() }}
         run: ./gradlew :app:detekt --stacktrace
