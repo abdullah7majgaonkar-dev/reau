@@ -79,6 +79,7 @@ object SettingsBackup {
             "updateNotice" to settings.updateNotice,
             "strongerVideo" to settings.strongerVideo,
             "containBigFrames" to settings.containBigFrames,
+            "accentColor" to settings.accentColor.name,
             "navFit" to encodeFit(settings.navFit),
             "menuFit" to settings.menuFit?.let(::encodeFit),
         )
@@ -179,6 +180,7 @@ object SettingsBackup {
         "updateNotice" -> raw?.toBooleanStrictOrNull()?.let { s.copy(updateNotice = it) }
         "strongerVideo" -> raw?.toBooleanStrictOrNull()?.let { s.copy(strongerVideo = it) }
         "containBigFrames" -> raw?.toBooleanStrictOrNull()?.let { s.copy(containBigFrames = it) }
+        "accentColor" -> enumOrNull<AppAccentColor>(raw)?.let { s.copy(accentColor = it) }
         "navFit" -> raw?.let(::decodeFit)?.let { s.copy(navFit = it) }
         "menuFit" -> s.copy(menuFit = raw?.let(::decodeFit))
         else -> null

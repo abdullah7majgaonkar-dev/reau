@@ -1427,7 +1427,7 @@
     <string name="rider_name_hint">Name eingeben</string>
     <string name="rider_name_sub">Nur lokal auf diesem Handy gespeichert</string>
     <string name="welcome_rider_title">Fahrer begrüßen</string>
-    <string name="welcome_rider_sub">Begrüßung auf dem Startbildschirm zeigen</string>
+    <string name="welcome_rider_sub">Persönliche Begrüßung in der App und beim Verbinden auf dem Motorrad-Display anzeigen</string>
     <string name="welcome_rider_morning">Guten Morgen, Fahrer</string>
     <string name="welcome_rider_morning_named">Guten Morgen, %1$s</string>
     <string name="welcome_rider_afternoon">Guten Tag, Fahrer</string>
@@ -1495,4 +1495,15 @@
     <string name="joystick_swap_sides">L/R tauschen</string>
     <string name="widget_start">Start</string>
     <string name="widget_stop">Stopp</string>
+    <string name="accent_color_title">App-Farbe</string>
+    <string name="accent_color_sub">Akzentfarbe für Tasten, Schalter und Hervorhebungen wählen</string>
+    <string name="accent_gold">Aurum-Gold (Standard)</string>
+    <string name="accent_blue">Königsblau</string>
+    <string name="accent_emerald">Smaragd</string>
+    <string name="accent_crimson">Karmesinrot</string>
+    <string name="accent_copper">Kupfer</string>
+    <string name="accent_teal">Gletscher-Türkis</string>
+    <string name="accent_violet">Violett</string>
+    <string name="bike_welcome_named">Willkommen, %1$s</string>
+    <string name="bike_welcome_default">Willkommen, Fahrer</string>
 </resources>

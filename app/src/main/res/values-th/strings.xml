@@ -1403,7 +1403,7 @@
     <string name="rider_name_hint">กรอกชื่อของคุณ</string>
     <string name="rider_name_sub">เก็บไว้ในเครื่องนี้เท่านั้น</string>
     <string name="welcome_rider_title">ต้อนรับผู้ขับขี่</string>
-    <string name="welcome_rider_sub">แสดงคำทักทายบนหน้าจอหลัก</string>
+    <string name="welcome_rider_sub">แสดงข้อความต้อนรับในแอปและบนหน้าจอรถเมื่อเชื่อมต่อ</string>
     <string name="welcome_rider_morning">สวัสดีตอนเช้า</string>
     <string name="welcome_rider_morning_named">สวัสดีตอนเช้า %1$s</string>
     <string name="welcome_rider_afternoon">สวัสดีตอนบ่าย</string>
@@ -1471,4 +1471,15 @@
     <string name="joystick_swap_sides">สลับซ้าย/ขวา</string>
     <string name="widget_start">เริ่ม</string>
     <string name="widget_stop">หยุด</string>
+    <string name="accent_color_title">สีของแอป</string>
+    <string name="accent_color_sub">เลือกสีหลักสำหรับปุ่ม สวิตช์ และไฮไลต์</string>
+    <string name="accent_gold">ทอง Aurum (ค่าเริ่มต้น)</string>
+    <string name="accent_blue">น้ำเงินรอยัล</string>
+    <string name="accent_emerald">มรกต</string>
+    <string name="accent_crimson">แดงคริมสัน</string>
+    <string name="accent_copper">ทองแดง</string>
+    <string name="accent_teal">เขียวอมฟ้า</string>
+    <string name="accent_violet">ม่วง</string>
+    <string name="bike_welcome_named">ยินดีต้อนรับ %1$s</string>
+    <string name="bike_welcome_default">ยินดีต้อนรับ ไรเดอร์</string>
 </resources>

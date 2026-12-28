@@ -1503,7 +1503,7 @@
     <string name="rider_name_hint">Enter your name</string>
     <string name="rider_name_sub">Stored only on this phone for your greeting</string>
     <string name="welcome_rider_title">Welcome rider</string>
-    <string name="welcome_rider_sub">Show a personalized greeting on the home screen</string>
+    <string name="welcome_rider_sub">Show a personalized greeting on the app and on the bike display when connected</string>
     <string name="welcome_rider_morning">Good morning, rider</string>
     <string name="welcome_rider_morning_named">Good morning, %1$s</string>
     <string name="welcome_rider_afternoon">Good afternoon, rider</string>
@@ -1571,4 +1571,15 @@
     <string name="joystick_swap_sides">Swap L/R</string>
     <string name="widget_start">Start</string>
     <string name="widget_stop">Stop</string>
+    <string name="accent_color_title">App color</string>
+    <string name="accent_color_sub">Choose the accent color used across buttons, switches, and highlights</string>
+    <string name="accent_gold">Aurum Gold (default)</string>
+    <string name="accent_blue">Royal Blue</string>
+    <string name="accent_emerald">Emerald</string>
+    <string name="accent_crimson">Crimson</string>
+    <string name="accent_copper">Copper</string>
+    <string name="accent_teal">Glacier Teal</string>
+    <string name="accent_violet">Violet</string>
+    <string name="bike_welcome_named">Welcome %1$s</string>
+    <string name="bike_welcome_default">Welcome, Rider</string>
 </resources>

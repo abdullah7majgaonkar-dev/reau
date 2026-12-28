@@ -464,17 +464,17 @@ internal class LiveSides(
     // The bike's speed for the stream's log, from Android Auto's route.
     private val navSpeed = com.reau.app.stream.NavSpeed()
 
-    // What the one badge on the dash's video may say: the picture is stuck (watchAppVideo) or Android Auto is gone (watchWaiting). Waiting wins.
+    // What the one badge on the dash's video may say: Android Auto gone (watchWaiting), picture stuck (watchAppVideo), or temporary rider welcome on connect.
     @Volatile private var badgeStale = false
     @Volatile private var badgeWaiting = false
+    @Volatile private var badgeWelcome: String? = null
+    private var welcomeJob: kotlinx.coroutines.Job? = null
 
-    private fun showBadge() {
-        val text = when {
-            badgeWaiting -> appContext.getString(R.string.waiting_badge)
-            badgeStale -> appContext.getString(R.string.stale_badge)
-            else -> null
-        }
-        compositor.setStaleBadge(text, leavesWithPicture = badgeWaiting)
+    private fun showBadge(redrawNow: Boolean = false) {
+        val waiting = if (badgeWaiting) appContext.getString(R.string.waiting_badge) else null
+        val stale = if (badgeStale) appContext.getString(R.string.stale_badge) else null
+        val text = com.reau.app.video.WelcomeBadge.selectBadge(waiting, stale, badgeWelcome)
+        compositor.setStaleBadge(text, leavesWithPicture = badgeWaiting, redraw = redrawNow)
     }
 
     // The distances to the dash in miles and feet or in metres: what the dash says it is set to, else the country of the phone's own locales (not the app's language); said in the log when it changes.
@@ -822,6 +822,42 @@ internal class LiveSides(
             if (setup.settings != null) MainThreadWatch.begin()
         }
         scope.launch { ProjectionMachine.dashLinks(session.state).collect { report(ProjectionEvent.DashChanged(it)) } }
+        if (started) {
+            scope.launch {
+                var wasStreaming = false
+                session.state.collect { state ->
+                    val streaming = state == com.reau.app.dash.DashState.STREAMING
+                    if (streaming && !wasStreaming) {
+                        val settingsNow = tuned
+                        if (settingsNow?.welcomeRider == true) {
+                            val text = com.reau.app.video.WelcomeBadge.format(
+                                settingsNow.riderName,
+                                namedFormat = { appContext.getString(R.string.bike_welcome_named, it) },
+                                fallback = appContext.getString(R.string.bike_welcome_default),
+                            )
+                            welcomeJob?.cancel()
+                            badgeWelcome = text
+                            showBadge(redrawNow = true)
+                            RideDiagnostics.log("dash", "showing welcome badge on display")
+                            welcomeJob = scope.launch {
+                                delay(com.reau.app.video.WelcomeBadge.SHOW_MS)
+                                badgeWelcome = null
+                                showBadge(redrawNow = true)
+                                RideDiagnostics.log("dash", "welcome badge cleared")
+                            }
+                        }
+                    } else if (!streaming && wasStreaming) {
+                        welcomeJob?.cancel()
+                        welcomeJob = null
+                        if (badgeWelcome != null) {
+                            badgeWelcome = null
+                            showBadge(redrawNow = true)
+                        }
+                    }
+                    wasStreaming = streaming
+                }
+            }
+        }
         session.tellFailures(scope) { report(ProjectionEvent.DashChanged(it)) }
         // The rider's exit from the navigation on the dash stops the video, and a new guidance starts it again.
         session.onProjectionPaused = ::projectionPaused

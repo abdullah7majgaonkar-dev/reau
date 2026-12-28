@@ -1422,7 +1422,7 @@
     <string name="rider_name_hint">Masukkan nama Anda</string>
     <string name="rider_name_sub">Disimpan hanya di ponsel ini</string>
     <string name="welcome_rider_title">Sapa pengendara</string>
-    <string name="welcome_rider_sub">Tampilkan sapaan di layar utama</string>
+    <string name="welcome_rider_sub">Tampilkan sapaan pribadi di aplikasi dan di layar motor saat terhubung</string>
     <string name="welcome_rider_morning">Selamat pagi, pengendara</string>
     <string name="welcome_rider_morning_named">Selamat pagi, %1$s</string>
     <string name="welcome_rider_afternoon">Selamat siang, pengendara</string>
@@ -1490,4 +1490,15 @@
     <string name="joystick_swap_sides">Tukar Ki/Ka</string>
     <string name="widget_start">Mulai</string>
     <string name="widget_stop">Hentikan</string>
+    <string name="accent_color_title">Warna aplikasi</string>
+    <string name="accent_color_sub">Pilih warna aksen untuk tombol, sakelar, dan sorotan</string>
+    <string name="accent_gold">Emas Aurum (bawaan)</string>
+    <string name="accent_blue">Biru Royal</string>
+    <string name="accent_emerald">Zamrud</string>
+    <string name="accent_crimson">Merah Tua</string>
+    <string name="accent_copper">Tembaga</string>
+    <string name="accent_teal">Biru Tosca</string>
+    <string name="accent_violet">Ungu</string>
+    <string name="bike_welcome_named">Selamat datang, %1$s</string>
+    <string name="bike_welcome_default">Selamat datang, pengendara</string>
 </resources>

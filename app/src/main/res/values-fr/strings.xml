@@ -1432,7 +1432,7 @@
     <string name="rider_name_hint">Entrez votre nom</string>
     <string name="rider_name_sub">Enregistré uniquement sur ce téléphone</string>
     <string name="welcome_rider_title">Accueillir le pilote</string>
-    <string name="welcome_rider_sub">Afficher un accueil sur l\'écran principal</string>
+    <string name="welcome_rider_sub">Afficher un message d\'accueil dans l\'application et sur l\'écran de la moto à la connexion</string>
     <string name="welcome_rider_morning">Bonjour, pilote</string>
     <string name="welcome_rider_morning_named">Bonjour, %1$s</string>
     <string name="welcome_rider_afternoon">Bon après-midi, pilote</string>
@@ -1500,4 +1500,15 @@
     <string name="joystick_swap_sides">Inverser G/D</string>
     <string name="widget_start">Démarrer</string>
     <string name="widget_stop">Arrêter</string>
+    <string name="accent_color_title">Couleur de l\'application</string>
+    <string name="accent_color_sub">Choisissez la couleur d\'accent pour les boutons, interrupteurs et repères</string>
+    <string name="accent_gold">Or Aurum (par défaut)</string>
+    <string name="accent_blue">Bleu Royal</string>
+    <string name="accent_emerald">Émeraude</string>
+    <string name="accent_crimson">Cramoisi</string>
+    <string name="accent_copper">Cuivre</string>
+    <string name="accent_teal">Turquoise</string>
+    <string name="accent_violet">Violet</string>
+    <string name="bike_welcome_named">Bienvenue, %1$s</string>
+    <string name="bike_welcome_default">Bienvenue, pilote</string>
 </resources>

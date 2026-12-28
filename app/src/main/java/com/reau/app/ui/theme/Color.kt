@@ -99,4 +99,51 @@ val REauStatusLight = REauStatusColors(
     rainText = ChuvaTextoNoClaro, rainChip = ChuvaFundoNoClaro,
 )
 
+fun darkSchemeFor(accent: com.reau.app.settings.AppAccentColor) = if (accent == com.reau.app.settings.AppAccentColor.GOLD) {
+    REauDark
+} else {
+    val primary = Color(accent.primaryArgb)
+    val soft = Color(accent.softArgb)
+    darkColorScheme(
+        primary = primary, onPrimary = Grafite,
+        primaryContainer = Color(accent.darkContainerArgb), onPrimaryContainer = primary,
+        secondary = soft, onSecondary = Grafite,
+        background = Grafite, onBackground = Marfim,
+        surface = Grafite, onSurface = Marfim,
+        surfaceVariant = Carvao, onSurfaceVariant = soft,
+        surfaceContainerLowest = Grafite, surfaceContainerLow = Carvao,
+        surfaceContainer = Carvao, surfaceContainerHigh = Carvao, surfaceContainerHighest = Carvao,
+        outline = soft, outlineVariant = Color(accent.darkOutlineVariantArgb),
+        error = ErroTextoNoEscuro, onError = Grafite,
+        inverseSurface = Marfim, inverseOnSurface = Grafite, inversePrimary = primary,
+    )
+}
+
+fun lightSchemeFor(accent: com.reau.app.settings.AppAccentColor) = if (accent == com.reau.app.settings.AppAccentColor.GOLD) {
+    REauLight
+} else {
+    val primary = Color(accent.primaryArgb)
+    val soft = Color(accent.softArgb)
+    lightColorScheme(
+        primary = primary, onPrimary = Grafite,
+        primaryContainer = Color(accent.lightContainerArgb), onPrimaryContainer = Grafite,
+        secondary = soft, onSecondary = Grafite,
+        background = Marfim, onBackground = Grafite,
+        surface = Marfim, onSurface = Grafite,
+        surfaceVariant = Marfim, onSurfaceVariant = Grafite62SobreMarfim,
+        surfaceContainerLowest = Marfim, surfaceContainerLow = Marfim,
+        surfaceContainer = Marfim, surfaceContainerHigh = Marfim,
+        surfaceContainerHighest = Carvao,
+        outline = soft, outlineVariant = soft,
+        error = ErroTextoNoClaro, onError = Marfim,
+        inverseSurface = Carvao, inverseOnSurface = Marfim, inversePrimary = primary,
+    )
+}
+
+fun statusColorsFor(dark: Boolean, accent: com.reau.app.settings.AppAccentColor): REauStatusColors = when {
+    !dark -> REauStatusLight
+    accent == com.reau.app.settings.AppAccentColor.GOLD -> REauStatusDark
+    else -> REauStatusColors(idle = Color(accent.softArgb))
+}
+
 val LocalREauStatus = staticCompositionLocalOf { REauStatusDark }

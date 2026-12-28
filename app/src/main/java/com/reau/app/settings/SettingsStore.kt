@@ -385,6 +385,7 @@ class SettingsStore(
             updateNotice = prefs.getBoolean(KEY_UPDATE_NOTICE, defaults.updateNotice),
             riderName = RiderGreeting.sanitizeName(prefs.getString(KEY_RIDER_NAME, defaults.riderName)),
             welcomeRider = prefs.getBoolean(KEY_WELCOME_RIDER, defaults.welcomeRider),
+            accentColor = AppAccentColor.fromStorage(prefs.getString(KEY_ACCENT_COLOR, defaults.accentColor.name)),
         ).sanitized(debugBuild)
     }
 
@@ -539,6 +540,7 @@ class SettingsStore(
             putBoolean(KEY_UPDATE_NOTICE, s.updateNotice)
             putString(KEY_RIDER_NAME, s.riderName)
             putBoolean(KEY_WELCOME_RIDER, s.welcomeRider)
+            putString(KEY_ACCENT_COLOR, s.accentColor.name)
         }
     }
 
@@ -691,6 +693,7 @@ class SettingsStore(
         private const val KEY_UPDATE_NOTICE = "update_notice"
         private const val KEY_RIDER_NAME = "rider_name"
         private const val KEY_WELCOME_RIDER = "welcome_rider"
+        private const val KEY_ACCENT_COLOR = "accent_color"
         private const val KEY_RESUME_AFTER_KILL = "resume_after_kill"
         private const val KEY_QUIET_REACTION = "quiet_reaction"
         private const val KEY_STRONGER_VIDEO = "stronger_video"

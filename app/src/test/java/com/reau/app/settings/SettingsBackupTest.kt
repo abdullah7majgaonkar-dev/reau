@@ -23,6 +23,7 @@ class SettingsBackupTest {
             infoRing = false,
             tripperPod = true,
             podDistanceUnit = PodDistanceUnit.MILES,
+            accentColor = AppAccentColor.EMERALD,
             navFit = FitParams(Fit.CROP, 70, 50, 40, 2, -2, 105),
             menuFit = FitParams(Fit.WHOLE_VISIBLE, 90, null, null, 0, 0, 100),
         )
@@ -42,6 +43,7 @@ class SettingsBackupTest {
         assertEquals(original.infoRing, ok.settings.infoRing)
         assertEquals(original.tripperPod, ok.settings.tripperPod)
         assertEquals(original.podDistanceUnit, ok.settings.podDistanceUnit)
+        assertEquals(original.accentColor, ok.settings.accentColor)
     }
 
     @Test

@@ -1416,7 +1416,7 @@
     <string name="rider_name_hint">अपना नाम दर्ज करें</string>
     <string name="rider_name_sub">बधाई के लिए केवल इस फ़ोन पर सहेजा जाता है</string>
     <string name="welcome_rider_title">राइडर का स्वागत करें</string>
-    <string name="welcome_rider_sub">होम स्क्रीन पर स्वागत संदेश दिखाएँ</string>
+    <string name="welcome_rider_sub">कनेक्ट होने पर ऐप और बाइक की डिस्प्ले पर व्यक्तिगत स्वागत दिखाएँ</string>
     <string name="welcome_rider_morning">सुप्रभात, राइडर</string>
     <string name="welcome_rider_morning_named">सुप्रभात, %1$s</string>
     <string name="welcome_rider_afternoon">नमस्ते, राइडर</string>
@@ -1484,4 +1484,15 @@
     <string name="joystick_swap_sides">बायाँ/दायाँ बदलें</string>
     <string name="widget_start">शुरू करें</string>
     <string name="widget_stop">रोकें</string>
+    <string name="accent_color_title">ऐप का रंग</string>
+    <string name="accent_color_sub">बटन, स्विच और हाइलाइट के लिए मुख्य रंग चुनें</string>
+    <string name="accent_gold">ऑरम गोल्ड (डिफ़ॉल्ट)</string>
+    <string name="accent_blue">रॉयल ब्लू</string>
+    <string name="accent_emerald">एमराल्ड</string>
+    <string name="accent_crimson">क्रिमसन</string>
+    <string name="accent_copper">कॉपर</string>
+    <string name="accent_teal">ग्लेशियर टील</string>
+    <string name="accent_violet">वॉयलेट</string>
+    <string name="bike_welcome_named">स्वागत है %1$s</string>
+    <string name="bike_welcome_default">स्वागत है, राइडर</string>
 </resources>

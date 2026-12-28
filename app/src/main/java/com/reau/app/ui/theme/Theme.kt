@@ -23,10 +23,17 @@ object REauSpace { val xs = 4.dp; val s = 8.dp; val m = 12.dp; val l = 16.dp; va
  * Aurum, dark first. The app passes [dark] from the rider's "Tema" ([LocalREauNight]); without it, the system's.
  */
 @Composable
-fun REauTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalREauStatus provides if (dark) REauStatusDark else REauStatusLight, LocalREauDark provides dark) {
+fun REauTheme(
+    dark: Boolean = isSystemInDarkTheme(),
+    accent: com.reau.app.settings.AppAccentColor = LocalREauAccent.current,
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(
+        LocalREauStatus provides statusColorsFor(dark, accent),
+        LocalREauDark provides dark,
+    ) {
         MaterialTheme(
-            colorScheme = if (dark) REauDark else REauLight,
+            colorScheme = if (dark) darkSchemeFor(accent) else lightSchemeFor(accent),
             typography = REauTypography,
             shapes = REauShapes,
             content = content,
@@ -39,3 +46,6 @@ val LocalREauDark = staticCompositionLocalOf { true }
 
 /** Whether it is night for the app's theme (the rider's "Tema", by the sun or fixed): dark at night. Dark by default. */
 val LocalREauNight = staticCompositionLocalOf { true }
+
+/** The rider's chosen app accent palette; Aurum gold by default. */
+val LocalREauAccent = staticCompositionLocalOf { com.reau.app.settings.AppAccentColor.DEFAULT }

@@ -397,6 +397,8 @@ data class REauSettings(
     val riderName: String = "",
     /** Shows a personalized welcome greeting on the home screen (and when enabled, greets the rider). */
     val welcomeRider: Boolean = true,
+    /** Rider's chosen app accent color palette ([AppAccentColor]); defaults to Aurum gold. */
+    val accentColor: AppAccentColor = AppAccentColor.DEFAULT,
 ) {
     /** The size the stream's encoder is built for: [videoFrame] after [sanitized] (528x304; the dash's own 526x300 only after the fall back, when no encoder takes 528x304). */
     val frameSize: DashConfig.FrameSize

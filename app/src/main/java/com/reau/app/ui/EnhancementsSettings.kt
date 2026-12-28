@@ -6,11 +6,18 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +31,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -32,6 +42,7 @@ import com.reau.app.R
 import com.reau.app.data.MaintenanceReminders
 import com.reau.app.pod.PodRetryPolicy
 import com.reau.app.service.AutomationContract
+import com.reau.app.settings.AppAccentColor
 import com.reau.app.settings.BikeProfiles
 import com.reau.app.settings.MediaTekCompatPreset
 import com.reau.app.settings.MediaTekPhone
@@ -48,11 +59,13 @@ import com.reau.app.video.TouringTelemetry
 import java.util.Locale
 
 /**
- * Rider profile group on [SettingsScreen]: local display name and optional welcome greeting toggle.
+ * Rider profile group on [SettingsScreen]: local display name, optional welcome greeting toggle,
+ * and app accent color selector.
  */
 @Composable
 internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) {
     var editingName by rememberSaveable { mutableStateOf(false) }
+    var pickingColor by rememberSaveable { mutableStateOf(false) }
     val currentName = RiderGreeting.displayNameOrNull(s.riderName)
     SettingsGroup(
         R.drawable.ic_ms_two_wheeler,
@@ -78,6 +91,16 @@ internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) 
                     now = true,
                 )
             },
+            {
+                PickerRow(
+                    stringResource(R.string.accent_color_title),
+                    stringResource(accentLabelRes(s.accentColor)),
+                    { pickingColor = true },
+                    "accent_color",
+                    sub = stringResource(R.string.accent_color_sub),
+                    now = true,
+                )
+            },
         ),
         tag = "group_rider",
     )
@@ -91,6 +114,78 @@ internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) 
             },
         )
     }
+    if (pickingColor) {
+        AccentColorDialog(
+            selected = s.accentColor,
+            onSelect = { color ->
+                change(s.copy(accentColor = color))
+                pickingColor = false
+            },
+            onDismiss = { pickingColor = false },
+        )
+    }
+}
+
+private fun accentLabelRes(color: AppAccentColor): Int = when (color) {
+    AppAccentColor.GOLD -> R.string.accent_gold
+    AppAccentColor.BLUE -> R.string.accent_blue
+    AppAccentColor.EMERALD -> R.string.accent_emerald
+    AppAccentColor.CRIMSON -> R.string.accent_crimson
+    AppAccentColor.COPPER -> R.string.accent_copper
+    AppAccentColor.TEAL -> R.string.accent_teal
+    AppAccentColor.VIOLET -> R.string.accent_violet
+}
+
+@Composable
+private fun AccentColorDialog(
+    selected: AppAccentColor,
+    onSelect: (AppAccentColor) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.accent_color_title)) },
+        text = {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                for (accent in AppAccentColor.entries) {
+                    val isSelected = accent == selected
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(MaterialTheme.shapes.small)
+                            .border(
+                                width = if (isSelected) 2.dp else 1.dp,
+                                color = if (isSelected) Color(accent.primaryArgb) else MaterialTheme.colorScheme.outlineVariant,
+                                shape = MaterialTheme.shapes.small,
+                            )
+                            .clickable { onSelect(accent) }
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(24.dp)
+                                .clip(CircleShape)
+                                .background(Color(accent.primaryArgb))
+                                .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f), CircleShape),
+                        )
+                        Text(
+                            text = stringResource(accentLabelRes(accent)),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.enh_close)) }
+        },
+    )
 }
 
 @Composable

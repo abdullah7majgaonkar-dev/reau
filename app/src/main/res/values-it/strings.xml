@@ -1432,7 +1432,7 @@
     <string name="rider_name_hint">Inserisci il nome</string>
     <string name="rider_name_sub">Salvato solo su questo telefono</string>
     <string name="welcome_rider_title">Saluta il pilota</string>
-    <string name="welcome_rider_sub">Mostra un saluto nella schermata iniziale</string>
+    <string name="welcome_rider_sub">Mostra un saluto personalizzato nell\'app e sul display della moto quando connessa</string>
     <string name="welcome_rider_morning">Buongiorno, pilota</string>
     <string name="welcome_rider_morning_named">Buongiorno, %1$s</string>
     <string name="welcome_rider_afternoon">Buon pomeriggio, pilota</string>
@@ -1500,4 +1500,15 @@
     <string name="joystick_swap_sides">Inverti S/D</string>
     <string name="widget_start">Avvia</string>
     <string name="widget_stop">Ferma</string>
+    <string name="accent_color_title">Colore dell\'app</string>
+    <string name="accent_color_sub">Scegli il colore principale per pulsanti, interruttori e dettagli</string>
+    <string name="accent_gold">Oro Aurum (predefinito)</string>
+    <string name="accent_blue">Blu Reale</string>
+    <string name="accent_emerald">Smeraldo</string>
+    <string name="accent_crimson">Cremisi</string>
+    <string name="accent_copper">Rame</string>
+    <string name="accent_teal">Ottanio</string>
+    <string name="accent_violet">Viola</string>
+    <string name="bike_welcome_named">Benvenuto, %1$s</string>
+    <string name="bike_welcome_default">Benvenuto, pilota</string>
 </resources>

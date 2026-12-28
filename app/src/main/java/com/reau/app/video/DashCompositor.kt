@@ -475,7 +475,7 @@ class DashCompositor(private val log: (String) -> Unit) {
      * Shows the badge saying [text] on the dash's video from the next frame (the "picture stuck" one, or the "waiting for Android Auto"
      * notice); null takes it off. With [leavesWithPicture] it also goes by itself the moment the next picture of Android Auto is latched.
      */
-    fun setStaleBadge(text: String?, leavesWithPicture: Boolean = false) = onGlThread(wait = false) {
+    fun setStaleBadge(text: String?, leavesWithPicture: Boolean = false, redraw: Boolean = false) = onGlThread(wait = false) {
         badgeLeavesWithPicture = text != null && leavesWithPicture
         if (text == staleBadge) return@onGlThread
         staleBadge = text
@@ -488,6 +488,7 @@ class DashCompositor(private val log: (String) -> Unit) {
                 picture.recycle()
             }
         }.onFailure { log("compositor: the picture-stuck badge failed and is off: $it") }
+        if (redraw) redrawSoon()
     }
 
     /**
