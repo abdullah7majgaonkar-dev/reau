@@ -16,7 +16,7 @@ import androidx.core.graphics.createBitmap
 object SemicircleMask {
     /** True when ([x], [y]) lies inside the semicircle dome (or the full-width bottom band). */
     fun isInside(x: Double, y: Double, width: Int, height: Int): Boolean {
-        if (x < 0.0 || x > width || y < 0.0 || y > height) return false
+        if (x !in 0.0..width.toDouble() || y !in 0.0..height.toDouble()) return false
         val cx = width / 2.0
         val cy = DashGlass.CENTER_Y.toDouble()
         val r = DashGlass.RADIUS.toDouble()
