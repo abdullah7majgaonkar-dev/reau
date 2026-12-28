@@ -39,8 +39,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -592,7 +592,8 @@ internal fun FuelCostDialog(say: (String) -> Unit, onDismiss: () -> Unit) {
                         val odo = odoText.toDoubleOrNull()
                         val liters = litersText.toDoubleOrNull()
                         val cost = costText.toDoubleOrNull()
-                        if (odo != null && liters != null && cost != null && liters > 0.0) {
+                        val hasReading = odo != null && liters != null && liters > 0.0
+                        if (hasReading && cost != null) {
                             val item = FuelCostTracker.Entry(
                                 id = "f_${System.currentTimeMillis()}",
                                 dateIso = LocalDate.now().toString(),
@@ -873,7 +874,7 @@ internal fun RainAlertsDialog(
     onChange: (REauSettings) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val snapshot by WeatherKeeper.snapshot.collectAsState()
+    val snapshot by WeatherKeeper.snapshot.collectAsStateWithLifecycle()
     val alert = remember(snapshot) { evaluateCurrentRain(snapshot) }
     val statusText = when (alert?.level) {
         RainSoonChecker.Level.DRY -> stringResource(R.string.tier_rain_dry)

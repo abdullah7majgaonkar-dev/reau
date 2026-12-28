@@ -1591,4 +1591,8 @@
     <string name="tier_share_card">แชร์การ์ด</string>
     <string name="tier_sms_ice">SMS ICE</string>
     <string name="tier_sos_sms_body">แจ้งเตือนความปลอดภัย REau: กรุณาตรวจสอบว่าฉันปลอดภัยดี</string>
+    <string name="perm_dnd_title">สิทธิ์ห้ามรบกวน</string>
+    <string name="perm_dnd_why">ทางเลือก สำหรับขับขี่เงียบสงบเท่านั้น: เปิดโหมดห้ามรบกวนขณะเชื่อมต่อรถและคืนค่าเมื่อหยุด</string>
+    <string name="perm_vibrate_title">การสั่น</string>
+    <string name="perm_vibrate_why">ทางเลือก สำหรับตรวจจับการล้มเท่านั้น: สั่นระหว่างนับถอยหลังเพื่อให้คุณยกเลิกได้ทัน</string>
 </resources>

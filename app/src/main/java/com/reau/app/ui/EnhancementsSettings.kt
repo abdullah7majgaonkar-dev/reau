@@ -1,4 +1,4 @@
-@file:Suppress("TooManyFunctions", "LongMethod")
+@file:Suppress("TooManyFunctions", "LongMethod", "CyclomaticComplexMethod")
 
 package com.reau.app.ui
 

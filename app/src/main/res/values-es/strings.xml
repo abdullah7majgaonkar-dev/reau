@@ -1648,4 +1648,8 @@
     <string name="tier_share_card">Compartir</string>
     <string name="tier_sms_ice">SMS ICE</string>
     <string name="tier_sos_sms_body">Alerta de seguridad REau: por favor verifica si estoy bien.</string>
+    <string name="perm_dnd_title">Acceso a No Molestar</string>
+    <string name="perm_dnd_why">Opcional, solo para Conducción tranquila: activa No Molestar al conectar la moto y lo restaura después.</string>
+    <string name="perm_vibrate_title">Vibración</string>
+    <string name="perm_vibrate_why">Opcional, solo para Detección de caída: vibra durante la cuenta regresiva para que puedas cancelarla.</string>
 </resources>

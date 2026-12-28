@@ -1604,4 +1604,8 @@
     <string name="tier_share_card">कार्ड शेयर</string>
     <string name="tier_sms_ice">SMS ICE</string>
     <string name="tier_sos_sms_body">REau सुरक्षा अलर्ट: कृपया मेरी जांच करें।</string>
+    <string name="perm_dnd_title">डू नॉट डिस्टर्ब अनुमति</string>
+    <string name="perm_dnd_why">वैकल्पिक, केवल क्वाइट राइडिंग के लिए: बाइक से जुड़ते समय DND चालू करता है और बाद में पहले जैसा करता है।</string>
+    <string name="perm_vibrate_title">वाइब्रेशन</string>
+    <string name="perm_vibrate_why">वैकल्पिक, केवल क्रैश डिटेक्शन के लिए: काउंटडाउन अलार्म के दौरान फोन वाइब्रेट करता है ताकि आप इसे रद्द कर सकें।</string>
 </resources>

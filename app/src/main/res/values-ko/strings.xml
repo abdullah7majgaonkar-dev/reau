@@ -1610,4 +1610,8 @@
     <string name="tier_share_card">카드 공유</string>
     <string name="tier_sms_ice">SMS ICE</string>
     <string name="tier_sos_sms_body">REau 안전 알림: 상태를 확인해 주세요.</string>
+    <string name="perm_dnd_title">방해 금지 권한</string>
+    <string name="perm_dnd_why">선택 사항, 조용한 주행 전용: 바이크 연결 중 방해 금지를 켜고 종료 후 이전 상태로 복원합니다.</string>
+    <string name="perm_vibrate_title">진동</string>
+    <string name="perm_vibrate_why">선택 사항, 충돌 감지 전용: 카운트다운 알림 중 진동하여 제때 취소할 수 있게 합니다.</string>
 </resources>

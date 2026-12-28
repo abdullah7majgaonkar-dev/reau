@@ -200,7 +200,9 @@ class RiderAlertsTest {
         )
         // The Tripper Pod's Bluetooth (the owner's decision of 18/12/2026) came later, for the Pod, and not for the alerts: BluetoothManifestTest holds those four.
         val pod = setOf("BLUETOOTH", "BLUETOOTH_ADMIN", "BLUETOOTH_CONNECT", "BLUETOOTH_SCAN")
-        assertEquals("the permissions are the ones of before the three alerts (18), and the Pod's four", before + pod, permissions)
+        // Optional Rider Hub features: Quiet Riding auto-DND (user grants policy access explicitly) and crash-alarm countdown vibration.
+        val riderHub = setOf("ACCESS_NOTIFICATION_POLICY", "VIBRATE")
+        assertEquals("the permissions are the ones of before the three alerts (18), the Pod's four, and Rider Hub's two", before + pod + riderHub, permissions)
     }
 
     // -- (c) the hung dash in the earphone ---------------------------------------------------------------------------

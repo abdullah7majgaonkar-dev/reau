@@ -1776,9 +1776,7 @@ internal class LiveSides(
             if (!wallpaper && before.semicircleMode.usesArcMask != settings.semicircleMode.usesArcMask) {
                 compositor.setSemicircleMask(settings.semicircleMode.usesArcMask)
             }
-            if (!wallpaper && before.dashAccentLook != settings.dashAccentLook) {
-                compositor.setBadgeColor(settings.dashAccentLook.argb)
-            }
+            if (!wallpaper && before.dashAccentLook != settings.dashAccentLook) compositor.setBadgeColor(settings.dashAccentLook.argb)
             // A burst of changes opens one session, [SessionSettle.IN_USE_MS] after the last, with its values.
             if (LiveTuning.Step.NEW_ANDROID_AUTO_SESSION in steps) {
                 sessionSettle.offer {

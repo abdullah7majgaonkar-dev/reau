@@ -1610,4 +1610,8 @@
     <string name="tier_share_card">Bagikan kartu</string>
     <string name="tier_sms_ice">SMS ICE</string>
     <string name="tier_sos_sms_body">Peringatan keamanan REau: mohon periksa keadaan saya.</string>
+    <string name="perm_dnd_title">Akses Jangan Ganggu</string>
+    <string name="perm_dnd_why">Opsional, hanya untuk Berkendara tenang: mengaktifkan Jangan Ganggu saat terhubung lalu memulihkannya.</string>
+    <string name="perm_vibrate_title">Getaran</string>
+    <string name="perm_vibrate_why">Opsional, hanya untuk Deteksi kecelakaan: bergetar saat hitung mundur agar Anda dapat membatalkannya.</string>
 </resources>

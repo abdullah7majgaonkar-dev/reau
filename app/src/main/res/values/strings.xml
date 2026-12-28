@@ -1691,4 +1691,8 @@
     <string name="tier_share_card">Share card</string>
     <string name="tier_sms_ice">SMS ICE</string>
     <string name="tier_sos_sms_body">REau safety alert: please check on me.</string>
+    <string name="perm_dnd_title">Do Not Disturb access</string>
+    <string name="perm_dnd_why">Optional, only for Quiet Riding: turns on priority Do Not Disturb while connected to the bike and restores it after.</string>
+    <string name="perm_vibrate_title">Vibration</string>
+    <string name="perm_vibrate_why">Optional, only for Crash Detection: vibrates during the countdown alarm so you can cancel it in time.</string>
 </resources>

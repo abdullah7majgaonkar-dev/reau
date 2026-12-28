@@ -1647,4 +1647,8 @@
     <string name="tier_share_card">Compartilhar</string>
     <string name="tier_sms_ice">SMS ICE</string>
     <string name="tier_sos_sms_body">Alerta de segurança REau: verifique se estou bem.</string>
+    <string name="perm_dnd_title">Acesso ao Não Perturbe</string>
+    <string name="perm_dnd_why">Opcional, só para Pilotagem silenciosa: ativa o Não Perturbe enquanto conectado à moto e restaura depois.</string>
+    <string name="perm_vibrate_title">Vibração</string>
+    <string name="perm_vibrate_why">Opcional, só para Detecção de queda: vibra durante a contagem do alarme para você cancelar a tempo.</string>
 </resources>

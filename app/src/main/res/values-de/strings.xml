@@ -1615,4 +1615,8 @@
     <string name="tier_share_card">Karte teilen</string>
     <string name="tier_sms_ice">SMS ICE</string>
     <string name="tier_sos_sms_body">REau Sicherheitsalarm: Bitte prüfe, ob es mir gut geht.</string>
+    <string name="perm_dnd_title">Nicht-stören-Zugriff</string>
+    <string name="perm_dnd_why">Optional, nur für Ruhige Fahrt: aktiviert Nicht stören während der Verbindung und stellt es danach wieder her.</string>
+    <string name="perm_vibrate_title">Vibration</string>
+    <string name="perm_vibrate_why">Optional, nur für Sturzerkennung: vibriert während des Countdowns, damit du den Alarm rechtzeitig abbrechen kannst.</string>
 </resources>

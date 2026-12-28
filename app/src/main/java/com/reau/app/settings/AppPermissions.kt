@@ -51,6 +51,8 @@ object AppPermissions {
         Explained(P + "MODIFY_AUDIO_SETTINGS", Kind.INSTALL, R.string.perm_audio_settings_title, R.string.perm_audio_settings_why),
         Explained(PodPermissions.LEGACY, Kind.INSTALL, R.string.perm_bluetooth_title, R.string.perm_bluetooth_why),
         Explained(PodPermissions.LEGACY_ADMIN, Kind.INSTALL, R.string.perm_bluetooth_title, R.string.perm_bluetooth_why),
+        Explained(P + "ACCESS_NOTIFICATION_POLICY", Kind.INSTALL, R.string.perm_dnd_title, R.string.perm_dnd_why),
+        Explained(P + "VIBRATE", Kind.INSTALL, R.string.perm_vibrate_title, R.string.perm_vibrate_why),
     )
     private val byName = catalog.associateBy { it.permission }
 
