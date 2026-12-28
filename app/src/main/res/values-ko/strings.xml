@@ -1510,5 +1510,5 @@
     <string name="semicircle_mode_wide">넓은 반원</string>
     <string name="semicircle_mode_wide_sub">Android Auto를 800×380으로 재배치 (화면 416×198) — 더 넓음, 잘림 없음</string>
     <string name="semicircle_mode_full">전체 곡면 돔</string>
-    <string name="semicircle_mode_full_sub">화면 가득 채우기 (유리 100% 채움; 상단 모서리 일부 잘림)</string>
+    <string name="semicircle_mode_full_sub">화면 가득 채우기 (유리 전체 채움; 상단 모서리 일부 잘림)</string>
 </resources>

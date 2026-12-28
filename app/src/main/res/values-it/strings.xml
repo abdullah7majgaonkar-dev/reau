@@ -1520,5 +1520,5 @@
     <string name="semicircle_mode_wide">Semicerchio ampio</string>
     <string name="semicircle_mode_wide_sub">Android Auto si adatta a 800×380 (416×198 sul display) — più ampio, nessun taglio</string>
     <string name="semicircle_mode_full">Cupola curva completa</string>
-    <string name="semicircle_mode_full_sub">Ritaglio a tutto schermo (riempie il 100% del vetro; angoli superiori tagliati)</string>
+    <string name="semicircle_mode_full_sub">Ritaglio a tutto schermo (riempie tutto il vetro; angoli superiori tagliati)</string>
 </resources>

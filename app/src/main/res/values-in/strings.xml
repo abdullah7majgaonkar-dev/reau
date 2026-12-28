@@ -1510,5 +1510,5 @@
     <string name="semicircle_mode_wide">Setengah lingkaran lebar</string>
     <string name="semicircle_mode_wide_sub">Android Auto menata ulang ke 800×380 (416×198 di layar) — lebih lebar, tanpa potongan</string>
     <string name="semicircle_mode_full">Kubah lengkung penuh</string>
-    <string name="semicircle_mode_full_sub">Potong penuh tepi-ke-tepi (isi 100% kaca; sudut atas terpotong)</string>
+    <string name="semicircle_mode_full_sub">Potong penuh tepi-ke-tepi (mengisi seluruh kaca; sudut atas terpotong)</string>
 </resources>

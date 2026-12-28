@@ -1591,5 +1591,5 @@
     <string name="semicircle_mode_wide">Wide semicircle</string>
     <string name="semicircle_mode_wide_sub">Android Auto reflows into 800×380 (416×198 on dash) — wider controls, zero cut</string>
     <string name="semicircle_mode_full">Full curved dome</string>
-    <string name="semicircle_mode_full_sub">Edge-to-edge curved crop (fills 100% of glass; upper corners trimmed)</string>
+    <string name="semicircle_mode_full_sub">Edge-to-edge curved crop (fills the whole glass; upper corners trimmed)</string>
 </resources>

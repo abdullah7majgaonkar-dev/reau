@@ -1547,5 +1547,5 @@
     <string name="semicircle_mode_wide">Semicírculo amplo</string>
     <string name="semicircle_mode_wide_sub">Android Auto se reorganiza em 800×380 (416×198 no painel) — mais largo, sem cortes</string>
     <string name="semicircle_mode_full">Domo curvo completo</string>
-    <string name="semicircle_mode_full_sub">Recorte de borda a borda (preenche 100% do vidro; cantos superiores aparados)</string>
+    <string name="semicircle_mode_full_sub">Recorte de borda a borda (preenche todo o vidro; cantos superiores aparados)</string>
 </resources>

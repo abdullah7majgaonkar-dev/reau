@@ -1520,5 +1520,5 @@
     <string name="semicircle_mode_wide">Demi-cercle large</string>
     <string name="semicircle_mode_wide_sub">Android Auto se réorganise en 800×380 (416×198 sur l\'écran) — plus large, aucune coupe</string>
     <string name="semicircle_mode_full">Dôme courbé complet</string>
-    <string name="semicircle_mode_full_sub">Recadrage bord à bord (remplit 100% du verre; coins supérieurs coupés)</string>
+    <string name="semicircle_mode_full_sub">Recadrage bord à bord (remplit tout le verre; coins supérieurs coupés)</string>
 </resources>
