@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.reau.app.R
-import com.reau.app.service.AaLinkState
+import com.reau.app.aa.AaLinkState
 import com.reau.app.settings.RiderGreeting
 import com.reau.app.ui.components.MsIcon
 import com.reau.app.ui.components.StatusKind

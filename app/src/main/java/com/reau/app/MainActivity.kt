@@ -51,6 +51,7 @@ import com.reau.app.ui.PairingUi
 import com.reau.app.ui.ServerUi
 import com.reau.app.ui.riderTouched
 import com.reau.app.ui.withKeepAliveDue
+import com.reau.app.ui.withRider
 import com.reau.app.ui.withNetwork
 import com.reau.app.ui.withPod
 import com.reau.app.ui.withSystemClosed
