@@ -45,6 +45,7 @@ class PermissionsOrderTest {
                 "WAKE_LOCK", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", // staying alive with the screen off
                 "FOREGROUND_SERVICE_LOCATION", // the Wi-Fi list behind another app, and the info ring's GPS card
                 "FOREGROUND_SERVICE_MICROPHONE", "MODIFY_AUDIO_SETTINGS", // only for Gemini
+                "ACCESS_NOTIFICATION_POLICY", "VIBRATE", // optional Rider Hub features (Quiet Riding auto-DND, crash-alarm vibration)
             ),
             rowsOf(AppPermissions.Kind.INSTALL),
         )
