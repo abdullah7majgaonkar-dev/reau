@@ -1548,7 +1548,7 @@
     <string name="enh_checksum_title">Verify release checksum</string>
     <string name="enh_checksum_sub">Format and check SHA256SUMS entries</string>
     <string name="enh_checksum_hint">Paste SHA256SUMS text</string>
-    <string name="enh_touring_title">Touring &amp; widget</string>
+    <string name="enh_touring_title">Touring and widget</string>
     <string name="enh_touring_sub">Altitude, compass, GPX, widget, Pod retry</string>
     <string name="enh_touring_note">Local-only telemetry helpers (altitude, compass, rain alert, GPX 1.1 export) with zero cloud upload.</string>
     <string name="enh_automation_title">Automation actions</string>

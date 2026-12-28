@@ -51,10 +51,8 @@ class PerAppFit(initial: Map<String, FitParams> = emptyMap()) {
             val map = LinkedHashMap<String, FitParams>()
             for (entry in raw.split(';')) {
                 val idx = entry.indexOf('=')
-                if (idx <= 0) continue
-                val pkg = entry.substring(0, idx)
-                val fit = SettingsBackup.decodeFit(entry.substring(idx + 1)) ?: continue
-                map[pkg] = fit
+                val fit = if (idx > 0) SettingsBackup.decodeFit(entry.substring(idx + 1)) else null
+                if (fit != null) map[entry.substring(0, idx)] = fit
             }
             return PerAppFit(map)
         }

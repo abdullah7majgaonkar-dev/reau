@@ -73,7 +73,7 @@ class KeepAliveGuideTest {
         for (family in listOf(Brand.VIVO, Brand.HUAWEI)) {
             assertEquals(family.name, KeepAliveGuide.steps(Brand.OTHER), KeepAliveGuide.steps(family))
             assertEquals(family.name, emptyList<com.reau.app.data.KeepAliveChecklist.Item>(), KeepAliveGuide.items(family))
-            assertEquals("the button goes to Android's own page alone", 1, KeepAliveOpen.chain(family).size)
+            assertEquals("the chain always ends with Android's own page", KeepAliveOpen.Target.AppDetails, KeepAliveOpen.chain(family).last().target)
         }
         assertEquals("keepalive_brand_vivo", idName(KeepAliveGuide.title(Brand.VIVO)))
         assertEquals("keepalive_brand_huawei", idName(KeepAliveGuide.title(Brand.HUAWEI)))

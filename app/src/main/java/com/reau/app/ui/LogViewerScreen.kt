@@ -151,7 +151,6 @@ private sealed interface TailState {
  */
 @Composable
 private fun FileEnd(file: File) {
-    val context = androidx.compose.ui.platform.LocalContext.current
     val state by produceState<TailState>(TailState.Reading, file) {
         value = withContext(Dispatchers.IO) {
             // The cut into the list's items is as heavy as the read: it is done here, not while composing.
@@ -185,54 +184,15 @@ private fun FileEnd(file: File) {
             }
             return@Column
         }
-        val (warnCount, errCount) = remember(tail.text) { com.reau.app.data.LogFilter.countIssues(tail.text) }
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            androidx.compose.material3.TextButton(onClick = {
-                severity = com.reau.app.data.LogFilter.Severity.entries[(severity.ordinal + 1) % com.reau.app.data.LogFilter.Severity.entries.size]
-            }) { Text("${severity.name} (W:$warnCount E:$errCount)", style = MaterialTheme.typography.labelSmall) }
-            androidx.compose.material3.TextButton(onClick = {
-                subsystem = com.reau.app.data.LogFilter.Subsystem.entries[(subsystem.ordinal + 1) % com.reau.app.data.LogFilter.Subsystem.entries.size]
-            }) { Text(subsystem.name, style = MaterialTheme.typography.labelSmall) }
-            androidx.compose.material3.TextButton(onClick = {
-                val facts = com.reau.app.data.BugReportFormatter.DeviceFacts(
-                    appVersion = com.reau.app.BuildConfig.VERSION_NAME,
-                    gitCommit = com.reau.app.BuildConfig.GIT_COMMIT,
-                    phoneModel = android.os.Build.MODEL.orEmpty(),
-                    androidRelease = android.os.Build.VERSION.RELEASE.orEmpty(),
-                    apiLevel = android.os.Build.VERSION.SDK_INT,
-                    androidAutoVersion = null,
-                    isMediaTek = com.reau.app.settings.MediaTekPhone.current,
-                    dashFirmware = null,
-                    panelMode = "Tripper",
-                )
-                val md = com.reau.app.data.BugReportFormatter.formatMarkdown(facts, com.reau.app.settings.REauSettings(), tail.text)
-                val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                cm?.setPrimaryClip(android.content.ClipData.newPlainText("REau bug report", md))
-                android.widget.Toast.makeText(context, R.string.enh_copied, android.widget.Toast.LENGTH_SHORT).show()
-            }) { Text(stringResource(R.string.log_copy_bug_report), style = MaterialTheme.typography.labelSmall) }
-            androidx.compose.material3.TextButton(onClick = {
-                val line = tagMark.record(
-                    nowMs = android.os.SystemClock.elapsedRealtime(),
-                    predicted = com.reau.app.video.ScreenNet.Screen.UNSURE,
-                    confidence = 0f,
-                    reader = com.reau.app.video.BarJudge.Reader.NET,
-                    actual = com.reau.app.video.ScreenTagMark.TagKind.OTHER,
-                    nightTheme = false,
-                    androidAutoVersion = null,
-                )
-                if (line != null) com.reau.app.data.RideDiagnostics.log("video", line)
-            }) { Text(stringResource(R.string.log_tag_wrong_screen), style = MaterialTheme.typography.labelSmall) }
-        }
-        androidx.compose.material3.OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            singleLine = true,
-            label = { Text(stringResource(R.string.log_filter_hint)) },
-            modifier = Modifier.fillMaxWidth(),
+        LogFilterControls(
+            tailText = tail.text,
+            severity = severity,
+            subsystem = subsystem,
+            query = query,
+            tagMark = tagMark,
+            onSeverity = { severity = it },
+            onSubsystem = { subsystem = it },
+            onQuery = { query = it },
         )
         if (tail.skippedBytes > 0) Skipped(tail.skippedBytes)
         // The sideways scroll holds the whole list: the lines are never wrapped, and the list is as wide as the widest item on the screen.
@@ -247,6 +207,70 @@ private fun FileEnd(file: File) {
             }
         }
     }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun LogFilterControls(
+    tailText: String,
+    severity: com.reau.app.data.LogFilter.Severity,
+    subsystem: com.reau.app.data.LogFilter.Subsystem,
+    query: String,
+    tagMark: com.reau.app.video.ScreenTagMark,
+    onSeverity: (com.reau.app.data.LogFilter.Severity) -> Unit,
+    onSubsystem: (com.reau.app.data.LogFilter.Subsystem) -> Unit,
+    onQuery: (String) -> Unit,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val (warnCount, errCount) = remember(tailText) { com.reau.app.data.LogFilter.countIssues(tailText) }
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.material3.TextButton(onClick = {
+            onSeverity(com.reau.app.data.LogFilter.Severity.entries[(severity.ordinal + 1) % com.reau.app.data.LogFilter.Severity.entries.size])
+        }) { Text("${severity.name} (W:$warnCount E:$errCount)", style = MaterialTheme.typography.labelSmall) }
+        androidx.compose.material3.TextButton(onClick = {
+            onSubsystem(com.reau.app.data.LogFilter.Subsystem.entries[(subsystem.ordinal + 1) % com.reau.app.data.LogFilter.Subsystem.entries.size])
+        }) { Text(subsystem.name, style = MaterialTheme.typography.labelSmall) }
+        androidx.compose.material3.TextButton(onClick = {
+            val facts = com.reau.app.data.BugReportFormatter.DeviceFacts(
+                appVersion = com.reau.app.BuildConfig.VERSION_NAME,
+                gitCommit = com.reau.app.BuildConfig.GIT_COMMIT,
+                phoneModel = android.os.Build.MODEL.orEmpty(),
+                androidRelease = android.os.Build.VERSION.RELEASE.orEmpty(),
+                apiLevel = android.os.Build.VERSION.SDK_INT,
+                androidAutoVersion = null,
+                isMediaTek = com.reau.app.settings.MediaTekPhone.current,
+                dashFirmware = null,
+                panelMode = "Tripper",
+            )
+            val md = com.reau.app.data.BugReportFormatter.formatMarkdown(facts, com.reau.app.settings.REauSettings(), tailText)
+            val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+            cm?.setPrimaryClip(android.content.ClipData.newPlainText("REau bug report", md))
+            android.widget.Toast.makeText(context, R.string.enh_copied, android.widget.Toast.LENGTH_SHORT).show()
+        }) { Text(stringResource(R.string.log_copy_bug_report), style = MaterialTheme.typography.labelSmall) }
+        androidx.compose.material3.TextButton(onClick = {
+            val line = tagMark.record(
+                nowMs = android.os.SystemClock.elapsedRealtime(),
+                predicted = com.reau.app.video.ScreenNet.Screen.UNSURE,
+                confidence = 0f,
+                reader = com.reau.app.video.BarJudge.Reader.NET,
+                actual = com.reau.app.video.ScreenTagMark.TagKind.OTHER,
+                nightTheme = false,
+                androidAutoVersion = null,
+            )
+            if (line != null) com.reau.app.data.RideDiagnostics.log("video", line)
+        }) { Text(stringResource(R.string.log_tag_wrong_screen), style = MaterialTheme.typography.labelSmall) }
+    }
+    androidx.compose.material3.OutlinedTextField(
+        value = query,
+        onValueChange = onQuery,
+        singleLine = true,
+        label = { Text(stringResource(R.string.log_filter_hint)) },
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 /** How much of the file's start was left out, in the information blue (with its icon, never colour alone). */

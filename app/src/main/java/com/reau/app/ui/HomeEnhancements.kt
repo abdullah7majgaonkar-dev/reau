@@ -123,31 +123,34 @@ internal fun PreRideChecklistCard(state: MainUiState, pod: Boolean) {
                 Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                for (item in items) {
-                    val itemIcon = when (item.status) {
-                        PreRideCheck.Status.READY -> R.drawable.ic_ms_check_circle
-                        PreRideCheck.Status.WARN -> R.drawable.ic_ms_info
-                        PreRideCheck.Status.ACTION_REQUIRED -> R.drawable.ic_ms_error
-                    }
-                    val itemTint = when (item.status) {
-                        PreRideCheck.Status.READY -> StatusKind.OK.color()
-                        PreRideCheck.Status.WARN -> StatusKind.CONNECTING.color()
-                        PreRideCheck.Status.ACTION_REQUIRED -> StatusKind.ERROR.color()
-                    }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        MsIcon(itemIcon, 16.dp, itemTint)
-                        Text(
-                            stringResource(preRideLabel(item.id)),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
+                for (item in items) PreRideItemRow(item)
             }
         }
+    }
+}
+
+@Composable
+private fun PreRideItemRow(item: PreRideCheck.Item) {
+    val itemIcon = when (item.status) {
+        PreRideCheck.Status.READY -> R.drawable.ic_ms_check_circle
+        PreRideCheck.Status.WARN -> R.drawable.ic_ms_info
+        PreRideCheck.Status.ACTION_REQUIRED -> R.drawable.ic_ms_error
+    }
+    val itemTint = when (item.status) {
+        PreRideCheck.Status.READY -> StatusKind.OK.color()
+        PreRideCheck.Status.WARN -> StatusKind.CONNECTING.color()
+        PreRideCheck.Status.ACTION_REQUIRED -> StatusKind.ERROR.color()
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MsIcon(itemIcon, 16.dp, itemTint)
+        Text(
+            stringResource(preRideLabel(item.id)),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 

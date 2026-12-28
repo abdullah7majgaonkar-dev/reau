@@ -59,6 +59,7 @@ internal object BikeProfilesCodec {
         return raw.lineSequence().mapNotNull(::decodeLine).take(BikeProfiles.MAX_PROFILES).toList()
     }
 
+    @Suppress("ReturnCount")
     private fun decodeLine(line: String): BikeProfiles.Profile? {
         val parts = line.split(FIELD_SEP)
         if (parts.size != 10) return null

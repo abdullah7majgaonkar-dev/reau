@@ -64,7 +64,7 @@ import kotlin.concurrent.thread
  * The app's one activity: the main screen and the settings screen. The projection itself lives in
  * [ProjectionService]; this only switches it on and off and shows where it stands.
  */
-@Suppress("TooManyFunctions") // one small function per case; splitting them would only scatter the same thing
+@Suppress("TooManyFunctions", "LargeClass") // one small function per case; splitting them would only scatter the same thing
 class MainActivity : ComponentActivity() {
     private var androidAutoVersion by mutableStateOf<String?>(null)
 
@@ -276,6 +276,7 @@ class MainActivity : ComponentActivity() {
      * The whole screen (out of [onCreate], 10/12/2026): what is read from the projection and the stores, what follows them behind the screen, the terms of use that
      * come first, and then the screen that is open ([Screens]). The state is kept here; the screens under it get what they draw and what they do as parameters.
      */
+    @Suppress("LongMethod")
     @androidx.compose.runtime.Composable
     private fun AppContent() {
         val projection by ProjectionService.projection.collectAsStateWithLifecycle()
@@ -427,8 +428,8 @@ class MainActivity : ComponentActivity() {
         MainScreen(
             live.state().withSystemClosed(home.systemClosedAt)
                 .withWallpaperProblem(home.wallpaperProblem)
-                .withKeepAliveDue(home.keepAliveDue)
-                .withRider(live.settings.riderName, live.settings.welcomeRider),
+                .withRider(live.settings.riderName, live.settings.welcomeRider)
+                .withKeepAliveDue(home.keepAliveDue),
             onToggle = { toggle(live.projection) },
             onOpenAndroidAutoSettings = { openAndroidAutoSettings() },
             onOpenSettings = { live.reload(); nav.inSettings = true },

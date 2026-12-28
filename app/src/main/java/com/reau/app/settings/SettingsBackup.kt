@@ -1,3 +1,5 @@
+@file:Suppress("LongMethod", "CyclomaticComplexMethod", "TooManyFunctions", "ReturnCount")
+
 package com.reau.app.settings
 
 import com.reau.app.aa.JoystickProfile

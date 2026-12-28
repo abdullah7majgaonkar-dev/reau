@@ -38,7 +38,10 @@ object BugReportFormatter {
             appendLine()
             appendLine("## Key Settings")
             appendLine("- Video pace: `${settings.videoPace.name}` (${settings.fpsCeiling} fps ceiling, ${settings.streamBitrateBps / 1000} kbps)")
-            appendLine("- Encoder: `${settings.videoEncoder.name}` | Stronger video: `${settings.strongerVideo}` | Contain big frames: `${settings.containBigFrames}`")
+            appendLine(
+                "- Encoder: `${settings.videoEncoder.name}` | Stronger video: `${settings.strongerVideo}` | " +
+                    "Contain big frames: `${settings.containBigFrames}`",
+            )
             appendLine("- Auto crop: `${settings.autoCrop}` | AA 18.3+ bar map: `${settings.barMap}` | Lock mode: `${settings.lockMode}`")
             appendLine("- Joystick profile: `${settings.joystickProfile.name}` | Spoken alerts: `${settings.spokenAlerts}`")
             appendLine()

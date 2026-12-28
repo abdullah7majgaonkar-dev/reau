@@ -51,17 +51,20 @@ class BikeProfiles(profiles: List<Profile> = emptyList(), activeId: String? = nu
     fun save(profile: Profile): Boolean {
         val cleanId = profile.id.trim().take(MAX_ID_LEN)
         val cleanName = profile.name.trim().take(MAX_NAME_LEN)
-        if (cleanId.isEmpty() || cleanName.isEmpty()) return false
-        val normalized = profile.copy(id = cleanId, name = cleanName)
         val existingIdx = items.indexOfFirst { it.id == cleanId }
-        if (existingIdx >= 0) {
-            items[existingIdx] = normalized
-            return true
+        return when {
+            cleanId.isEmpty() || cleanName.isEmpty() -> false
+            existingIdx >= 0 -> {
+                items[existingIdx] = profile.copy(id = cleanId, name = cleanName)
+                true
+            }
+            items.size >= MAX_PROFILES -> false
+            else -> {
+                items += profile.copy(id = cleanId, name = cleanName)
+                if (activeId == null) activeId = cleanId
+                true
+            }
         }
-        if (items.size >= MAX_PROFILES) return false
-        items += normalized
-        if (activeId == null) activeId = cleanId
-        return true
     }
 
     /** Captures the current [settings] into a named profile. */

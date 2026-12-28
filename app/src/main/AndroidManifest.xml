@@ -150,8 +150,7 @@
         <!-- Home screen status widget backed by WidgetState. -->
         <receiver
             android:name=".ui.REauWidgetProvider"
-            android:exported="true"
-            android:label="@string/app_label">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

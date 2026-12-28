@@ -470,11 +470,14 @@ internal class LiveSides(
     @Volatile private var badgeWelcome: String? = null
     private var welcomeJob: kotlinx.coroutines.Job? = null
 
-    private fun showBadge(redrawNow: Boolean = false) {
-        val waiting = if (badgeWaiting) appContext.getString(R.string.waiting_badge) else null
-        val stale = if (badgeStale) appContext.getString(R.string.stale_badge) else null
-        val text = com.reau.app.video.WelcomeBadge.selectBadge(waiting, stale, badgeWelcome)
-        compositor.setStaleBadge(text, leavesWithPicture = badgeWaiting, redraw = redrawNow)
+    private fun showBadge() {
+        val text = when {
+            badgeWaiting -> appContext.getString(R.string.waiting_badge)
+            badgeStale -> appContext.getString(R.string.stale_badge)
+            badgeWelcome != null -> badgeWelcome
+            else -> null
+        }
+        compositor.setStaleBadge(text, leavesWithPicture = badgeWaiting)
     }
 
     // The distances to the dash in miles and feet or in metres: what the dash says it is set to, else the country of the phone's own locales (not the app's language); said in the log when it changes.
@@ -837,12 +840,12 @@ internal class LiveSides(
                             )
                             welcomeJob?.cancel()
                             badgeWelcome = text
-                            showBadge(redrawNow = true)
+                            showBadge(); compositor.redrawNow()
                             RideDiagnostics.log("dash", "showing welcome badge on display")
                             welcomeJob = scope.launch {
                                 delay(com.reau.app.video.WelcomeBadge.SHOW_MS)
                                 badgeWelcome = null
-                                showBadge(redrawNow = true)
+                                showBadge(); compositor.redrawNow()
                                 RideDiagnostics.log("dash", "welcome badge cleared")
                             }
                         }
@@ -851,7 +854,7 @@ internal class LiveSides(
                         welcomeJob = null
                         if (badgeWelcome != null) {
                             badgeWelcome = null
-                            showBadge(redrawNow = true)
+                            showBadge(); compositor.redrawNow()
                         }
                     }
                     wasStreaming = streaming

@@ -1467,7 +1467,7 @@
     <string name="enh_checksum_title">Verifikasi SHA-256</string>
     <string name="enh_checksum_sub">Cek entri SHA256SUMS</string>
     <string name="enh_checksum_hint">Tempel teks SHA256SUMS</string>
-    <string name="enh_touring_title">Touring &amp; widget</string>
+    <string name="enh_touring_title">Touring dan widget</string>
     <string name="enh_touring_sub">Ketinggian, kompas, GPX &amp; widget</string>
     <string name="enh_touring_note">Telemetri lokal tanpa unggahan cloud.</string>
     <string name="enh_automation_title">Aksi otomatisasi</string>

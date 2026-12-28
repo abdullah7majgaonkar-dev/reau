@@ -1447,7 +1447,7 @@
     <string name="preride_vpn">Kein aktives VPN</string>
     <string name="preride_competing">Keine andere Dash-App</string>
     <string name="preride_helmet">Helm-Headset verbunden</string>
-    <string name="group_enhancements">Werkzeuge &amp; Tour</string>
+    <string name="group_enhancements">Werkzeuge und Tour</string>
     <string name="enh_profiles_title">Motorrad-Profile</string>
     <string name="enh_profiles_sub">Fahr-Presets speichern und wechseln</string>
     <string name="enh_profile_name_hint">Profilname</string>
@@ -1472,7 +1472,7 @@
     <string name="enh_checksum_title">SHA-256 prüfen</string>
     <string name="enh_checksum_sub">SHA256SUMS-Einträge prüfen</string>
     <string name="enh_checksum_hint">SHA256SUMS einfügen</string>
-    <string name="enh_touring_title">Tour &amp; Widget</string>
+    <string name="enh_touring_title">Tour und Widget</string>
     <string name="enh_touring_sub">Höhe, Kompass, GPX, Widget &amp; Pod</string>
     <string name="enh_touring_note">Rein lokale Telemetrie ohne Cloud-Upload.</string>
     <string name="enh_automation_title">Automatisierung</string>

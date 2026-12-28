@@ -143,6 +143,7 @@ private fun AccentColorDialog(
     onDismiss: () -> Unit,
 ) {
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.accent_color_title)) },
         text = {
@@ -192,6 +193,7 @@ private fun AccentColorDialog(
 private fun RiderNameDialog(initial: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
     var draft by remember { mutableStateOf(initial) }
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.rider_name_title)) },
         text = {
@@ -339,6 +341,7 @@ private fun BikeProfilesDialog(s: REauSettings, change: (REauSettings) -> Unit, 
     var version by remember { mutableStateOf(0) }
     val profiles = remember(version) { store.list() }
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.enh_profiles_title)) },
         text = {
@@ -393,6 +396,7 @@ private fun SettingsBackupDialog(
     var paste by remember { mutableStateOf("") }
     var status by remember { mutableStateOf<String?>(null) }
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.enh_backup_title)) },
         text = {
@@ -436,6 +440,7 @@ private fun PerAppFitDialog(s: REauSettings, say: (String) -> Unit, onDismiss: (
     var version by remember { mutableStateOf(0) }
     val apps = listOf("com.waze" to "Waze", "com.google.android.apps.maps" to "Google Maps", "app.organicmaps" to "Organic Maps", "net.osmand" to "OsmAnd")
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.enh_per_app_title)) },
         text = {
@@ -464,6 +469,7 @@ private fun MaintenanceRemindersDialog(onDismiss: () -> Unit) {
     var odometer by remember { mutableDoubleStateOf(persisted.loadOdometerKm()) }
     val statuses = MaintenanceReminders.evaluate(reminders, odometer, System.currentTimeMillis())
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.enh_reminders_title)) },
         text = {
@@ -491,6 +497,7 @@ private fun ReleaseChecksumDialog(onDismiss: () -> Unit) {
     var sumsText by remember { mutableStateOf("") }
     var result by remember { mutableStateOf("") }
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.enh_checksum_title)) },
         text = {
@@ -521,6 +528,7 @@ private fun TouringInfoDialog(pod: Boolean, onDismiss: () -> Unit) {
     val widget = WidgetState.build(WidgetState.ConnectionState.OFF, tripperPod = pod, profileName = null, batteryPercent = null)
     val podRetryMinutes = PodRetryPolicy.DEFAULT_INITIAL_WINDOW_MS / 60_000L
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.enh_touring_title)) },
         text = {
@@ -547,6 +555,7 @@ private fun AutomationDialog(context: Context, pod: Boolean, onDismiss: () -> Un
         AutomationContract.ACTION_SPEAK_STATUS,
     )
     AlertDialog(
+        modifier = Modifier.countsAsTouch(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.enh_automation_title)) },
         text = {

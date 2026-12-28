@@ -10,6 +10,7 @@ class ScreenTagMark(private val cooldownMs: Long = DEFAULT_COOLDOWN_MS) {
     enum class TagKind { MAP, MENU, MEDIA, OTHER }
 
     /** Builds a ride-log line if outside the cooldown window; returns null when suppressed. */
+    @Suppress("LongParameterList")
     fun record(
         nowMs: Long,
         predicted: ScreenNet.Screen,

@@ -29,12 +29,14 @@ class PodRetryPolicy(
     /** Computes the next action after a scan/connect attempt failed at [nowMs]. */
     fun onAttemptFailed(nowMs: Long, bluetoothEnabled: Boolean, keepWaiting: Boolean): Decision {
         val started = waitingSinceMs ?: nowMs.also { waitingSinceMs = it }
-        if (!bluetoothEnabled) return Decision.OfferManualRetry
-        if (!keepWaiting && nowMs - started >= initialWindowMs) return Decision.OfferManualRetry
-        val shift = attempt.coerceAtMost(MAX_SHIFT)
-        val delay = (baseBackoffMs * (1L shl shift)).coerceAtMost(maxBackoffMs)
-        attempt++
-        return Decision.RetryIn(delay)
+        return if (!bluetoothEnabled || (!keepWaiting && nowMs - started >= initialWindowMs)) {
+            Decision.OfferManualRetry
+        } else {
+            val shift = attempt.coerceAtMost(MAX_SHIFT)
+            val delay = (baseBackoffMs * (1L shl shift)).coerceAtMost(maxBackoffMs)
+            attempt++
+            Decision.RetryIn(delay)
+        }
     }
 
     /** Resets the timeout clock when the rider taps "Retry Pod" from the notification shade. */

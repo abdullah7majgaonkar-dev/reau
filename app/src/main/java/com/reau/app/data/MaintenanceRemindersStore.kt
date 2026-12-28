@@ -57,6 +57,7 @@ internal object MaintenanceRemindersCodec {
         return raw.lineSequence().mapNotNull(::decodeLine).toList()
     }
 
+    @Suppress("ReturnCount")
     private fun decodeLine(line: String): MaintenanceReminders.Reminder? {
         val parts = line.split(FIELD_SEP)
         if (parts.size != 8) return null

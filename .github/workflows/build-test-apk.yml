@@ -43,9 +43,7 @@ jobs:
           retention-days: 14
 
       - name: Run Unit Tests
-        continue-on-error: true
         run: ./gradlew :app:testDebugUnitTest --stacktrace
 
       - name: Run Detekt
-        continue-on-error: true
         run: ./gradlew :app:detekt --stacktrace

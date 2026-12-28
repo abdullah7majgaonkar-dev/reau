@@ -25,11 +25,8 @@ internal object ReleaseChecksum {
         val out = LinkedHashMap<String, String>()
         for (raw in text.lineSequence()) {
             val line = raw.trim()
-            if (line.isEmpty() || line.startsWith('#')) continue
-            val match = SUM_LINE.matchEntire(line) ?: continue
-            val hash = match.groupValues[1].lowercase()
-            val name = match.groupValues[2]
-            out[name] = hash
+            val match = if (line.isNotEmpty() && !line.startsWith('#')) SUM_LINE.matchEntire(line) else null
+            if (match != null) out[match.groupValues[2]] = match.groupValues[1].lowercase()
         }
         return out
     }

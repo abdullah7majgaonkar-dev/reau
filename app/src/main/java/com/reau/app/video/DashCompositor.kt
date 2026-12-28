@@ -491,6 +491,9 @@ class DashCompositor(private val log: (String) -> Unit) {
         if (redraw) redrawSoon()
     }
 
+    /** Triggers one frame draw on the GL thread so temporary overlays appear and clear even on a static map. */
+    fun redrawNow() = onGlThread(wait = false) { redrawSoon() }
+
     /**
      * Shows the joystick's legend ([card]) in the middle of the dash's video from the next frame; null takes it off. Drawn once into a texture
      * (here, on the GL thread), so a frame costs one more quad; the same card again does nothing, and a change is drawn at once ([redrawSoon]),

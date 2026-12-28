@@ -73,7 +73,7 @@ fun AppTheme(content: @Composable () -> Unit) {
  * Only the content under the fixed top bar scrolls, and Ligar/Desligar stays pinned under it, in sight however many warnings there are. [clock] is
  * SystemClock.elapsedRealtime, for the time on Desligar.
  */
-@Suppress("LongParameterList") // the state, its four ways out, and the clock the tests set
+@Suppress("LongParameterList", "LongMethod") // the state, its four ways out, and the clock the tests set
 @Composable
 fun MainScreen(
     state: MainUiState,
@@ -112,25 +112,19 @@ fun MainScreen(
                         MainLook.systemClosedWarnings(state.systemClosedAtMs != null) +
                         MainLook.keepAliveWarnings(state.keepAliveDue, state.systemClosedAtMs != null)
                     for (warning in warnings) Warning(warning, state, onOpenAndroidAutoSettings, extras)
-                    val podSide = PodLook.podSide(p, state.podInUse)
-                    if (state.welcomeRider) WelcomeRiderCard(state.riderName, podSide)
+                    if (state.welcomeRider) WelcomeRiderCard(state.riderName, PodLook.podSide(p, state.podInUse))
                     if (p.podMode && p.phase == Phase.RUNNING) PodFallbackWarning()
-                    if (extras.firstStepsShown) FirstStepsCard(extras.onDismissFirstSteps, podSide)
+                    if (extras.firstStepsShown) FirstStepsCard(extras.onDismissFirstSteps, PodLook.podSide(p, state.podInUse))
                     if (extras.whatsNewShown) WhatsNewCard(extras.onSeeWhatsNew, extras.onDismissWhatsNew)
                     extras.updateCard?.let { UpdateAvailableCard(it, extras.onDismissUpdate) }
                     BridgeCard(
                         headlineText(p), rememberSub(p, state), androidAutoSide(state), dashSide(state),
                         on = p.phase != Phase.STOPPED, elapsed = elapsed, onToggle = onToggle, withButton = false,
-                        // The network server's icon; the card mode sends a picture and has no server to show. The pod mode has one: a browser sees the pod's picture.
-                        aaOverlay = {
-                            if (PodLook.serverBadgeShown(p)) {
-                                ServerBadge(state.server.networkOn, extras.onOpenServer, Modifier.align(Alignment.TopEnd))
-                            }
-                        },
+                        aaOverlay = { if (PodLook.serverBadgeShown(p)) ServerBadge(state.server.networkOn, extras.onOpenServer, Modifier.align(Alignment.TopEnd)) },
                         stopping = p.stopping,
                     )
-                    ModeButtons(p, state.lockModeOn, extras, podSide)
-                    PreRideChecklistCard(state, podSide)
+                    ModeButtons(p, state.lockModeOn, extras, PodLook.podSide(p, state.podInUse))
+                    PreRideChecklistCard(state, PodLook.podSide(p, state.podInUse))
                     GroupLabel(null, stringResource(R.string.shortcuts_label))
                     Shortcuts(state, onOpenAndroidAutoSettings, onOpenSettings, extras, say)
                     FootLines(state)

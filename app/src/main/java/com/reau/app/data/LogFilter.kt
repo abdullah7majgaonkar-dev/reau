@@ -50,10 +50,8 @@ object LogFilter {
             Severity.WARN_OR_ERROR -> isWarning(line) || isError(line)
             Severity.ERROR_ONLY -> isError(line)
         }
-        if (!sevOk) return false
         val lower = line.lowercase()
         val subOk = criteria.subsystem == Subsystem.ALL || criteria.subsystem.keywords.any { it in lower }
-        if (!subOk) return false
-        return lowerQuery.isEmpty() || lowerQuery in lower
+        return sevOk && subOk && (lowerQuery.isEmpty() || lowerQuery in lower)
     }
 }
