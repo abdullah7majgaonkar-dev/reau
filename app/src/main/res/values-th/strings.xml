@@ -1482,4 +1482,6 @@
     <string name="accent_violet">ม่วง</string>
     <string name="bike_welcome_named">ยินดีต้อนรับ %1$s</string>
     <string name="bike_welcome_default">ยินดีต้อนรับ ไรเดอร์</string>
+    <string name="semicircle_display_title">หน้าจอครึ่งวงกลมบนรถ</string>
+    <string name="semicircle_display_sub">แสดงเต็มกระจกโค้ง Tripper Dash แบบครึ่งวงกลมแทนกรอบสี่เหลี่ยมเล็ก</string>
 </resources>

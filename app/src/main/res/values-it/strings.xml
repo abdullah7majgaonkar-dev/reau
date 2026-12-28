@@ -1511,4 +1511,6 @@
     <string name="accent_violet">Viola</string>
     <string name="bike_welcome_named">Benvenuto, %1$s</string>
     <string name="bike_welcome_default">Benvenuto, pilota</string>
+    <string name="semicircle_display_title">Schermo a semicerchio sulla moto</string>
+    <string name="semicircle_display_sub">Riempi il vetro curvo del Tripper Dash a semicerchio invece di un piccolo rettangolo</string>
 </resources>

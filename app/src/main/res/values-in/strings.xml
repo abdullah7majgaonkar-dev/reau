@@ -1501,4 +1501,6 @@
     <string name="accent_violet">Ungu</string>
     <string name="bike_welcome_named">Selamat datang, %1$s</string>
     <string name="bike_welcome_default">Selamat datang, pengendara</string>
+    <string name="semicircle_display_title">Layar setengah lingkaran di motor</string>
+    <string name="semicircle_display_sub">Penuhi kaca lengkung Tripper Dash sebagai setengah lingkaran alih-alih layar kotak kecil</string>
 </resources>

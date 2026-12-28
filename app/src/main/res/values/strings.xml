@@ -1582,4 +1582,6 @@
     <string name="accent_violet">Violet</string>
     <string name="bike_welcome_named">Welcome %1$s</string>
     <string name="bike_welcome_default">Welcome, Rider</string>
+    <string name="semicircle_display_title">Semicircle bike screen</string>
+    <string name="semicircle_display_sub">Fill the curved Tripper Dash glass as a semicircle instead of a small rectangular screen</string>
 </resources>

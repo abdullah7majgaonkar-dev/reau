@@ -1501,4 +1501,6 @@
     <string name="accent_violet">바이올렛</string>
     <string name="bike_welcome_named">환영합니다, %1$s님</string>
     <string name="bike_welcome_default">환영합니다, 라이더님</string>
+    <string name="semicircle_display_title">바이크 반원 화면</string>
+    <string name="semicircle_display_sub">작은 사각형 대신 Tripper Dash의 곡선 유리를 반원 형태로 가득 채웁니다</string>
 </resources>

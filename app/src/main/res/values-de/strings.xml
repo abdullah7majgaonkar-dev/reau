@@ -1506,4 +1506,6 @@
     <string name="accent_violet">Violett</string>
     <string name="bike_welcome_named">Willkommen, %1$s</string>
     <string name="bike_welcome_default">Willkommen, Fahrer</string>
+    <string name="semicircle_display_title">Halbkreis-Bildschirm am Motorrad</string>
+    <string name="semicircle_display_sub">Das gewölbte Tripper Dash als Halbkreis statt eines kleinen Rechtecks füllen</string>
 </resources>

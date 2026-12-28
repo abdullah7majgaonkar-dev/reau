@@ -386,6 +386,7 @@ class SettingsStore(
             riderName = RiderGreeting.sanitizeName(prefs.getString(KEY_RIDER_NAME, defaults.riderName)),
             welcomeRider = prefs.getBoolean(KEY_WELCOME_RIDER, defaults.welcomeRider),
             accentColor = AppAccentColor.fromStorage(prefs.getString(KEY_ACCENT_COLOR, defaults.accentColor.name)),
+            semicircleDisplay = prefs.getBoolean(KEY_SEMICIRCLE_DISPLAY, defaults.semicircleDisplay),
         ).sanitized(debugBuild)
     }
 
@@ -541,6 +542,7 @@ class SettingsStore(
             putString(KEY_RIDER_NAME, s.riderName)
             putBoolean(KEY_WELCOME_RIDER, s.welcomeRider)
             putString(KEY_ACCENT_COLOR, s.accentColor.name)
+            putBoolean(KEY_SEMICIRCLE_DISPLAY, s.semicircleDisplay)
         }
     }
 
@@ -694,6 +696,7 @@ class SettingsStore(
         private const val KEY_RIDER_NAME = "rider_name"
         private const val KEY_WELCOME_RIDER = "welcome_rider"
         private const val KEY_ACCENT_COLOR = "accent_color"
+        private const val KEY_SEMICIRCLE_DISPLAY = "semicircle_display"
         private const val KEY_RESUME_AFTER_KILL = "resume_after_kill"
         private const val KEY_QUIET_REACTION = "quiet_reaction"
         private const val KEY_STRONGER_VIDEO = "stronger_video"

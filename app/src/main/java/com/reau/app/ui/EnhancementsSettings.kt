@@ -101,6 +101,16 @@ internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) 
                     now = true,
                 )
             },
+            {
+                SwitchRow(
+                    stringResource(R.string.semicircle_display_title),
+                    s.semicircleDisplay,
+                    { change(s.copy(semicircleDisplay = it)) },
+                    "semicircle_display",
+                    sub = stringResource(R.string.semicircle_display_sub),
+                    now = true,
+                )
+            },
         ),
         tag = "group_rider",
     )

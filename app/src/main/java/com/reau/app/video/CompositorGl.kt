@@ -88,6 +88,11 @@ internal class CompositorGl {
     // The call card (CallCardInk): the same program, a texture of its own.
     private var callTexture = 0
     private var callW = 0
+
+    // Optional semicircle corner mask (SemicircleMask): allocated lazily so glGenTextures(8, ...) stays unchanged.
+    private var semicircleTexture = 0
+    private var semicircleW = 0
+    private var semicircleH = 0
     private var callH = 0
 
     // The info ring (InfoRingInk): the same program, a texture of its own.
@@ -439,6 +444,34 @@ internal class CompositorGl {
         val (x, y) = StaleBadgeInk.corner(badgeW, badgeH)
         drawQuad(badgeTexture, badgeW, badgeH, x, y)
     }
+
+    /** Uploads or clears the optional semicircle corner mask (allocated lazily to keep glGenTextures(8) intact). */
+    fun setSemicircleMask(bitmap: Bitmap?) {
+        if (bitmap == null) {
+            semicircleW = 0
+            semicircleH = 0
+            return
+        }
+        if (overlayProgram == 0) initOverlay()
+        if (semicircleTexture == 0) {
+            val ids = IntArray(1)
+            GLES20.glGenTextures(1, ids, 0)
+            semicircleTexture = ids[0]
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, semicircleTexture)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
+            GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+        } else {
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, semicircleTexture)
+        }
+        GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, bitmap, 0)
+        semicircleW = bitmap.width
+        semicircleH = bitmap.height
+    }
+
+    /** Draws the semicircle upper-corner mask over the Android Auto frame. */
+    fun drawSemicircleMask() = drawQuad(semicircleTexture, semicircleW, semicircleH, 0, 0)
 
     /** Lays the joystick's legend in the middle of the frame, over what [draw] drew. Nothing without a picture from [setLegend]. */
     fun drawLegend() {

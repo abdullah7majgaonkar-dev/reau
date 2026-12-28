@@ -1495,4 +1495,6 @@
     <string name="accent_violet">वॉयलेट</string>
     <string name="bike_welcome_named">स्वागत है %1$s</string>
     <string name="bike_welcome_default">स्वागत है, राइडर</string>
+    <string name="semicircle_display_title">बाइक पर अर्धवृत्ताकार स्क्रीन</string>
+    <string name="semicircle_display_sub">छोटी चौकोर स्क्रीन के बजाय पूरे घुमावदार Tripper Dash को अर्धवृत्त में भरें</string>
 </resources>

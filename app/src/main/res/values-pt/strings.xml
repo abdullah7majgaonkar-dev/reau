@@ -1538,4 +1538,6 @@
     <string name="accent_violet">Violeta</string>
     <string name="bike_welcome_named">Bem-vindo, %1$s</string>
     <string name="bike_welcome_default">Bem-vindo, piloto</string>
+    <string name="semicircle_display_title">Tela semicircular na moto</string>
+    <string name="semicircle_display_sub">Preencher o vidro curvo do Tripper Dash em semicírculo em vez de um retângulo menor</string>
 </resources>

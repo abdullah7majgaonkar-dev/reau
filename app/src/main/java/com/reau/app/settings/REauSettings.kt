@@ -399,6 +399,8 @@ data class REauSettings(
     val welcomeRider: Boolean = true,
     /** Rider's chosen app accent color palette ([AppAccentColor]); defaults to Aurum gold. */
     val accentColor: AppAccentColor = AppAccentColor.DEFAULT,
+    /** Displays full-bleed semicircle dome mapping with curved corner mask on the bike screen instead of a rectangular box. */
+    val semicircleDisplay: Boolean = false,
 ) {
     /** The size the stream's encoder is built for: [videoFrame] after [sanitized] (528x304; the dash's own 526x300 only after the fall back, when no encoder takes 528x304). */
     val frameSize: DashConfig.FrameSize
@@ -518,9 +520,10 @@ data class REauSettings(
     val mapping: FrameFit.Mapping get() = mappingOf(appsFit)
 
     private fun mappingOf(p: FitParams): FrameFit.Mapping {
-        val fitted = when (p.fit) {
-            Fit.WHOLE_VISIBLE -> FrameFit.wholeVisible(content, frameSize)
-            Fit.CROP -> FrameFit.cropAt(content, p.cropPercent, p.cropX, p.cropY, frameSize)
+        val fitted = when {
+            semicircleDisplay -> FrameFit.centerCrop(content, scalePercent = 1, centerXPercent = 50, centerYPercent = 50, area = frameSize)
+            p.fit == Fit.WHOLE_VISIBLE -> FrameFit.wholeVisible(content, frameSize)
+            else -> FrameFit.cropAt(content, p.cropPercent, p.cropX, p.cropY, frameSize)
         }
         return FrameFit.zoomed(FrameFit.moved(fitted, p.moveX, p.moveY, frameSize), p.zoom).copy(cover = p.cover)
     }

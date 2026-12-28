@@ -190,6 +190,9 @@ class DashCompositor(private val log: (String) -> Unit) {
     /** What the info ring draws on the dash's video now, or null for no ring. */
     private var infoRing: com.reau.app.weather.RingFrame? = null
 
+    /** Whether the curved upper-corner semicircle mask is drawn over the bike video. */
+    private var semicircleMask = false
+
     private val sourceFrames = AtomicInteger()
     private val drawn = AtomicInteger()
     private val repeated = AtomicInteger()
@@ -493,6 +496,26 @@ class DashCompositor(private val log: (String) -> Unit) {
 
     /** Triggers one frame draw on the GL thread so temporary overlays appear and clear even on a static map. */
     fun redrawNow() = onGlThread(wait = false) { redrawSoon() }
+
+    /** Enables or disables the curved upper-corner semicircle mask over the bike display video. */
+    fun setSemicircleMask(enabled: Boolean) = onGlThread(wait = false) {
+        if (enabled == semicircleMask) return@onGlThread
+        semicircleMask = enabled
+        runCatching {
+            if (!enabled) {
+                gl.setSemicircleMask(null)
+            } else {
+                val picture = SemicircleMask.render(area.width, area.height)
+                gl.setSemicircleMask(picture)
+                picture.recycle()
+            }
+        }.onFailure {
+            semicircleMask = false
+            gl.setSemicircleMask(null)
+            log("compositor: the semicircle mask failed and is off: $it")
+        }
+        redrawSoon()
+    }
 
     /**
      * Shows the joystick's legend ([card]) in the middle of the dash's video from the next frame; null takes it off. Drawn once into a texture
@@ -897,6 +920,7 @@ class DashCompositor(private val log: (String) -> Unit) {
         } else {
             gl.draw(window.takeIf { hasImage }, viewport)
             gl.fillBlack(cover)
+            if (semicircleMask) gl.drawSemicircleMask()
             if (overlay.on) gl.drawOverlay(overlay.x, overlay.y)
             if (buttonOverlay.on) gl.drawButton(buttonOverlay.x, buttonOverlay.y)
             drawNotices()
