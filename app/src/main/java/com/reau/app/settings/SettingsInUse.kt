@@ -45,8 +45,8 @@ object SettingsInUse {
         "msClock", "msClockX", "msClockY", "msClockSize",
         // Not a setting: the line says it after the encoder (`videoEncoder=SOFTWARE (default: MediaTek)`).
         "videoEncoderMediaTekDefault",
-        // Personal/UI-only preferences: free-text riderName is never logged; welcomeRider, accentColor, and semicircleDisplay are decided outside the default ride-log line.
-        "riderName", "welcomeRider", "accentColor", "semicircleDisplay",
+        // Personal/UI-only preferences: free-text riderName is never logged; welcomeRider, accentColor, and semicircleMode are decided outside the default ride-log line.
+        "riderName", "welcomeRider", "accentColor", "semicircleMode",
     )
 
     fun line(settings: REauSettings): String {

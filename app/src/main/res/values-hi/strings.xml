@@ -1496,5 +1496,13 @@
     <string name="bike_welcome_named">स्वागत है %1$s</string>
     <string name="bike_welcome_default">स्वागत है, राइडर</string>
     <string name="semicircle_display_title">बाइक पर अर्धवृत्ताकार स्क्रीन</string>
-    <string name="semicircle_display_sub">छोटी चौकोर स्क्रीन के बजाय पूरे घुमावदार Tripper Dash को अर्धवृत्त में भरें</string>
+    <string name="semicircle_display_sub">विकल्प काटे बिना घुमावदार Tripper Dash के लिए Android Auto लेआउट ऑप्टिमाइज़ करें</string>
+    <string name="semicircle_mode_off">स्टैंडर्ड (मैन्युअल फ़िट)</string>
+    <string name="semicircle_mode_off_sub">अपना सामान्य Android Auto फ़िट और मार्जिन उपयोग करें</string>
+    <string name="semicircle_mode_optimized">ऑप्टिमाइज़्ड अर्धवृत्त (अनुशंसित)</string>
+    <string name="semicircle_mode_optimized_sub">Android Auto 800×420 में सेट होता है (डैश पर 398×209) — कोई विकल्प नहीं कटेगा</string>
+    <string name="semicircle_mode_wide">चौड़ा अर्धवृत्त</string>
+    <string name="semicircle_mode_wide_sub">Android Auto 800×380 में सेट होता है (डैश पर 416×198) — अधिक चौड़ा, कोई कट नहीं</string>
+    <string name="semicircle_mode_full">पूरा घुमावदार डोम</string>
+    <string name="semicircle_mode_full_sub">किनारे से किनारे तक क्रॉप (100% स्क्रीन भरती है; ऊपरी कोने कटते हैं)</string>
 </resources>

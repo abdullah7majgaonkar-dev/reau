@@ -1512,5 +1512,13 @@
     <string name="bike_welcome_named">Bienvenue, %1$s</string>
     <string name="bike_welcome_default">Bienvenue, pilote</string>
     <string name="semicircle_display_title">Écran semi-circulaire sur la moto</string>
-    <string name="semicircle_display_sub">Remplir le verre courbé du Tripper Dash en demi-cercle plutôt qu\'en petit rectangle</string>
+    <string name="semicircle_display_sub">Optimiser Android Auto pour le verre courbé du Tripper Dash sans couper les options</string>
+    <string name="semicircle_mode_off">Standard (réglage manuel)</string>
+    <string name="semicircle_mode_off_sub">Utiliser votre réglage et vos marges Android Auto habituels</string>
+    <string name="semicircle_mode_optimized">Demi-cercle optimisé (recommandé)</string>
+    <string name="semicircle_mode_optimized_sub">Android Auto se réorganise en 800×420 (398×209 sur l\'écran) — aucune coupe</string>
+    <string name="semicircle_mode_wide">Demi-cercle large</string>
+    <string name="semicircle_mode_wide_sub">Android Auto se réorganise en 800×380 (416×198 sur l\'écran) — plus large, aucune coupe</string>
+    <string name="semicircle_mode_full">Dôme courbé complet</string>
+    <string name="semicircle_mode_full_sub">Recadrage bord à bord (remplit 100% du verre; coins supérieurs coupés)</string>
 </resources>

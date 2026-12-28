@@ -67,7 +67,7 @@ object LiveTuning {
      */
     fun sessionConfig(running: com.reau.app.aa.AaConfig, settings: REauSettings): com.reau.app.aa.AaConfig = running.copy(
         density = settings.density,
-        margins = com.reau.app.video.AaMargins(settings.marginW, settings.marginH),
+        margins = settings.effectiveMargins,
         audio = settings.audioSinks,
     )
 
@@ -83,7 +83,7 @@ object LiveTuning {
     fun steps(before: REauSettings, after: REauSettings): Set<Step> = buildSet {
         // What Android Auto was told when its session began: the density, the margins and whether REau takes its sound.
         val session = before.density != after.density ||
-            before.marginW != after.marginW || before.marginH != after.marginH ||
+            before.effectiveMargins != after.effectiveMargins ||
             before.audioSinks != after.audioSinks
         if (session) add(Step.NEW_ANDROID_AUTO_SESSION) else if (before.refitNeeded(after)) add(Step.REFIT)
         if (before.autoCrop != after.autoCrop || !after.autoCrop && before.fixedCrop != after.fixedCrop) add(Step.AUTO_CROP)

@@ -1507,5 +1507,13 @@
     <string name="bike_welcome_named">Willkommen, %1$s</string>
     <string name="bike_welcome_default">Willkommen, Fahrer</string>
     <string name="semicircle_display_title">Halbkreis-Bildschirm am Motorrad</string>
-    <string name="semicircle_display_sub">Das gewölbte Tripper Dash als Halbkreis statt eines kleinen Rechtecks füllen</string>
+    <string name="semicircle_display_sub">Android Auto für das gewölbte Tripper Dash optimieren, ohne Optionen abzuschneiden</string>
+    <string name="semicircle_mode_off">Standard (manuelle Anpassung)</string>
+    <string name="semicircle_mode_off_sub">Normale Android-Auto-Anpassung und Ränder verwenden</string>
+    <string name="semicircle_mode_optimized">Optimierter Halbkreis (empfohlen)</string>
+    <string name="semicircle_mode_optimized_sub">Android Auto ordnet sich in 800×420 an (398×209 auf dem Display) — nichts abgeschnitten</string>
+    <string name="semicircle_mode_wide">Breiter Halbkreis</string>
+    <string name="semicircle_mode_wide_sub">Android Auto ordnet sich in 800×380 an (416×198 auf dem Display) — breiter, nichts abgeschnitten</string>
+    <string name="semicircle_mode_full">Volle gewölbte Kuppel</string>
+    <string name="semicircle_mode_full_sub">Randloser Zuschnitt (100% gefüllt; obere Ecken beschnitten)</string>
 </resources>

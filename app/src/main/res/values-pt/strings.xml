@@ -1539,5 +1539,13 @@
     <string name="bike_welcome_named">Bem-vindo, %1$s</string>
     <string name="bike_welcome_default">Bem-vindo, piloto</string>
     <string name="semicircle_display_title">Tela semicircular na moto</string>
-    <string name="semicircle_display_sub">Preencher o vidro curvo do Tripper Dash em semicírculo em vez de um retângulo menor</string>
+    <string name="semicircle_display_sub">Otimizar o layout do Android Auto para o vidro curvo do Tripper Dash sem cortar opções</string>
+    <string name="semicircle_mode_off">Padrão (ajuste manual)</string>
+    <string name="semicircle_mode_off_sub">Usar o ajuste e as margens normais do Android Auto</string>
+    <string name="semicircle_mode_optimized">Semicírculo otimizado (recomendado)</string>
+    <string name="semicircle_mode_optimized_sub">Android Auto se reorganiza em 800×420 (398×209 no painel) — sem cortes</string>
+    <string name="semicircle_mode_wide">Semicírculo amplo</string>
+    <string name="semicircle_mode_wide_sub">Android Auto se reorganiza em 800×380 (416×198 no painel) — mais largo, sem cortes</string>
+    <string name="semicircle_mode_full">Domo curvo completo</string>
+    <string name="semicircle_mode_full_sub">Recorte de borda a borda (preenche 100% do vidro; cantos superiores aparados)</string>
 </resources>

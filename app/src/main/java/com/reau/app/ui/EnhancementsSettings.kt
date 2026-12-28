@@ -49,6 +49,7 @@ import com.reau.app.settings.MediaTekPhone
 import com.reau.app.settings.PerAppFit
 import com.reau.app.settings.REauSettings
 import com.reau.app.settings.RiderGreeting
+import com.reau.app.settings.SemicircleMode
 import com.reau.app.settings.SettingsBackup
 import com.reau.app.ui.components.NavRow
 import com.reau.app.ui.components.PickerRow
@@ -60,12 +61,13 @@ import java.util.Locale
 
 /**
  * Rider profile group on [SettingsScreen]: local display name, optional welcome greeting toggle,
- * and app accent color selector.
+ * app accent color selector, and curved bike display mode picker.
  */
 @Composable
 internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) {
     var editingName by rememberSaveable { mutableStateOf(false) }
     var pickingColor by rememberSaveable { mutableStateOf(false) }
+    var pickingSemicircle by rememberSaveable { mutableStateOf(false) }
     val currentName = RiderGreeting.displayNameOrNull(s.riderName)
     SettingsGroup(
         R.drawable.ic_ms_two_wheeler,
@@ -102,11 +104,11 @@ internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) 
                 )
             },
             {
-                SwitchRow(
+                PickerRow(
                     stringResource(R.string.semicircle_display_title),
-                    s.semicircleDisplay,
-                    { change(s.copy(semicircleDisplay = it)) },
-                    "semicircle_display",
+                    stringResource(semicircleLabelRes(s.semicircleMode)),
+                    { pickingSemicircle = true },
+                    "semicircle_mode",
                     sub = stringResource(R.string.semicircle_display_sub),
                     now = true,
                 )
@@ -134,6 +136,80 @@ internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) 
             onDismiss = { pickingColor = false },
         )
     }
+    if (pickingSemicircle) {
+        SemicircleModeDialog(
+            selected = s.semicircleMode,
+            onSelect = { mode ->
+                change(s.copy(semicircleMode = mode))
+                pickingSemicircle = false
+            },
+            onDismiss = { pickingSemicircle = false },
+        )
+    }
+}
+
+private fun semicircleLabelRes(mode: SemicircleMode): Int = when (mode) {
+    SemicircleMode.OFF -> R.string.semicircle_mode_off
+    SemicircleMode.OPTIMIZED -> R.string.semicircle_mode_optimized
+    SemicircleMode.WIDE -> R.string.semicircle_mode_wide
+    SemicircleMode.FULL_DOME -> R.string.semicircle_mode_full
+}
+
+private fun semicircleSubRes(mode: SemicircleMode): Int = when (mode) {
+    SemicircleMode.OFF -> R.string.semicircle_mode_off_sub
+    SemicircleMode.OPTIMIZED -> R.string.semicircle_mode_optimized_sub
+    SemicircleMode.WIDE -> R.string.semicircle_mode_wide_sub
+    SemicircleMode.FULL_DOME -> R.string.semicircle_mode_full_sub
+}
+
+@Composable
+private fun SemicircleModeDialog(
+    selected: SemicircleMode,
+    onSelect: (SemicircleMode) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        modifier = Modifier.countsAsTouch(),
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.semicircle_display_title)) },
+        text = {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                for (mode in SemicircleMode.entries) {
+                    val isSelected = mode == selected
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(MaterialTheme.shapes.small)
+                            .border(
+                                width = if (isSelected) 2.dp else 1.dp,
+                                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                shape = MaterialTheme.shapes.small,
+                            )
+                            .clickable { onSelect(mode) }
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(
+                            text = stringResource(semicircleLabelRes(mode)),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = stringResource(semicircleSubRes(mode)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.enh_close)) }
+        },
+    )
 }
 
 private fun accentLabelRes(color: AppAccentColor): Int = when (color) {

@@ -29,13 +29,54 @@ class SemicircleMaskTest {
     }
 
     @Test
-    fun `semicircleDisplay expands default rectangular fit to full-bleed dome and triggers refit`() {
-        val rect = com.reau.app.settings.REauSettings(semicircleDisplay = false)
-        val semi = rect.copy(semicircleDisplay = true)
-        assertTrue(rect.mapping.dest.w < semi.mapping.dest.w)
-        assertTrue(rect.mapping.dest.h < semi.mapping.dest.h)
-        assertTrue(semi.mapping.dest.w == semi.frameSize.width)
-        assertTrue(semi.mapping.dest.h == semi.frameSize.height)
-        assertTrue(rect.refitNeeded(semi))
+    fun `OPTIMIZED and WIDE reflow Android Auto inside safe semicircle without clipping options`() {
+        val base = com.reau.app.settings.REauSettings(marginW = 20, marginH = 10)
+        val opt = base.copy(semicircleMode = com.reau.app.settings.SemicircleMode.OPTIMIZED)
+        val wide = base.copy(semicircleMode = com.reau.app.settings.SemicircleMode.WIDE)
+        val full = base.copy(semicircleMode = com.reau.app.settings.SemicircleMode.FULL_DOME)
+
+        // OFF preserves manual margins untouched.
+        assertTrue(base.effectiveMargins.marginW == 20 && base.effectiveMargins.marginH == 10)
+
+        // OPTIMIZED and WIDE announce native AA margins so AA reflows all controls cleanly.
+        assertTrue(opt.aaConfig.margins.marginW == 0 && opt.aaConfig.margins.marginH == 60)
+        assertTrue(wide.aaConfig.margins.marginW == 0 && wide.aaConfig.margins.marginH == 100)
+        assertTrue(opt.mapping.dest.w > base.copy(marginW = 0, marginH = 0).mapping.dest.w)
+        assertTrue(wide.mapping.dest.w > opt.mapping.dest.w)
+
+        // All 4 corners of OPTIMIZED and WIDE sit completely inside DashGlass (zero clipping).
+        for (mode in listOf(com.reau.app.settings.SemicircleMode.OPTIMIZED, com.reau.app.settings.SemicircleMode.WIDE)) {
+            val m = base.copy(videoFrame = com.reau.app.dash.DashConfig.FULL_FRAME.id, semicircleMode = mode).mapping.dest
+            assertTrue(DashGlass.isVisible(m.x + 0.5, m.y + 0.5))
+            assertTrue(DashGlass.isVisible(m.right - 0.5, m.y + 0.5))
+            assertTrue(DashGlass.isVisible(m.x + 0.5, m.bottom - 0.5))
+            assertTrue(DashGlass.isVisible(m.right - 0.5, m.bottom - 0.5))
+        }
+
+        // FULL_DOME fills the full composed video frame edge-to-edge.
+        assertTrue(full.mapping.dest.w == full.frameSize.width)
+        assertTrue(full.mapping.dest.h == full.frameSize.height)
+
+        // Switching to OPTIMIZED restarts AA session so AA immediately reflows its layout.
+        assertTrue(
+            com.reau.app.service.LiveTuning.Step.NEW_ANDROID_AUTO_SESSION in
+                com.reau.app.service.LiveTuning.steps(base, opt),
+        )
+    }
+
+    @Test
+    fun `legacy semicircleDisplay flag migrates cleanly to OPTIMIZED mode`() {
+        assertTrue(
+            com.reau.app.settings.SemicircleMode.fromStorage(null, legacyEnabled = true) ==
+                com.reau.app.settings.SemicircleMode.OPTIMIZED,
+        )
+        assertTrue(
+            com.reau.app.settings.SemicircleMode.fromStorage(null, legacyEnabled = false) ==
+                com.reau.app.settings.SemicircleMode.OFF,
+        )
+        assertTrue(
+            com.reau.app.settings.SemicircleMode.fromStorage("WIDE", legacyEnabled = false) ==
+                com.reau.app.settings.SemicircleMode.WIDE,
+        )
     }
 }

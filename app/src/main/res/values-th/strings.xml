@@ -1483,5 +1483,13 @@
     <string name="bike_welcome_named">ยินดีต้อนรับ %1$s</string>
     <string name="bike_welcome_default">ยินดีต้อนรับ ไรเดอร์</string>
     <string name="semicircle_display_title">หน้าจอครึ่งวงกลมบนรถ</string>
-    <string name="semicircle_display_sub">แสดงเต็มกระจกโค้ง Tripper Dash แบบครึ่งวงกลมแทนกรอบสี่เหลี่ยมเล็ก</string>
+    <string name="semicircle_display_sub">ปรับเลย์เอาต์ Android Auto ให้เหมาะกับกระจกโค้ง Tripper Dash โดยไม่ตัดเมนู</string>
+    <string name="semicircle_mode_off">มาตรฐาน (ปรับเอง)</string>
+    <string name="semicircle_mode_off_sub">ใช้การปรับขนาดและขอบปกติของ Android Auto</string>
+    <string name="semicircle_mode_optimized">ครึ่งวงกลมแบบเหมาะสม (แนะนำ)</string>
+    <string name="semicircle_mode_optimized_sub">Android Auto จัดหน้าใหม่เป็น 800×420 (บนจอ 398×209) — ไม่ตัดเมนู</string>
+    <string name="semicircle_mode_wide">ครึ่งวงกลมแบบกว้าง</string>
+    <string name="semicircle_mode_wide_sub">Android Auto จัดหน้าใหม่เป็น 800×380 (บนจอ 416×198) — กว้างขึ้น ไม่ตัดเมนู</string>
+    <string name="semicircle_mode_full">โดมโค้งเต็มจอ</string>
+    <string name="semicircle_mode_full_sub">ครอปเต็มขอบ (เต็มกระจก 100%; มุมบนถูกตัดตามขอบ)</string>
 </resources>

@@ -399,8 +399,8 @@ data class REauSettings(
     val welcomeRider: Boolean = true,
     /** Rider's chosen app accent color palette ([AppAccentColor]); defaults to Aurum gold. */
     val accentColor: AppAccentColor = AppAccentColor.DEFAULT,
-    /** Displays full-bleed semicircle dome mapping with curved corner mask on the bike screen instead of a rectangular box. */
-    val semicircleDisplay: Boolean = false,
+    /** How Android Auto adapts to the curved Tripper Dash glass ([SemicircleMode]). */
+    val semicircleMode: SemicircleMode = SemicircleMode.DEFAULT,
 ) {
     /** The size the stream's encoder is built for: [videoFrame] after [sanitized] (528x304; the dash's own 526x300 only after the fall back, when no encoder takes 528x304). */
     val frameSize: DashConfig.FrameSize
@@ -457,8 +457,11 @@ data class REauSettings(
             zoom = p.zoom, cover = p.cover,
         )
 
+    /** Effective Android Auto margins announced when [semicircleMode] is active; preserves manual [marginW]/[marginH] in [SemicircleMode.OFF]. */
+    val effectiveMargins: AaMargins get() = semicircleMode.effectiveMargins(marginW, marginH)
+
     /** The part of Android Auto's frame left by the margins, where the fit takes the picture from. */
-    val content: RectPx get() = AaMargins(marginW, marginH).contentRect(AaVideo.WIDTH, AaVideo.HEIGHT)
+    val content: RectPx get() = effectiveMargins.contentRect(AaVideo.WIDTH, AaVideo.HEIGHT)
 
 
     /** The weather is fetched, kept and used only with "Clima no painel" ([dashWeather]), the one switch of all of it: the dash, the info ring and the default wallpaper (the owner, 23/12/2026). */
@@ -508,7 +511,7 @@ data class REauSettings(
      * turned on [googleHeadUnit] (the owner's decision of 18/12/2026; the "Anunciar como moto" and "Entrada rápida no modo mapa" switches of before are gone).
      */
     val aaConfig: AaConfig get() = AaConfig(
-        density, AaMargins(marginW, marginH), navigation = maneuverData, touch = phoneTouch, audio = audioSinks,
+        density, effectiveMargins, navigation = maneuverData, touch = phoneTouch, audio = audioSinks,
         media = dashMusic, phone = dashCaller, googleHeadUnit = googleHeadUnit,
         protocolMinor = if (aaNewProtocol) com.reau.app.aa.Messages.MINOR_NEWER else com.reau.app.aa.Messages.MINOR_DEFAULT,
     )
@@ -521,11 +524,17 @@ data class REauSettings(
 
     private fun mappingOf(p: FitParams): FrameFit.Mapping {
         val fitted = when {
-            semicircleDisplay -> FrameFit.centerCrop(content, scalePercent = 1, centerXPercent = 50, centerYPercent = 50, area = frameSize)
+            semicircleMode.fillsWholeDome -> FrameFit.centerCrop(
+                content, scalePercent = 1, centerXPercent = 50, centerYPercent = 50, area = frameSize,
+            )
+            semicircleMode != SemicircleMode.OFF -> FrameFit.wholeVisible(content, frameSize)
             p.fit == Fit.WHOLE_VISIBLE -> FrameFit.wholeVisible(content, frameSize)
             else -> FrameFit.cropAt(content, p.cropPercent, p.cropX, p.cropY, frameSize)
         }
-        return FrameFit.zoomed(FrameFit.moved(fitted, p.moveX, p.moveY, frameSize), p.zoom).copy(cover = p.cover)
+        return when (semicircleMode) {
+            SemicircleMode.OPTIMIZED, SemicircleMode.WIDE -> fitted.copy(cover = p.cover)
+            else -> FrameFit.zoomed(FrameFit.moved(fitted, p.moveX, p.moveY, frameSize), p.zoom).copy(cover = p.cover)
+        }
     }
 
     /** Whether a running projection must be given a new [mapping] after these settings became [other]: the fit

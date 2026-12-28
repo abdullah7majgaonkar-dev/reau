@@ -813,7 +813,7 @@ internal class LiveSides(
             if (started) {
                 compositor.setOverlay(it.overlay)
                 compositor.setButtonOverlay(it.buttonLook)
-                compositor.setSemicircleMask(it.semicircleDisplay)
+                compositor.setSemicircleMask(it.semicircleMode.usesArcMask)
             }
         }
         if (started && receiver != null) {
@@ -1760,8 +1760,8 @@ internal class LiveSides(
             }
             if (LiveTuning.Step.BAR_MAP in steps) followBarMap(say = true)
             if (LiveTuning.Step.REFIT in steps) shown.changed(fitOf(settings))
-            if (!wallpaper && before.semicircleDisplay != settings.semicircleDisplay) {
-                compositor.setSemicircleMask(settings.semicircleDisplay)
+            if (!wallpaper && before.semicircleMode.usesArcMask != settings.semicircleMode.usesArcMask) {
+                compositor.setSemicircleMask(settings.semicircleMode.usesArcMask)
             }
             // A burst of changes opens one session, [SessionSettle.IN_USE_MS] after the last, with its values.
             if (LiveTuning.Step.NEW_ANDROID_AUTO_SESSION in steps) {

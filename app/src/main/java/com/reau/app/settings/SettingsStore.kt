@@ -386,7 +386,10 @@ class SettingsStore(
             riderName = RiderGreeting.sanitizeName(prefs.getString(KEY_RIDER_NAME, defaults.riderName)),
             welcomeRider = prefs.getBoolean(KEY_WELCOME_RIDER, defaults.welcomeRider),
             accentColor = AppAccentColor.fromStorage(prefs.getString(KEY_ACCENT_COLOR, defaults.accentColor.name)),
-            semicircleDisplay = prefs.getBoolean(KEY_SEMICIRCLE_DISPLAY, defaults.semicircleDisplay),
+            semicircleMode = SemicircleMode.fromStorage(
+                prefs.getString(KEY_SEMICIRCLE_MODE, null),
+                legacyEnabled = prefs.getBoolean(KEY_SEMICIRCLE_DISPLAY, false),
+            ),
         ).sanitized(debugBuild)
     }
 
@@ -542,7 +545,8 @@ class SettingsStore(
             putString(KEY_RIDER_NAME, s.riderName)
             putBoolean(KEY_WELCOME_RIDER, s.welcomeRider)
             putString(KEY_ACCENT_COLOR, s.accentColor.name)
-            putBoolean(KEY_SEMICIRCLE_DISPLAY, s.semicircleDisplay)
+            putString(KEY_SEMICIRCLE_MODE, s.semicircleMode.name)
+            remove(KEY_SEMICIRCLE_DISPLAY)
         }
     }
 
@@ -697,6 +701,7 @@ class SettingsStore(
         private const val KEY_WELCOME_RIDER = "welcome_rider"
         private const val KEY_ACCENT_COLOR = "accent_color"
         private const val KEY_SEMICIRCLE_DISPLAY = "semicircle_display"
+        private const val KEY_SEMICIRCLE_MODE = "semicircle_mode"
         private const val KEY_RESUME_AFTER_KILL = "resume_after_kill"
         private const val KEY_QUIET_REACTION = "quiet_reaction"
         private const val KEY_STRONGER_VIDEO = "stronger_video"
