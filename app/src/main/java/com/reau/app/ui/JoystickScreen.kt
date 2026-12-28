@@ -128,6 +128,19 @@ fun JoystickScreen(settings: REauSettings, onSettings: (REauSettings) -> Unit, o
                         GhostButton(R.drawable.ic_ms_restart_alt, stringResource(R.string.joystick_reset), "reset_joystick", {
                             onSettings(settings.copy(joystick = profile.preset))
                         })
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            GhostButton(R.drawable.ic_ms_sync, stringResource(R.string.joystick_cycle_profile), "cycle_joystick_profile", {
+                                val next = com.reau.app.aa.CustomJoystickEditor.nextProfile(profile)
+                                onSettings(settings.copy(joystickProfile = next, joystick = next.preset))
+                            }, Modifier.weight(1f))
+                            GhostButton(R.drawable.ic_ms_gamepad, stringResource(R.string.joystick_swap_sides), "swap_joystick_sides", {
+                                val left = Slot(mode, Control.LEFT, Gesture.ONCE)
+                                val right = Slot(mode, Control.RIGHT, Gesture.ONCE)
+                                com.reau.app.aa.CustomJoystickEditor.swap(page, left, right)?.let {
+                                    onSettings(settings.copy(joystick = it.encode()))
+                                }
+                            }, Modifier.weight(1f))
+                        }
                     }
                 }
                 SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) {

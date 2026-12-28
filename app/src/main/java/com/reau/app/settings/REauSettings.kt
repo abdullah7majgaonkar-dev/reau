@@ -393,6 +393,10 @@ data class REauSettings(
      * published, and posts one notification per version ([com.reau.app.update.UpdateNotice]). REau downloads and installs nothing itself. On by default; off cancels the daily job.
      */
     val updateNotice: Boolean = true,
+    /** Rider's local display name for the optional welcome greeting; never included in backups or bug reports. */
+    val riderName: String = "",
+    /** Shows a personalized welcome greeting on the home screen (and when enabled, greets the rider). */
+    val welcomeRider: Boolean = true,
 ) {
     /** The size the stream's encoder is built for: [videoFrame] after [sanitized] (528x304; the dash's own 526x300 only after the fall back, when no encoder takes 528x304). */
     val frameSize: DashConfig.FrameSize
@@ -629,6 +633,7 @@ data class REauSettings(
             buttonSize = buttonSize.coerceIn(ButtonOverlay.SIZE),
             infoRingData = infoRingData and com.reau.app.weather.RingData.ALL,
             infoRingSeconds = infoRingSeconds.coerceIn(com.reau.app.weather.RingOptions.SECONDS),
+            riderName = RiderGreeting.sanitizeName(riderName),
         )
         val content = framed.content
         val area = framed.frameSize

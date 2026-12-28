@@ -425,7 +425,8 @@ class MainActivity : ComponentActivity() {
         MainScreen(
             live.state().withSystemClosed(home.systemClosedAt)
                 .withWallpaperProblem(home.wallpaperProblem)
-                .withKeepAliveDue(home.keepAliveDue),
+                .withKeepAliveDue(home.keepAliveDue)
+                .withRider(live.settings.riderName, live.settings.welcomeRider),
             onToggle = { toggle(live.projection) },
             onOpenAndroidAutoSettings = { openAndroidAutoSettings() },
             onOpenSettings = { live.reload(); nav.inSettings = true },

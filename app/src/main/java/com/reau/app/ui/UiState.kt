@@ -53,6 +53,14 @@ data class MainUiState(
     val podPinTriesLeft: Int? = null,
     /** What the pod said (its version and serial) and whether one is kept, for the screen "Dados da moto" of the pod mode; nothing in the dash mode. */
     val podFacts: com.reau.app.pod.PodFacts = com.reau.app.pod.PodFacts(),
+    /** Rider's local display name shown when [welcomeRider] is enabled. */
+    val riderName: String = "",
+    /** Whether the welcome rider greeting banner is shown on the main screen. */
+    val welcomeRider: Boolean = true,
+    /** Optional pre-ride facts for [PreRideCheck]. */
+    val helmetConnected: Boolean = false,
+    val batteryPercent: Int? = null,
+    val batteryCharging: Boolean = false,
 ) {
     /** Whether Android Auto is installed; when not, its buttons lead to the store instead of to its settings. */
     val androidAutoInstalled: Boolean get() = androidAutoVersion != null
@@ -87,6 +95,10 @@ fun MainUiState.withWallpaperProblem(problem: com.reau.app.card.WallpaperProblem
 
 /** The state with whether the one notice before the first ride on a Xiaomi or realme phone is due. */
 fun MainUiState.withKeepAliveDue(due: Boolean): MainUiState = copy(keepAliveDue = due)
+
+/** The state with the rider's local greeting name and welcome toggle. */
+fun MainUiState.withRider(name: String, welcome: Boolean): MainUiState =
+    copy(riderName = com.reau.app.settings.RiderGreeting.sanitizeName(name), welcomeRider = welcome)
 
 /** What the main screen shows of the servers. */
 data class ServerUi(

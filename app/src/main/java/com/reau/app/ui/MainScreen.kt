@@ -112,8 +112,10 @@ fun MainScreen(
                         MainLook.systemClosedWarnings(state.systemClosedAtMs != null) +
                         MainLook.keepAliveWarnings(state.keepAliveDue, state.systemClosedAtMs != null)
                     for (warning in warnings) Warning(warning, state, onOpenAndroidAutoSettings, extras)
+                    val podSide = PodLook.podSide(p, state.podInUse)
+                    if (state.welcomeRider) WelcomeRiderCard(state.riderName, podSide)
                     if (p.podMode && p.phase == Phase.RUNNING) PodFallbackWarning()
-                    if (extras.firstStepsShown) FirstStepsCard(extras.onDismissFirstSteps, PodLook.podSide(p, state.podInUse))
+                    if (extras.firstStepsShown) FirstStepsCard(extras.onDismissFirstSteps, podSide)
                     if (extras.whatsNewShown) WhatsNewCard(extras.onSeeWhatsNew, extras.onDismissWhatsNew)
                     extras.updateCard?.let { UpdateAvailableCard(it, extras.onDismissUpdate) }
                     BridgeCard(
@@ -127,7 +129,8 @@ fun MainScreen(
                         },
                         stopping = p.stopping,
                     )
-                    ModeButtons(p, state.lockModeOn, extras, PodLook.podSide(p, state.podInUse))
+                    ModeButtons(p, state.lockModeOn, extras, podSide)
+                    PreRideChecklistCard(state, podSide)
                     GroupLabel(null, stringResource(R.string.shortcuts_label))
                     Shortcuts(state, onOpenAndroidAutoSettings, onOpenSettings, extras, say)
                     FootLines(state)

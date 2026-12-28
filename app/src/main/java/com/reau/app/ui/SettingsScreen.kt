@@ -85,6 +85,7 @@ fun SettingsScreen(
                         .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                 ) {
+                    RiderWelcomeGroup(settings, change)
                     // The groups of the mode (the dash's, as they always were, or the pod's): [SettingsSection.of].
                     for (section in SettingsSection.of(pod)) {
                         key(section) {
@@ -107,6 +108,7 @@ fun SettingsScreen(
                             }
                         }
                     }
+                    EnhancementsToolsGroup(settings, change, say, pod)
                 }
                 SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) {
                     Snackbar(it, Modifier.testTag("snackbar"), shape = MaterialTheme.shapes.small)

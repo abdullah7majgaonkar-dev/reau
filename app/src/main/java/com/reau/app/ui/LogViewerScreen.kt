@@ -151,14 +151,29 @@ private sealed interface TailState {
  */
 @Composable
 private fun FileEnd(file: File) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val state by produceState<TailState>(TailState.Reading, file) {
         value = withContext(Dispatchers.IO) {
             // The cut into the list's items is as heavy as the read: it is done here, not while composing.
             runCatching { LogFiles.tail(file, TAIL_BYTES) }.fold({ TailState.Ready(it, LogLines.items(it.text)) }, { TailState.Unreadable })
         }
     }
+    var severity by remember { mutableStateOf(com.reau.app.data.LogFilter.Severity.ALL) }
+    var subsystem by remember { mutableStateOf(com.reau.app.data.LogFilter.Subsystem.ALL) }
+    var query by remember { mutableStateOf("") }
+    val tagMark = remember { com.reau.app.video.ScreenTagMark() }
     val tail = (state as? TailState.Ready)?.tail
-    val items = (state as? TailState.Ready)?.items.orEmpty()
+    val rawItems = (state as? TailState.Ready)?.items.orEmpty()
+    val items = remember(rawItems, severity, subsystem, query) {
+        if (severity == com.reau.app.data.LogFilter.Severity.ALL && subsystem == com.reau.app.data.LogFilter.Subsystem.ALL && query.isBlank()) {
+            rawItems
+        } else {
+            val criteria = com.reau.app.data.LogFilter.Criteria(severity, subsystem, query)
+            rawItems.mapNotNull { block ->
+                com.reau.app.data.LogFilter.filterLines(block, criteria).takeIf { it.isNotEmpty() }?.joinToString("\n")
+            }
+        }
+    }
     val down = rememberLazyListState()
     // Opens on the newest: the last item goes to the top of the list, which cannot scroll past its end, so the screen is filled with the end.
     LaunchedEffect(items) { if (items.isNotEmpty()) down.scrollToItem(items.lastIndex) }
@@ -170,6 +185,55 @@ private fun FileEnd(file: File) {
             }
             return@Column
         }
+        val (warnCount, errCount) = remember(tail.text) { com.reau.app.data.LogFilter.countIssues(tail.text) }
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.material3.TextButton(onClick = {
+                severity = com.reau.app.data.LogFilter.Severity.entries[(severity.ordinal + 1) % com.reau.app.data.LogFilter.Severity.entries.size]
+            }) { Text("${severity.name} (W:$warnCount E:$errCount)", style = MaterialTheme.typography.labelSmall) }
+            androidx.compose.material3.TextButton(onClick = {
+                subsystem = com.reau.app.data.LogFilter.Subsystem.entries[(subsystem.ordinal + 1) % com.reau.app.data.LogFilter.Subsystem.entries.size]
+            }) { Text(subsystem.name, style = MaterialTheme.typography.labelSmall) }
+            androidx.compose.material3.TextButton(onClick = {
+                val facts = com.reau.app.data.BugReportFormatter.DeviceFacts(
+                    appVersion = com.reau.app.BuildConfig.VERSION_NAME,
+                    gitCommit = com.reau.app.BuildConfig.GIT_COMMIT,
+                    phoneModel = android.os.Build.MODEL.orEmpty(),
+                    androidRelease = android.os.Build.VERSION.RELEASE.orEmpty(),
+                    apiLevel = android.os.Build.VERSION.SDK_INT,
+                    androidAutoVersion = null,
+                    isMediaTek = com.reau.app.settings.MediaTekPhone.current,
+                    dashFirmware = null,
+                    panelMode = "Tripper",
+                )
+                val md = com.reau.app.data.BugReportFormatter.formatMarkdown(facts, com.reau.app.settings.REauSettings(), tail.text)
+                val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                cm?.setPrimaryClip(android.content.ClipData.newPlainText("REau bug report", md))
+                android.widget.Toast.makeText(context, R.string.enh_copied, android.widget.Toast.LENGTH_SHORT).show()
+            }) { Text(stringResource(R.string.log_copy_bug_report), style = MaterialTheme.typography.labelSmall) }
+            androidx.compose.material3.TextButton(onClick = {
+                val line = tagMark.record(
+                    nowMs = android.os.SystemClock.elapsedRealtime(),
+                    predicted = com.reau.app.video.ScreenNet.Screen.UNSURE,
+                    confidence = 0f,
+                    reader = com.reau.app.video.BarJudge.Reader.NET,
+                    actual = com.reau.app.video.ScreenTagMark.TagKind.OTHER,
+                    nightTheme = false,
+                    androidAutoVersion = null,
+                )
+                if (line != null) com.reau.app.data.RideDiagnostics.log("video", line)
+            }) { Text(stringResource(R.string.log_tag_wrong_screen), style = MaterialTheme.typography.labelSmall) }
+        }
+        androidx.compose.material3.OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            singleLine = true,
+            label = { Text(stringResource(R.string.log_filter_hint)) },
+            modifier = Modifier.fillMaxWidth(),
+        )
         if (tail.skippedBytes > 0) Skipped(tail.skippedBytes)
         // The sideways scroll holds the whole list: the lines are never wrapped, and the list is as wide as the widest item on the screen.
         Box(

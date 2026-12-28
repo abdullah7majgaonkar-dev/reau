@@ -19,6 +19,24 @@ object KeepAliveOpen {
     /** The extra the permissions editor reads the app's package name from. */
     internal const val MIUI_PACKAGE_EXTRA = "extra_pkgname"
 
+    /** ColorOS / realme UI / OxygenOS background startup managers (tried safely, falling back to AppDetails). */
+    internal const val COLOROS_SAFE_CENTER = "com.coloros.safecenter"
+    internal const val COLOROS_STARTUP = "com.coloros.safecenter.permission.startup.StartupAppListActivity"
+    internal const val COLOROS_STARTUP_ALT = "com.coloros.safecenter.startupapp.StartupAppListActivity"
+    internal const val OPLUS_SAFE_CENTER = "com.oplus.safecenter"
+    internal const val OPLUS_STARTUP = "com.oplus.safecenter.permission.startup.StartupAppListActivity"
+
+    /** FuntouchOS / OriginOS (vivo, iQOO) autostart managers. */
+    internal const val VIVO_PERMISSION = "com.vivo.permissionmanager"
+    internal const val VIVO_AUTOSTART = "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"
+    internal const val VIVO_SAFE = "com.iqoo.secure"
+    internal const val VIVO_SAFE_AUTOSTART = "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity"
+
+    /** EMUI / MagicOS (Huawei, Honor) startup managers. */
+    internal const val HUAWEI_MANAGER = "com.huawei.systemmanager"
+    internal const val HUAWEI_STARTUP = "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"
+    internal const val HUAWEI_PROTECT = "com.huawei.systemmanager.optimize.process.ProtectActivity"
+
     /** What is started: an activity of another app by name (with the app's package under [packageExtra], when it is asked for), or Android's page of the app's details. */
     sealed interface Target {
         data class Component(val packageName: String, val className: String, val packageExtra: String? = null) : Target
@@ -44,7 +62,23 @@ object KeepAliveOpen {
                 Alternative(Way.PERMISSIONS, Target.Component(MIUI_SECURITY, MIUI_PERMISSIONS, MIUI_PACKAGE_EXTRA)),
                 details,
             )
-            KeepAliveGuide.Brand.OPPO, KeepAliveGuide.Brand.VIVO, KeepAliveGuide.Brand.HUAWEI, KeepAliveGuide.Brand.OTHER -> listOf(details)
+            KeepAliveGuide.Brand.OPPO -> listOf(
+                Alternative(Way.AUTOSTART, Target.Component(OPLUS_SAFE_CENTER, OPLUS_STARTUP)),
+                Alternative(Way.AUTOSTART, Target.Component(COLOROS_SAFE_CENTER, COLOROS_STARTUP)),
+                Alternative(Way.AUTOSTART, Target.Component(COLOROS_SAFE_CENTER, COLOROS_STARTUP_ALT)),
+                details,
+            )
+            KeepAliveGuide.Brand.VIVO -> listOf(
+                Alternative(Way.AUTOSTART, Target.Component(VIVO_PERMISSION, VIVO_AUTOSTART)),
+                Alternative(Way.AUTOSTART, Target.Component(VIVO_SAFE, VIVO_SAFE_AUTOSTART)),
+                details,
+            )
+            KeepAliveGuide.Brand.HUAWEI -> listOf(
+                Alternative(Way.AUTOSTART, Target.Component(HUAWEI_MANAGER, HUAWEI_STARTUP)),
+                Alternative(Way.PERMISSIONS, Target.Component(HUAWEI_MANAGER, HUAWEI_PROTECT)),
+                details,
+            )
+            KeepAliveGuide.Brand.OTHER -> listOf(details)
         }
     }
 

@@ -336,8 +336,26 @@ private fun LockTexts(mode: ScreenLockMode, gaps: ScreenLock.TextGaps, kept: Loc
         LockHint(gaps, kept)
         // Only on the screen the screen-keep put over the phone's own lock screen, and only here, with the whole texts (the 5 s take it out with them).
         if (mode.overTheLock) KeepPause(mode)
+        GloveQuickStrip(mode)
     }
     Spacer(Modifier.height(0.dp))
+}
+
+@Composable
+private fun GloveQuickStrip(mode: ScreenLockMode) {
+    val tiles = GloveQuickActions.tiles(tripperPod = false, connected = true, spokenAlertsEnabled = false)
+    Row(
+        Modifier.fillMaxWidth().testTag("glove_quick_strip"),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    ) {
+        for (tile in tiles.take(3)) {
+            androidx.compose.material3.OutlinedButton(
+                onClick = { if (tile.id == GloveQuickActions.ActionId.STOP_PROJECTION) mode.swiped() },
+                enabled = tile.enabled,
+                modifier = Modifier.heightIn(min = tile.minSizeDp.dp),
+            ) { Text(tile.id.shortLabel, style = MaterialTheme.typography.labelLarge) }
+        }
+    }
 }
 
 /**

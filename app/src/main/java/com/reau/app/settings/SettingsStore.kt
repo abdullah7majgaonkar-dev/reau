@@ -383,6 +383,8 @@ class SettingsStore(
             webAudio = WebAudioMode.entries.firstOrNull { it.name == prefs.getString(KEY_WEB_AUDIO, null) } ?: defaults.webAudio,
             lockMode = if (prefs.contains(KEY_LOCK_MODE)) prefs.getBoolean(KEY_LOCK_MODE, false) else REauSettings.lockModeDefault(lockListed()),
             updateNotice = prefs.getBoolean(KEY_UPDATE_NOTICE, defaults.updateNotice),
+            riderName = RiderGreeting.sanitizeName(prefs.getString(KEY_RIDER_NAME, defaults.riderName)),
+            welcomeRider = prefs.getBoolean(KEY_WELCOME_RIDER, defaults.welcomeRider),
         ).sanitized(debugBuild)
     }
 
@@ -535,6 +537,8 @@ class SettingsStore(
             putBoolean(KEY_LOCK_MODE, s.lockMode)
             putBoolean(KEY_LOCK_MODE_0_3_100, true)
             putBoolean(KEY_UPDATE_NOTICE, s.updateNotice)
+            putString(KEY_RIDER_NAME, s.riderName)
+            putBoolean(KEY_WELCOME_RIDER, s.welcomeRider)
         }
     }
 
@@ -685,6 +689,8 @@ class SettingsStore(
         /** The mark that the lock mode was turned on once for the phones that stored it off before it came on by default ([lockModeOnce]). */
         private const val KEY_LOCK_MODE_0_3_100 = "lock_mode_on_0_3_100"
         private const val KEY_UPDATE_NOTICE = "update_notice"
+        private const val KEY_RIDER_NAME = "rider_name"
+        private const val KEY_WELCOME_RIDER = "welcome_rider"
         private const val KEY_RESUME_AFTER_KILL = "resume_after_kill"
         private const val KEY_QUIET_REACTION = "quiet_reaction"
         private const val KEY_STRONGER_VIDEO = "stronger_video"

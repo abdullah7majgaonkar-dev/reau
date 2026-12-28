@@ -186,6 +186,19 @@ android {
         getByName("benchmark").kotlin.directories.add("src/release/java")
     }
 
+    // Optional ABI splits (`-PreauAbiSplits=true`): builds smaller arm64-v8a/armeabi-v7a APKs alongside the universal APK
+    // without enabling R8 or changing the default reproducible universal release build.
+    if (providers.gradleProperty("reauAbiSplits").orNull == "true") {
+        splits {
+            abi {
+                isEnable = true
+                reset()
+                include("arm64-v8a", "armeabi-v7a")
+                isUniversalApk = true
+            }
+        }
+    }
+
     // A device that Gradle creates, starts and stops by itself, for the instrumented tests (`./gradlew pixel6Api34DebugAndroidTest`; see CONTRIBUTING). It is only
     // declared here: nothing downloads its system image until that task is run. ATD ("automated test device") is the light image for tests; REau does not
     // use Google Play services. The macrobenchmark module has its own device (a rooted image).
