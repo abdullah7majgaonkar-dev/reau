@@ -401,6 +401,20 @@ data class REauSettings(
     val accentColor: AppAccentColor = AppAccentColor.DEFAULT,
     /** How Android Auto adapts to the curved Tripper Dash glass ([SemicircleMode]). */
     val semicircleMode: SemicircleMode = SemicircleMode.DEFAULT,
+    /** Optional custom dash startup greeting template (`{name}` inserts rider name). */
+    val greetingTemplate: String = "",
+    /** Duration (3..20 s) the startup greeting stays on the bike display. */
+    val greetingDurationSec: Int = com.reau.app.video.WelcomeBadge.DEFAULT_DURATION_SEC,
+    /** Automatically enables priority DND while streaming to the bike and restores previous filter on stop. */
+    val quietRiding: Boolean = false,
+    /** Preferred clock/badge position on the Tripper Dash glass. */
+    val dashClockSpot: com.reau.app.video.DashVisualStyle.ClockSpot = com.reau.app.video.DashVisualStyle.ClockSpot.BOTTOM_CENTER,
+    /** Preferred accent color for bike-screen badge/greeting overlays. */
+    val dashAccentLook: com.reau.app.video.DashVisualStyle.AccentLook = com.reau.app.video.DashVisualStyle.AccentLook.AMBER,
+    /** Opt-in accelerometer + stillness crash detection countdown alarm (default off). */
+    val crashDetection: Boolean = false,
+    /** Shows rain-soon alerts in the Rider Hub / Weather tools. */
+    val rainAlerts: Boolean = true,
 ) {
     /** The size the stream's encoder is built for: [videoFrame] after [sanitized] (528x304; the dash's own 526x300 only after the fall back, when no encoder takes 528x304). */
     val frameSize: DashConfig.FrameSize

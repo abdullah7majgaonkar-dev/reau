@@ -51,11 +51,16 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- Android's dialog to leave REau out of battery optimization (the projection with the screen off). -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Optional Quiet Riding auto-DND (user grants policy access explicitly) and crash-alarm countdown vibration. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- Reading which Android Auto is installed (its version goes in the diagnostics log). Without this entry
          Android 11+ answers "no such package" for any app this one does not otherwise see. -->
     <queries>
         <package android:name="com.google.android.projection.gearhead" />
+        <package android:name="com.digilocker.android" />
+        <package android:name="com.nic.mparivahan" />
         <!-- The store app and the browser that can show Android Auto's page, when it is not installed (market: first, then https:). -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
@@ -109,6 +114,11 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
             <!-- A long press on the icon: "Turn on" (QuickStart). -->
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />

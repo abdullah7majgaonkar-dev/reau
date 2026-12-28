@@ -256,6 +256,9 @@ class MainActivity : ComponentActivity() {
         val action = QuickStart.actionAtCreate(savedInstanceState == null, intent?.action, savedInstanceState?.getString(QuickStart.PENDING_KEY), fromHistory)
         quickStart(intent, action)
         openSettingsFromNotice(intent)
+        if (com.reau.app.navigation.SharedPlacesStore.captureIntent(this, intent)) {
+            android.widget.Toast.makeText(this, getString(R.string.tier_place_saved), android.widget.Toast.LENGTH_SHORT).show()
+        }
         // What the last opening found about the system closing REau during a ride, still not dismissed (the opening's thread may add to it: SystemClosedRide.note).
         // Off the main thread: the first read of the kept preference is the disk (review of the plan 34, B3, 26/11/2026; the notice shows a moment later, as the Android Auto one does).
         // The one notice before the first ride on a Xiaomi or realme phone (KeepAliveNotice): due or not, as of now; read again at each return to the screen. It reads the SAME
@@ -708,6 +711,9 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         quickStart(intent)
         openSettingsFromNotice(intent)
+        if (com.reau.app.navigation.SharedPlacesStore.captureIntent(this, intent)) {
+            android.widget.Toast.makeText(this, getString(R.string.tier_place_saved), android.widget.Toast.LENGTH_SHORT).show()
+        }
     }
 
     /**

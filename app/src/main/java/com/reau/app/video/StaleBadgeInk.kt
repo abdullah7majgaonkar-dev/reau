@@ -25,15 +25,15 @@ object StaleBadgeInk {
     /** The gap between the pill and the frame's bottom edge. */
     private const val BOTTOM_GAP = 10
 
-    private fun paint() = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private fun paint(colorArgb: Int = AMBER) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Typeface.DEFAULT_BOLD
         textSize = LETTERS
-        color = AMBER
+        color = colorArgb
     }
 
     /** The badge saying [text], on a transparent bitmap of its box. */
-    fun render(text: String): Bitmap {
-        val ink = paint()
+    fun render(text: String, colorArgb: Int = AMBER): Bitmap {
+        val ink = paint(colorArgb)
         val width = ceil(ink.measureText(text) + 2 * PAD_X).toInt()
         val height = ceil(ink.fontMetrics.let { it.descent - it.ascent } + 2 * PAD_Y).toInt()
         val bitmap = createBitmap(width, height)

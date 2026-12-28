@@ -65,57 +65,108 @@ import java.util.Locale
  */
 @Composable
 internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) {
+    val context = LocalContext.current
+    val sayToast: (String) -> Unit = { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
     var editingName by rememberSaveable { mutableStateOf(false) }
     var pickingColor by rememberSaveable { mutableStateOf(false) }
     var pickingSemicircle by rememberSaveable { mutableStateOf(false) }
+    var showGreetingStyle by rememberSaveable { mutableStateOf(false) }
+    var showQuiet by rememberSaveable { mutableStateOf(false) }
+    var showHeadset by rememberSaveable { mutableStateOf(false) }
+    var searchTarget by remember { mutableStateOf<SettingsSearch.Target?>(null) }
     val currentName = RiderGreeting.displayNameOrNull(s.riderName)
-    SettingsGroup(
-        R.drawable.ic_ms_two_wheeler,
-        stringResource(R.string.group_rider),
-        listOf(
-            {
-                PickerRow(
-                    stringResource(R.string.rider_name_title),
-                    currentName ?: stringResource(R.string.rider_name_empty),
-                    { editingName = true },
-                    "rider_name",
-                    sub = stringResource(R.string.rider_name_sub),
-                    now = true,
-                )
-            },
-            {
-                SwitchRow(
-                    stringResource(R.string.welcome_rider_title),
-                    s.welcomeRider,
-                    { change(s.copy(welcomeRider = it)) },
-                    "welcome_rider",
-                    sub = stringResource(R.string.welcome_rider_sub),
-                    now = true,
-                )
-            },
-            {
-                PickerRow(
-                    stringResource(R.string.accent_color_title),
-                    stringResource(accentLabelRes(s.accentColor)),
-                    { pickingColor = true },
-                    "accent_color",
-                    sub = stringResource(R.string.accent_color_sub),
-                    now = true,
-                )
-            },
-            {
-                PickerRow(
-                    stringResource(R.string.semicircle_display_title),
-                    stringResource(semicircleLabelRes(s.semicircleMode)),
-                    { pickingSemicircle = true },
-                    "semicircle_mode",
-                    sub = stringResource(R.string.semicircle_display_sub),
-                    now = true,
-                )
-            },
-        ),
-        tag = "group_rider",
-    )
+    val headsetSummary = remember { readHeadsetSummary(context) }
+
+    Column(Modifier.fillMaxWidth()) {
+        SettingsSearchBar(onSelect = { target ->
+            when (target) {
+                SettingsSearch.Target.RIDER_NAME -> editingName = true
+                SettingsSearch.Target.APP_COLOR -> pickingColor = true
+                SettingsSearch.Target.SEMICIRCLE_MODE -> pickingSemicircle = true
+                SettingsSearch.Target.DASH_STYLE, SettingsSearch.Target.GREETING -> showGreetingStyle = true
+                SettingsSearch.Target.QUIET_RIDING -> showQuiet = true
+                SettingsSearch.Target.HEADSET_BATTERY -> showHeadset = true
+                else -> searchTarget = target
+            }
+        })
+        SettingsGroup(
+            R.drawable.ic_ms_two_wheeler,
+            stringResource(R.string.group_rider),
+            listOf(
+                {
+                    PickerRow(
+                        stringResource(R.string.rider_name_title),
+                        currentName ?: stringResource(R.string.rider_name_empty),
+                        { editingName = true },
+                        "rider_name",
+                        sub = stringResource(R.string.rider_name_sub),
+                        now = true,
+                    )
+                },
+                {
+                    SwitchRow(
+                        stringResource(R.string.welcome_rider_title),
+                        s.welcomeRider,
+                        { change(s.copy(welcomeRider = it)) },
+                        "welcome_rider",
+                        sub = stringResource(R.string.welcome_rider_sub),
+                        now = true,
+                    )
+                },
+                {
+                    PickerRow(
+                        stringResource(R.string.accent_color_title),
+                        stringResource(accentLabelRes(s.accentColor)),
+                        { pickingColor = true },
+                        "accent_color",
+                        sub = stringResource(R.string.accent_color_sub),
+                        now = true,
+                    )
+                },
+                {
+                    PickerRow(
+                        stringResource(R.string.semicircle_display_title),
+                        stringResource(semicircleLabelRes(s.semicircleMode)),
+                        { pickingSemicircle = true },
+                        "semicircle_mode",
+                        sub = stringResource(R.string.semicircle_display_sub),
+                        now = true,
+                    )
+                },
+                {
+                    PickerRow(
+                        stringResource(R.string.tier_greeting_title),
+                        "${s.greetingDurationSec}s",
+                        { showGreetingStyle = true },
+                        "greeting_dash_style",
+                        sub = stringResource(R.string.tier_greeting_sub),
+                        now = true,
+                    )
+                },
+                {
+                    PickerRow(
+                        stringResource(R.string.tier_quiet_title),
+                        stringResource(if (s.quietRiding) R.string.enh_on else R.string.tier_off),
+                        { showQuiet = true },
+                        "quiet_riding",
+                        sub = stringResource(R.string.tier_quiet_sub),
+                        now = true,
+                    )
+                },
+                {
+                    PickerRow(
+                        stringResource(R.string.tier_headset_title),
+                        headsetSummary,
+                        { showHeadset = true },
+                        "headset_battery",
+                        sub = stringResource(R.string.tier_headset_sub),
+                        now = true,
+                    )
+                },
+            ),
+            tag = "group_rider",
+        )
+    }
     if (editingName) {
         RiderNameDialog(
             initial = s.riderName,
@@ -145,6 +196,25 @@ internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) 
             },
             onDismiss = { pickingSemicircle = false },
         )
+    }
+    if (showGreetingStyle) {
+        GreetingAndDashStyleDialog(s, change) { showGreetingStyle = false }
+    }
+    if (showQuiet) {
+        QuietRidingDialog(s, change) { showQuiet = false }
+    }
+    if (showHeadset) {
+        HeadsetBatteryDialog { showHeadset = false }
+    }
+    when (searchTarget) {
+        SettingsSearch.Target.RIDER_PROFILE -> RiderProfileDialog(sayToast) { searchTarget = null }
+        SettingsSearch.Target.FUEL_COST -> FuelCostDialog(sayToast) { searchTarget = null }
+        SettingsSearch.Target.RIDE_HISTORY -> RideHistoryDialog(s, sayToast) { searchTarget = null }
+        SettingsSearch.Target.CRASH_DETECTION -> CrashSafetyDialog(s, change) { searchTarget = null }
+        SettingsSearch.Target.RAIN_ALERT -> RainAlertsDialog(s, change) { searchTarget = null }
+        SettingsSearch.Target.TELEMETRY_OVERLAY -> TelemetryOverlayDialog(s) { searchTarget = null }
+        SettingsSearch.Target.SHARED_PLACES -> SharedPlacesDialog(sayToast) { searchTarget = null }
+        else -> Unit
     }
 }
 
@@ -316,6 +386,13 @@ internal fun EnhancementsToolsGroup(s: REauSettings, change: (REauSettings) -> U
     var showChecksum by rememberSaveable { mutableStateOf(false) }
     var showTouring by rememberSaveable { mutableStateOf(false) }
     var showAutomation by rememberSaveable { mutableStateOf(false) }
+    var showProfile by rememberSaveable { mutableStateOf(false) }
+    var showFuel by rememberSaveable { mutableStateOf(false) }
+    var showRides by rememberSaveable { mutableStateOf(false) }
+    var showCrash by rememberSaveable { mutableStateOf(false) }
+    var showRain by rememberSaveable { mutableStateOf(false) }
+    var showHud by rememberSaveable { mutableStateOf(false) }
+    var showPlaces by rememberSaveable { mutableStateOf(false) }
 
     val mtApplied = MediaTekCompatPreset.isApplied(s)
     val mtSub = when {
@@ -328,6 +405,69 @@ internal fun EnhancementsToolsGroup(s: REauSettings, change: (REauSettings) -> U
         R.drawable.ic_ms_tune,
         stringResource(R.string.group_enhancements),
         listOf(
+            {
+                NavRow(
+                    stringResource(R.string.tier_profile_title),
+                    { showProfile = true },
+                    "tier_rider_profile",
+                    sub = stringResource(R.string.tier_profile_sub),
+                    icon = R.drawable.ic_ms_description,
+                )
+            },
+            {
+                NavRow(
+                    stringResource(R.string.tier_fuel_title),
+                    { showFuel = true },
+                    "tier_fuel_cost",
+                    sub = stringResource(R.string.tier_fuel_sub),
+                    icon = R.drawable.ic_ms_local_gas_station,
+                )
+            },
+            {
+                NavRow(
+                    stringResource(R.string.tier_rides_title),
+                    { showRides = true },
+                    "tier_ride_history",
+                    sub = stringResource(R.string.tier_rides_sub),
+                    icon = R.drawable.ic_ms_speed,
+                )
+            },
+            {
+                NavRow(
+                    stringResource(R.string.tier_crash_title),
+                    { showCrash = true },
+                    "tier_crash_safety",
+                    sub = stringResource(R.string.tier_crash_sub),
+                    icon = R.drawable.ic_ms_shield,
+                )
+            },
+            {
+                NavRow(
+                    stringResource(R.string.tier_rain_title),
+                    { showRain = true },
+                    "tier_rain_alerts",
+                    sub = stringResource(R.string.tier_rain_sub),
+                    icon = R.drawable.ic_ms_weather,
+                )
+            },
+            {
+                NavRow(
+                    stringResource(R.string.tier_hud_title),
+                    { showHud = true },
+                    "tier_hud_overlay",
+                    sub = stringResource(R.string.tier_hud_sub),
+                    icon = R.drawable.ic_ms_image,
+                )
+            },
+            {
+                NavRow(
+                    stringResource(R.string.tier_places_title),
+                    { showPlaces = true },
+                    "tier_shared_places",
+                    sub = stringResource(R.string.tier_places_sub),
+                    icon = R.drawable.ic_ms_map,
+                )
+            },
             {
                 NavRow(
                     stringResource(R.string.enh_profiles_title),
@@ -409,6 +549,13 @@ internal fun EnhancementsToolsGroup(s: REauSettings, change: (REauSettings) -> U
         tag = "group_enhancements",
     )
 
+    if (showProfile) RiderProfileDialog(say) { showProfile = false }
+    if (showFuel) FuelCostDialog(say) { showFuel = false }
+    if (showRides) RideHistoryDialog(s, say) { showRides = false }
+    if (showCrash) CrashSafetyDialog(s, change) { showCrash = false }
+    if (showRain) RainAlertsDialog(s, change) { showRain = false }
+    if (showHud) TelemetryOverlayDialog(s) { showHud = false }
+    if (showPlaces) SharedPlacesDialog(say) { showPlaces = false }
     if (showProfiles) BikeProfilesDialog(s, change, say) { showProfiles = false }
     if (showBackup) SettingsBackupDialog(context, s, change, say) { showBackup = false }
     if (showPerAppFit) PerAppFitDialog(s, say) { showPerAppFit = false }

@@ -814,6 +814,7 @@ internal class LiveSides(
                 compositor.setOverlay(it.overlay)
                 compositor.setButtonOverlay(it.buttonLook)
                 compositor.setSemicircleMask(it.semicircleMode.usesArcMask)
+                compositor.setBadgeColor(it.dashAccentLook.argb)
             }
         }
         if (started && receiver != null) {
@@ -827,30 +828,42 @@ internal class LiveSides(
         }
         scope.launch { ProjectionMachine.dashLinks(session.state).collect { report(ProjectionEvent.DashChanged(it)) } }
         if (started) {
+            val quietRiding = QuietRidingController()
+            val nm = appContext.getSystemService(android.app.NotificationManager::class.java)
             scope.launch {
                 var wasStreaming = false
                 session.state.collect { state ->
                     val streaming = state == com.reau.app.dash.DashState.STREAMING
                     if (streaming && !wasStreaming) {
                         val settingsNow = tuned
+                        if (nm != null && settingsNow?.quietRiding == true) {
+                            quietRiding.onBikeStreaming(true, nm.isNotificationPolicyAccessGranted, nm.currentInterruptionFilter)?.let { next ->
+                                runCatching { nm.setInterruptionFilter(next) }
+                            }
+                        }
                         if (settingsNow?.welcomeRider == true) {
                             val text = com.reau.app.video.WelcomeBadge.format(
                                 settingsNow.riderName,
                                 namedFormat = { appContext.getString(R.string.bike_welcome_named, it) },
                                 fallback = appContext.getString(R.string.bike_welcome_default),
+                                customTemplate = settingsNow.greetingTemplate,
                             )
                             welcomeJob?.cancel()
                             badgeWelcome = text
+                            compositor.setBadgeColor(settingsNow.dashAccentLook.argb)
                             showBadge(); compositor.redrawNow()
                             RideDiagnostics.log("dash", "showing welcome badge on display")
                             welcomeJob = scope.launch {
-                                delay(com.reau.app.video.WelcomeBadge.SHOW_MS)
+                                delay(com.reau.app.video.WelcomeBadge.durationMs(settingsNow.greetingDurationSec))
                                 badgeWelcome = null
                                 showBadge(); compositor.redrawNow()
                                 RideDiagnostics.log("dash", "welcome badge cleared")
                             }
                         }
                     } else if (!streaming && wasStreaming) {
+                        quietRiding.onBikeStopped()?.let { prev ->
+                            if (nm != null && nm.isNotificationPolicyAccessGranted) runCatching { nm.setInterruptionFilter(prev) }
+                        }
                         welcomeJob?.cancel()
                         welcomeJob = null
                         if (badgeWelcome != null) {
@@ -1762,6 +1775,9 @@ internal class LiveSides(
             if (LiveTuning.Step.REFIT in steps) shown.changed(fitOf(settings))
             if (!wallpaper && before.semicircleMode.usesArcMask != settings.semicircleMode.usesArcMask) {
                 compositor.setSemicircleMask(settings.semicircleMode.usesArcMask)
+            }
+            if (!wallpaper && before.dashAccentLook != settings.dashAccentLook) {
+                compositor.setBadgeColor(settings.dashAccentLook.argb)
             }
             // A burst of changes opens one session, [SessionSettle.IN_USE_MS] after the last, with its values.
             if (LiveTuning.Step.NEW_ANDROID_AUTO_SESSION in steps) {

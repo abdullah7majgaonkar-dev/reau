@@ -390,6 +390,19 @@ class SettingsStore(
                 prefs.getString(KEY_SEMICIRCLE_MODE, null),
                 legacyEnabled = prefs.getBoolean(KEY_SEMICIRCLE_DISPLAY, false),
             ),
+            greetingTemplate = prefs.getString(KEY_GREETING_TEMPLATE, defaults.greetingTemplate).orEmpty()
+                .take(com.reau.app.video.WelcomeBadge.MAX_TEMPLATE_LEN),
+            greetingDurationSec = prefs.getInt(KEY_GREETING_DURATION, defaults.greetingDurationSec)
+                .coerceIn(com.reau.app.video.WelcomeBadge.DURATION_SEC_RANGE),
+            quietRiding = prefs.getBoolean(KEY_QUIET_RIDING, defaults.quietRiding),
+            dashClockSpot = com.reau.app.video.DashVisualStyle.ClockSpot.fromStorage(
+                prefs.getString(KEY_DASH_CLOCK_SPOT, defaults.dashClockSpot.name),
+            ),
+            dashAccentLook = com.reau.app.video.DashVisualStyle.AccentLook.fromStorage(
+                prefs.getString(KEY_DASH_ACCENT_LOOK, defaults.dashAccentLook.name),
+            ),
+            crashDetection = prefs.getBoolean(KEY_CRASH_DETECTION, defaults.crashDetection),
+            rainAlerts = prefs.getBoolean(KEY_RAIN_ALERTS, defaults.rainAlerts),
         ).sanitized(debugBuild)
     }
 
@@ -547,6 +560,13 @@ class SettingsStore(
             putString(KEY_ACCENT_COLOR, s.accentColor.name)
             putString(KEY_SEMICIRCLE_MODE, s.semicircleMode.name)
             remove(KEY_SEMICIRCLE_DISPLAY)
+            putString(KEY_GREETING_TEMPLATE, s.greetingTemplate)
+            putInt(KEY_GREETING_DURATION, s.greetingDurationSec)
+            putBoolean(KEY_QUIET_RIDING, s.quietRiding)
+            putString(KEY_DASH_CLOCK_SPOT, s.dashClockSpot.name)
+            putString(KEY_DASH_ACCENT_LOOK, s.dashAccentLook.name)
+            putBoolean(KEY_CRASH_DETECTION, s.crashDetection)
+            putBoolean(KEY_RAIN_ALERTS, s.rainAlerts)
         }
     }
 
@@ -702,6 +722,13 @@ class SettingsStore(
         private const val KEY_ACCENT_COLOR = "accent_color"
         private const val KEY_SEMICIRCLE_DISPLAY = "semicircle_display"
         private const val KEY_SEMICIRCLE_MODE = "semicircle_mode"
+        private const val KEY_GREETING_TEMPLATE = "greeting_template"
+        private const val KEY_GREETING_DURATION = "greeting_duration_sec"
+        private const val KEY_QUIET_RIDING = "quiet_riding"
+        private const val KEY_DASH_CLOCK_SPOT = "dash_clock_spot"
+        private const val KEY_DASH_ACCENT_LOOK = "dash_accent_look"
+        private const val KEY_CRASH_DETECTION = "crash_detection"
+        private const val KEY_RAIN_ALERTS = "rain_alerts"
         private const val KEY_RESUME_AFTER_KILL = "resume_after_kill"
         private const val KEY_QUIET_REACTION = "quiet_reaction"
         private const val KEY_STRONGER_VIDEO = "stronger_video"

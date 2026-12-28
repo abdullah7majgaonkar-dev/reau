@@ -478,6 +478,13 @@ class DashCompositor(private val log: (String) -> Unit) {
      * Shows the badge saying [text] on the dash's video from the next frame (the "picture stuck" one, or the "waiting for Android Auto"
      * notice); null takes it off. With [leavesWithPicture] it also goes by itself the moment the next picture of Android Auto is latched.
      */
+    private var badgeColorArgb: Int = com.reau.app.video.DashVisualStyle.AccentLook.AMBER.argb
+
+    /** Updates the text color used for the dash welcome/status badge pill. */
+    fun setBadgeColor(colorArgb: Int) = onGlThread(wait = false) {
+        badgeColorArgb = colorArgb
+    }
+
     fun setStaleBadge(text: String?, leavesWithPicture: Boolean = false, redraw: Boolean = false) = onGlThread(wait = false) {
         badgeLeavesWithPicture = text != null && leavesWithPicture
         if (text == staleBadge) return@onGlThread
@@ -486,7 +493,7 @@ class DashCompositor(private val log: (String) -> Unit) {
             if (text == null) {
                 gl.setBadge(null)
             } else {
-                val picture = StaleBadgeInk.render(text)
+                val picture = StaleBadgeInk.render(text, badgeColorArgb)
                 gl.setBadge(picture)
                 picture.recycle()
             }

@@ -13,22 +13,34 @@ object WelcomeBadge {
     /** Caps the displayed rider name so the pill always fits cleanly inside the circular glass. */
     const val MAX_BADGE_NAME_LEN = 20
 
+    /** Clamped startup greeting duration range in seconds. */
+    val DURATION_SEC_RANGE = 3..20
+    const val DEFAULT_DURATION_SEC = 8
+    const val MAX_TEMPLATE_LEN = 36
+
+    /** Computes duration in milliseconds clamped to [DURATION_SEC_RANGE]. */
+    fun durationMs(seconds: Int): Long = seconds.coerceIn(DURATION_SEC_RANGE) * 1_000L
+
     /**
-     * Builds the badge text shown on the dash. Returns [fallback] when [riderName] is blank or
-     * contains no printable characters after sanitization.
+     * Builds the badge text shown on the dash. If [customTemplate] is non-blank, replaces `{name}`
+     * with the sanitized rider name (or `"Rider"` if blank). Otherwise falls back to [namedFormat]/[fallback].
      */
     fun format(
         riderName: String?,
         namedFormat: (String) -> String = { "Welcome $it" },
         fallback: String = "Welcome, Rider",
+        customTemplate: String = "",
     ): String {
-        val clean = RiderGreeting.displayNameOrNull(riderName) ?: return fallback
-        val shortened = if (clean.length > MAX_BADGE_NAME_LEN) {
-            clean.take(MAX_BADGE_NAME_LEN - 1).trimEnd() + "…"
-        } else {
-            clean
+        val clean = RiderGreeting.displayNameOrNull(riderName)
+        val shortened = clean?.let {
+            if (it.length > MAX_BADGE_NAME_LEN) it.take(MAX_BADGE_NAME_LEN - 1).trimEnd() + "…" else it
         }
-        return namedFormat(shortened)
+        val tpl = customTemplate.replace('\n', ' ').replace('\r', ' ').trim().take(MAX_TEMPLATE_LEN)
+        return when {
+            tpl.isNotEmpty() -> tpl.replace("{name}", shortened ?: "Rider")
+            shortened != null -> namedFormat(shortened)
+            else -> fallback
+        }
     }
 
     /**
