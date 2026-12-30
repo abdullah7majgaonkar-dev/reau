@@ -92,7 +92,7 @@ object DashHudRenderer {
     }
 
     /** Renders a dark startup welcome card with an original vector motorcycle silhouette. */
-    fun renderWelcomeCard(text: String, style: DashOpeningStyle, accentArgb: Int): Bitmap {
+    fun renderWelcomeCard(text: String, openingStyle: DashOpeningStyle, accentArgb: Int): Bitmap {
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = accentArgb
             textSize = 22f
@@ -119,17 +119,17 @@ object DashHudRenderer {
         val rect = RectF(2f, 2f, width - 2f, CARD_H - 2f)
         canvas.drawRoundRect(rect, 22f, 22f, bg)
         canvas.drawRoundRect(rect, 22f, 22f, border)
-        val bikeLabel = when (style) {
+        val bikeLabel = when (openingStyle) {
             DashOpeningStyle.HIMALAYAN_450 -> "HIMALAYAN 450"
             DashOpeningStyle.GUERRILLA_450 -> "GUERRILLA 450"
             DashOpeningStyle.BEAR_650 -> "BEAR 650"
             DashOpeningStyle.TEXT_ONLY -> ""
         }
-        if (style != DashOpeningStyle.TEXT_ONLY) {
-            drawBikeSilhouette(canvas, width / 2f, 44f, style, accentArgb)
+        if (openingStyle != DashOpeningStyle.TEXT_ONLY) {
+            drawBikeSilhouette(canvas, width / 2f, 44f, openingStyle, accentArgb)
             canvas.drawText(bikeLabel, width / 2f, 84f, subPaint)
         }
-        val textY = if (style == DashOpeningStyle.TEXT_ONLY) 72f else 112f
+        val textY = if (openingStyle == DashOpeningStyle.TEXT_ONLY) 72f else 112f
         canvas.drawText(text, width / 2f, textY, textPaint)
         return bitmap
     }
@@ -323,7 +323,7 @@ object DashHudRenderer {
     }
 
     /** Clean original geometric motorcycle silhouettes (zero external/copied assets). */
-    private fun drawBikeSilhouette(canvas: Canvas, cx: Float, baseY: Float, style: DashOpeningStyle, accentArgb: Int) {
+    private fun drawBikeSilhouette(canvas: Canvas, cx: Float, baseY: Float, openingStyle: DashOpeningStyle, accentArgb: Int) {
         val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = accentArgb
             style = Paint.Style.STROKE
@@ -341,7 +341,7 @@ object DashHudRenderer {
             lineTo(cx - 10f, baseY - 18f)
             lineTo(cx + 12f, baseY - 18f)
             lineTo(frontX, baseY)
-            when (style) {
+            when (openingStyle) {
                 DashOpeningStyle.HIMALAYAN_450 -> {
                     // Tall adventure windscreen & front beak
                     moveTo(cx + 12f, baseY - 18f)

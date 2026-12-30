@@ -858,8 +858,11 @@ internal class LiveSides(
             scope.launch {
                 while (isActive) {
                     tuned?.let { syncDashHud(it) }
-                    val fast = tuned?.let { it.dashClockEnabled && it.dashClockSeconds || it.dashSpeedLook != com.reau.app.video.DashVisualStyle.SpeedLook.OFF } == true
-                    delay(if (fast) 1_000L else 10_000L)
+                    val tickFast = tuned?.let {
+                        (it.dashClockEnabled && it.dashClockSeconds) ||
+                            it.dashSpeedLook != com.reau.app.video.DashVisualStyle.SpeedLook.OFF
+                    } == true
+                    delay(if (tickFast) 1_000L else 10_000L)
                 }
             }
         }
