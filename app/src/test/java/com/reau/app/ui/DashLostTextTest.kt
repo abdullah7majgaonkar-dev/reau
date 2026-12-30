@@ -34,6 +34,7 @@ class DashLostTextTest {
 
     private fun strings(dir: String) = File("src/main/res/$dir/strings.xml").readText()
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `both languages carry the seconds and say what to do after a minute`() {
         val en = strings("values")

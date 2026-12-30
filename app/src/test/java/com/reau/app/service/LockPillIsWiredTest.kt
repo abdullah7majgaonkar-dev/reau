@@ -59,6 +59,7 @@ class LockPillIsWiredTest {
         assertTrue("drawPill(canvas, words.height, AMBER)" in lock && "drawIcon(canvas, PADLOCK," in lock)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the words are in the ten languages and quote the button's own label`() {
         val dirs = listOf("values")

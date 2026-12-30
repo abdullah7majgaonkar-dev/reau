@@ -57,6 +57,7 @@ class ExperimentalMarkTest {
         assertFalse("the Thai word for test is not the mark", ExperimentalMark.marks("ทดสอบการเตือน", "ทดสอบ"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the Korean word for experimental marks a row when it stands alone, as the titles write it, and not with a particle or a suffix after it`() {
         assertTrue(ExperimentalMark.marks("자동 재개 (실험)", null))
@@ -79,6 +80,7 @@ class ExperimentalMarkTest {
             .map { it.groupValues[1] }.toSet()
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `exactly the rows the app calls experimental are red today, in the four languages`() {
         // 26/11/2026 (the owner's request): what 0.4.0 added and the bike has not yet proved is red and says "(experimental)" in its title:
@@ -108,6 +110,7 @@ class ExperimentalMarkTest {
         assertFalse("the real route has no row any more", strings.contains("name=\"route_extras_sub\""))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the Hindi titles of the experimental rows say prayogik, so they are red as the others`() {
         val hindi = File("src/main/res/values-hi/strings.xml").readText()
@@ -137,6 +140,7 @@ class ExperimentalMarkTest {
         assertFalse(strings.contains("name=\"experimental_legend\""))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the debug section is called Depuração, and the group Avançado (18-12-2026) is another one, with no red letters`() {
         assertEquals("Depuração", text("debug_title"))

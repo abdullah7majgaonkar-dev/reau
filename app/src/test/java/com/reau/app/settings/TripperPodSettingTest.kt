@@ -126,6 +126,7 @@ class TripperPodSettingTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the (i) of the selector says what each panel is, that each keeps its pairing, that it changes only with REau off and counts from the next Ligar`() {
         val said = mapOf(

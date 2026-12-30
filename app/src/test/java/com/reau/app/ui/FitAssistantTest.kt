@@ -209,6 +209,7 @@ class FitAssistantTest {
         return Regex("""<string name="$name">(.*?)</string>""").find(strings)?.groupValues?.get(1) ?: error("no $name in $folder")
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the texts are in the three languages and say what the rider is to look at`() {
         val words = mapOf(

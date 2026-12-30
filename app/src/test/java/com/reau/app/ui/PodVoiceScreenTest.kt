@@ -72,6 +72,7 @@ class PodVoiceScreenTest {
         assertTrue("within the pod's ceiling", Help.of(HelpScreenId.AA_SCREEN, pod = true).size <= Help.MAX_PER_SCREEN_POD)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the notice and the help say the wind in every language and are not the English text`() {
         val wind = mapOf("values" to "wind")

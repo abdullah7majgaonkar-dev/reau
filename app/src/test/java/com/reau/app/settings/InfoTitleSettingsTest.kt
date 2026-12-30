@@ -103,6 +103,7 @@ class InfoTitleSettingsTest {
         assertFalse("and so with the new defaults (21/11/2026)", ProjectionService.foregroundNeeds(REauSettings(), true, true).gps)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the switch is the first row of the ring's choices, applied at once, with its texts in the three languages`() {
         val panel = source("ui/FitPanel.kt")

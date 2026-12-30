@@ -509,6 +509,7 @@ class PodBackTest {
         assertFalse("REQUEST_COMPANION" in manifest || "COMPANION_RUN_IN_BACKGROUND" in manifest)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the strings of the row are in the four languages`() {
         val names = listOf("pod_back_title", "pod_back_offer_sub", "pod_back_allow", "pod_back_try_again", "pod_back_retry_sub", "pod_back_not_found_sub", "pod_back_done", "pod_back_stop_first_sub", "pod_back_done_sub")

@@ -209,6 +209,7 @@ class WhatsNewTest {
         assertNotNull(File("../scripts/novidades.py").takeIf { it.isFile })
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the strings are in the nine languages with the same placeholders`() {
         val names = listOf("whats_new_title", "whats_new_card_text", "whats_new_see", "whats_new_dismiss", "help_whats_new_button")

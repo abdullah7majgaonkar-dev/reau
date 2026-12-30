@@ -72,6 +72,7 @@ class PodKeyboardHintGuardsTest {
         assertTrue("the sheet shows only the question asked for", "Help.of(screen, pod).filter { only == null || it.tag == only }" in kotlin("ui/HelpSheet.kt"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the tip's words are in the four languages and say the key of the keyboard that opens the phone's`() {
         val words = mapOf(

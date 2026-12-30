@@ -14,6 +14,7 @@ class AnswerCallsTextTest {
     private val strings = File("src/main/res/values-pt/strings.xml").readText()
     private val text: String = Regex("""<string name="answer_calls">(.*?)</string>""").find(strings)!!.groupValues[1]
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the switch speaks of the sides and the centre, never of holding`() {
         assertFalse(text, text.contains("segur", ignoreCase = true))
@@ -24,12 +25,14 @@ class AnswerCallsTextTest {
         assertTrue(text, text.contains("o centro desliga"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the switch still says where it works, that it is on by default and what it needs`() {
         assertTrue(text, text.contains("nos dois modos do painel"))
         assertTrue(text, text.contains("Vem ligada, mas só age depois que as permissões de telefone forem liberadas"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the map and media tabs have no note about calls, the call tab explains them`() {
         for (folder in listOf("values")) {

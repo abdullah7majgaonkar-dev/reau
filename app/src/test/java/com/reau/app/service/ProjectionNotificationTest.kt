@@ -106,6 +106,7 @@ class ProjectionNotificationTest {
         assertEquals(1_000_000L - 252_000L, ProjectionNotification.startedWall(startedElapsed = 48_000, nowElapsed = 300_000, nowWall = 1_000_000))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `streaming, the notification says what the screen says, Android Auto on the dash and not an image`() {
         // A ride: the notification said "Imagem no painel" while Android Auto went to the dash (the image is the wallpaper's).
@@ -114,6 +115,7 @@ class ProjectionNotificationTest {
         assertEquals(text("sub_streaming"), text("notif_text_streaming"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the notification of the projection that stopped for the dash being gone says the minutes in every form of the plural`() {
         for (path in listOf("src/main/res/values/strings.xml", "src/main/res/values-pt/strings.xml")) {

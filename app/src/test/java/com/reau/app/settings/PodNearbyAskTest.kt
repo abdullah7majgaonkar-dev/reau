@@ -146,6 +146,7 @@ class PodNearbyAskTest {
         assertTrue("Android's own word on a refusal before is read when the question is asked, as permissionRefused does", host.contains("refusedBefore = PodNearbyAsk.cardAsks(Build.VERSION.SDK_INT).any { !granted(it) && activity.shouldShowRequestPermissionRationale(it) }"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the texts of the card and the headline's line are in the nine languages, and the Android name is the one the rider sees`() {
         val keys = listOf("sub_pod_permission", "warn_pod_permission_title", "pod_permission_warning", "action_pod_permission")

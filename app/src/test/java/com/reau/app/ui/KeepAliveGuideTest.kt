@@ -122,6 +122,7 @@ class KeepAliveGuideTest {
 
     // -- the words ----------------------------------------------------------------------------------------------------------------
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the Portuguese guide says what was asked`() {
         fun pt(name: String) = text("values-pt", name)!!
@@ -135,6 +136,7 @@ class KeepAliveGuideTest {
         assertTrue(pt("keepalive_step_other_battery").contains(pt("perm_battery_title")))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the guide says that the steps lower the chance and do not guarantee it, in each language`() {
         assertTrue(text("values", "keepalive_honest")!!.let { "lower the chance" in it && "do not guarantee" in it })

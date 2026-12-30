@@ -273,6 +273,7 @@ class UpdateNoticeTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the words the owner asked for are those, in Portuguese`() {
         val pt = text("main/res/values-pt/strings.xml")

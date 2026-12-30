@@ -56,6 +56,7 @@ class JoystickProfileWiringTest {
         assertFalse(pick, pick.contains("joystickProfile"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the profiles have a name, a line and a notice in the four languages, the notice with its one place for the name`() {
         for (folder in folders) {
@@ -71,6 +72,7 @@ class JoystickProfileWiringTest {
         assertEquals("(alterado)", text("values-pt", "joystick_profile_changed"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the text under the media tab and the volume notice say the three things that make play-pause do nothing`() {
         val hint = text("values-pt", "joystick_media_hint")!!
@@ -94,6 +96,7 @@ class JoystickProfileWiringTest {
         for (folder in folders) assertTrue("$folder: the 5 s", text(folder, "volume_card")!!.contains("5") && text(folder, "joystick_media_hint")!!.contains("5"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `each FAQ page has the two new questions of section 8, with the profiles' names as the app says them and the help links to the one about play-pause`() {
         val names = mapOf(

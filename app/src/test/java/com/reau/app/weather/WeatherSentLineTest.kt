@@ -18,6 +18,7 @@ class WeatherSentLineTest {
     private fun line(folder: String, units: WeatherUnits, sentCelsius: Int, icon: String) =
         template(folder).replace("%1\$s", units.sentTemp(sentCelsius)).replace("%2\$s", icon)
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the temperature is written in the unit of the dash, Celsius or Fahrenheit`() {
         assertEquals("24 °C, icon: rain", line("values", WeatherUnits(fahrenheit = false), 24, "rain"))

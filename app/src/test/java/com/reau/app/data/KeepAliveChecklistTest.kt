@@ -88,6 +88,7 @@ class KeepAliveChecklistTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the words of the ticks are the ones the plan names, in Portuguese`() {
         val pt = java.io.File("src/main/res/values-pt/strings.xml").readText()

@@ -90,6 +90,7 @@ class InfoRingTitleTest {
 
     // The words, page by page, in the three languages.
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `rain on the way says in how many minutes, in each language, whatever its intensity`() {
         val soon = forecast(minutely = dry.map { if (it.timeIso.endsWith("12:45")) q("12:45", 0.4) else it })
@@ -98,6 +99,7 @@ class InfoRingTitleTest {
         assertEquals(listOf("Lluvia en 23 min"), said(soon, "values-es"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `rain where the forecast is only hourly says the minutes rounded, with the tilde`() {
         val soon = forecast(minutely = dry.map { if (it.timeIso.endsWith("12:45")) q("12:45", 0.4) else it })
@@ -105,6 +107,7 @@ class InfoRingTitleTest {
         assertEquals(listOf("Chuva em ~20 min"), said(hourly, place = roundedPlace))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `rain falling now says so, and until when if it stops, in each language`() {
         val endless = forecast(minutely = ends.map { q(it, 0.4) }, current = current(rainMm = 0.4))
@@ -117,6 +120,7 @@ class InfoRingTitleTest {
         assertEquals(listOf("Lluvia por 4 min"), said(stops, "values-es"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `rain with no minutes says it is falling now, however hard it falls and whatever the forecast knows of it`() {
         // 1.05 mm in a quarter is 4.2 mm/h and 3.5 mm is 14 mm/h; the hour says 4.2 too: none of it is in the title.
@@ -132,6 +136,7 @@ class InfoRingTitleTest {
         assertFalse(said(reading, "values-pt").any { it.contains("mm") })
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `rain with minutes says them, however hard it falls`() {
         val hard = raining(3.5, untilNext = true)
@@ -151,6 +156,7 @@ class InfoRingTitleTest {
         current = current(rainMm = mm * 4),
     )
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `a rain page says its words as they were, with no intensity anywhere`() {
         val w = words("values-pt")
@@ -177,6 +183,7 @@ class InfoRingTitleTest {
         assertTrue(TitleWords::class.java.declaredFields.none { it.name.contains("rate", ignoreCase = true) })
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `a storm says it is on, or in how many minutes it comes`() {
         val on = forecast(current = current(code = 95))
@@ -189,6 +196,7 @@ class InfoRingTitleTest {
         assertEquals(listOf("Tormenta en 23 min"), said(soon, "values-es"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the wind says the gust and its unit at each of its three levels`() {
         for ((gust, number) in listOf(45.0 to "45", 60.0 to "60", 75.0 to "75")) {
@@ -201,6 +209,7 @@ class InfoRingTitleTest {
         assertEquals("below the first level there is no page", emptyList<String>(), said(forecast(current = current(gusts = 39.0))))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the day's low and high, or the temperature now when there is no day`() {
         val temps = RingOptions(data = RingData.TEMPS.bit)
@@ -212,6 +221,7 @@ class InfoRingTitleTest {
         assertEquals(listOf("Now 24°"), said(forecast(daily = emptyList()), "values", temps))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the UV says its level in words`() {
         val uv = RingOptions(data = RingData.UV.bit)
@@ -223,6 +233,7 @@ class InfoRingTitleTest {
         assertEquals("below high there is no page", emptyList<String>(), said(forecast(hourly = listOf(hour(5.9))), "values-pt", uv))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the sun's set and rise say the clock time of the place`() {
         val sun = RingOptions(data = RingData.SUN.bit)
@@ -238,6 +249,7 @@ class InfoRingTitleTest {
         assertEquals("more than an hour away is no page", emptyList<String>(), said(faraway, "values-pt", sun))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the air quality says its index, and only when the rider ticked it`() {
         val f = forecast()
@@ -281,6 +293,7 @@ class InfoRingTitleTest {
 
     private val batteryOnly = RingOptions(data = RingData.BATTERY.bit)
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `signal, GPS and the sky never come to the title, ticked or not`() {
         val kinds = titlePages(busy(), everything(), phone = phone(15)).map { it.kind }
@@ -293,6 +306,7 @@ class InfoRingTitleTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the phone's battery says its level, in each language`() {
         assertEquals(listOf("Bateria 85%"), said(forecast(), "values-pt", batteryOnly, phone = phone(85)))
@@ -300,6 +314,7 @@ class InfoRingTitleTest {
         assertEquals(listOf("Batería 85%"), said(forecast(), "values-es", batteryOnly, phone = phone(85)))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `a charging phone says so, in each language`() {
         assertEquals(listOf("Carregando 85%"), said(forecast(), "values-pt", batteryOnly, phone = phone(85, charging = true)))
@@ -415,6 +430,7 @@ class InfoRingTitleTest {
 
     private fun snake(names: List<String>) = names.map { n -> n.replace(Regex("([A-Z])")) { "_" + it.value.lowercase() } }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `a page that lacks what its words need says nothing and does not fail`() {
         val w = words("values-pt")

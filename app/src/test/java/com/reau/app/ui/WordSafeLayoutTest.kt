@@ -64,6 +64,7 @@ class WordSafeLayoutTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `at font 2,0 the portuguese name of the left control goes over its badge, as the banca saw it cut`() {
         val s = strings("values-pt")
@@ -112,6 +113,7 @@ class WordSafeLayoutTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the joystick tabs Modo mapa, Midia and Chamada shrink together at font 2,0, as the banca saw them uneven`() {
         val labels = strings("values-pt").let { listOf(it.getValue("joystick_mode_map"), it.getValue("joystick_tab_media"), it.getValue("joystick_mode_call")) }

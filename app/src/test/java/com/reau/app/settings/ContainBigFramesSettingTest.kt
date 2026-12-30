@@ -112,6 +112,7 @@ class ContainBigFramesSettingTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the (i) says what it does, that it counts from the next stream and that off is as always (no default is named, it differs by build), with no maker's name`() {
         val said = mapOf(

@@ -105,6 +105,7 @@ class AutoCropSettingsTest {
         assertEquals(listOf("autoCrop: true -> false"), REauSettings().changesTo(REauSettings(autoCrop = false)))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the texts are in the ten languages, and the net is named only behind the (i)`() {
         val names = listOf("auto_crop_title", "auto_crop_on_sub", "auto_crop_off_sub", "auto_crop_off_note", "auto_crop_info", "fit_assistant_pick_nav")

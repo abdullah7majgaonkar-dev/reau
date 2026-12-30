@@ -117,6 +117,7 @@ class OpenMapMusicActionTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the screen names them, in the order of the list, in the three languages`() {
         val screen = source("ui/JoystickScreen.kt")

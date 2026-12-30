@@ -69,6 +69,7 @@ class InfoTextsTest {
      * The sentences of the rule, counted in the nine languages (the owner's, 17/12/2026: at most 3 in every "i"). Only the sentences: the words' limit has old overruns in French and Hindi.
      * A sentence ends in `.`, `!`, `?` or Hindi's `।` followed by a space. Thai is left out: it writes no stop between its sentences (a space) and its abbreviations ("ม.", "กม./ชม.") would count as ends, so the count of the other eight stands for it.
      */
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `an info text has at most 3 sentences in each of the eight languages that mark their sentences`() {
         fun count(text: String) = text.trim().replace("\\n", " ").split(Regex("""(?<=[.!?।])["”’)]?\s+""")).count { it.isNotBlank() }
@@ -133,6 +134,7 @@ class InfoTextsTest {
         assertEquals("joystick texts over the rule: $over", emptyList<String>(), over)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the info ring's note keeps what the rider must know, in the three languages`() {
         val note = joystickTexts.filter { it.second == "joystick_info_ring_note" }.associate { it.first.parentFile?.name to it.third }

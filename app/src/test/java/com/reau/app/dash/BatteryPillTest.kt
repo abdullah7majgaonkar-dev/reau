@@ -302,6 +302,7 @@ class BatteryPillTest {
     private fun string(folder: String, name: String) =
         Regex("""<string name="$name">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$folder/strings.xml").readText())!!.groupValues[1]
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the pill's words are in the four languages, the level with the real number`() {
         val folders = listOf("values")

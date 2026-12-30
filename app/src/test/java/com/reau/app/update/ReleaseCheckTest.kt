@@ -400,6 +400,7 @@ class ReleaseCheckTest {
         assertTrue("the Dev's notice has its own title", job.contains("if (BuildConfig.DEBUG) {\n                    context.getString(R.string.notif_update_dev_title)"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the new texts are in the four languages and say the Dev is new or the latest`() {
         for (folder in listOf("values")) {

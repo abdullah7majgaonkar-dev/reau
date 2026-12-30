@@ -46,6 +46,7 @@ class DrivingSideChoiceTest {
         assertFalse(group.contains("BuildConfig.DEBUG"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the title, the options and the info are in the three languages`() {
         val expected = mapOf(
@@ -60,6 +61,7 @@ class DrivingSideChoiceTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the info says the automatic uses the network's country, what the side changes and what the manual pick is for`() {
         val pt = text("values-pt", "driving_side_info")!!
@@ -70,6 +72,7 @@ class DrivingSideChoiceTest {
         for (part in listOf("país de la red móvil", "flechas que Android Auto no define", "a mano")) assertTrue("$part in $es", part in es)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `no title or line of the row says experimental or test, so it is not marked red`() {
         for (name in listOf("driving_side_title", "driving_side_sub", "driving_side_auto", "driving_side_right", "driving_side_left")) {

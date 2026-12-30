@@ -347,6 +347,7 @@ class ReleaseApkTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the texts of the download are in the four languages and no longer say nothing is downloaded`() {
         val names = listOf("notif_update_text_apk", "update_button_download", "update_button_notes", "update_card_download", "update_card_text_apk")

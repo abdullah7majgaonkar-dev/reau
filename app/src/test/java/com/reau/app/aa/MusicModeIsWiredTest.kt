@@ -80,6 +80,7 @@ class MusicModeIsWiredTest {
         assertTrue(screen.contains("testTag(\"joystick_ghost_warning\")"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the warning is in the three languages`() {
         val texts = listOf("values").map { dir ->

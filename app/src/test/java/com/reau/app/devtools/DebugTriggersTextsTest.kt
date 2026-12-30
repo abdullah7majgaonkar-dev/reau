@@ -51,6 +51,7 @@ class DebugTriggersTextsTest {
         assertEquals(keys.sorted(), en.keys.sorted())
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the three groups have the titles and lines the owner asked for`() {
         val pt = strings("values-pt")
@@ -71,6 +72,7 @@ class DebugTriggersTextsTest {
         assertEquals(listOf("Probar los avisos", "Simular fallos", "Probar las flechas del tablero"), listOf("debug_warn_title", "debug_fault_title", "debug_arrow_title").map { es[it] })
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the Pod's lines say what they do, in the four languages, with the Pod's own words`() {
         val pt = strings("values-pt")

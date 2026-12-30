@@ -84,6 +84,7 @@ class PanelTypeUiTest {
         assertEquals(listOf("panel_type_dash", "panel_type_pod"), PanelType.entries.map(PanelArt::tag))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the texts are in the tone of the app's, in four languages, and speak of no other app`() {
         val said = mapOf("values" to "Which panel does your bike have?")

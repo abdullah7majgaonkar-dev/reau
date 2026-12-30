@@ -30,6 +30,7 @@ class RiderVoiceWordsTest {
         assertEquals(R.string.voice_pod_lost, VoiceWords.of(VoiceCue.POD_LOST))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the Pod lost phrase is short, plain, with no placeholder, and is in the four languages`() {
         val said = listOf("values").map { text(it, "voice_pod_lost") }
@@ -43,6 +44,7 @@ class RiderVoiceWordsTest {
         for (folder in listed.keys) assertFalse(folder, "Pod" in text(folder, "spoken_alerts"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the phrases are said as the owner chose, in Portuguese, and have an English and a Spanish one`() {
         assertEquals("Painel desconectado. Desligue a moto, espere 20 segundos e ligue.", text("values-pt", "voice_dash_gone"))
@@ -70,12 +72,14 @@ class RiderVoiceWordsTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the phrase of the app coming back is short, has no placeholder, and is in Hindi too`() {
         val hindi = text("values-hi", "voice_app_back")
         assertTrue(hindi, hindi.contains("REau") && hindi.endsWith("।") && "%" !in hindi && hindi.length < 80)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the notice of the Wi-Fi off says what to do in the three languages`() {
         assertEquals("Wi-Fi do celular desligado: ligue o Wi-Fi para conectar ao painel", text("values-pt", "notif_text_wifi_off"))

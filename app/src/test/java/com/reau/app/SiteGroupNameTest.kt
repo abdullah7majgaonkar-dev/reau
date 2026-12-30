@@ -33,6 +33,7 @@ class SiteGroupNameTest {
         return Regex("$word(?: → |, | में, | )${Regex.escape(name)}").findAll(text).count()
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `every language's FAQ and privacy page name the dash group as the app does`() {
         for (lang in settingsWord.keys) {
@@ -51,6 +52,7 @@ class SiteGroupNameTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the five languages that changed say the side's own name`() {
         assertEquals("No Dash", groupName("pt"))

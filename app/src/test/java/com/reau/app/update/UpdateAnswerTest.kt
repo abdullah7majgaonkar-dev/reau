@@ -443,6 +443,7 @@ class UpdateAnswerTest {
         assertTrue(source("update/ReleaseCheck.kt").contains("val key: String get() = DevRelease.keyOf(tag, commit)"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the texts of the line and the card are in the four languages, and the Portuguese ones are the ones asked`() {
         val names = listOf(

@@ -63,6 +63,7 @@ class CreditsThanksTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `an apostrophe is escaped in the strings and the French signs keep the space that does not break`() {
         for (folder in folders) {

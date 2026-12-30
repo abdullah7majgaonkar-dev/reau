@@ -136,6 +136,7 @@ class VolumeActionsTest {
         for (action in volume) assertFalse(GhostSideWarning.warns(right, action))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `their names on the screen are in the three languages`() {
         val expected = mapOf(

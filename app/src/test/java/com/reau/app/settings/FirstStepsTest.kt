@@ -163,6 +163,7 @@ class FirstStepsTest {
         assertTrue(activity.contains("com.reau.app.settings.FirstSteps.shown(firstSteps, home.pairingStore.joinedSsid.isNotEmpty())"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the four steps and the buttons are in the four languages, and the video button says what it opens`() {
         val folders = listOf("values")

@@ -104,6 +104,7 @@ class AlertRouteTest {
         assertTrue(settings.contains("AlertRoute.Route.CHANNEL_PAGE -> openPage(activity, channel = true)"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the button's words exist in the three languages and differ from the settings' ones`() {
         for (folder in listOf("values")) {

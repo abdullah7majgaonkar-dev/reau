@@ -249,6 +249,7 @@ class SwapMapMusicActionTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the legend's name and the two destinations are in the three languages`() {
         val expected = mapOf(

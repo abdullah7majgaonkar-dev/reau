@@ -138,6 +138,7 @@ class DonationTest {
         assertTrue(strings("values").contains("<string name=\"donate_bitcoin\" translatable=\"false\">") && strings("values").contains("<string name=\"donate_kofi\" translatable=\"false\">"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the words of the sheet are the owner's, in Portuguese`() {
         assertEquals("Apoie o REau", text("values-pt", "donate_title"))
@@ -158,6 +159,7 @@ class DonationTest {
         assertEquals("Address copied", text("values", "donate_copied"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `each language keeps the sentence of the sheet whole, a free, ad-free and open source app and a donation of any amount`() {
         // The owner's sentence in nine languages: each must say "free", "no ads" and "open source" and name REau, and none is the English or the Portuguese one.

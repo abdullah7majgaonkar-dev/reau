@@ -102,6 +102,7 @@ class FitResetTest {
         return Regex("""<string name="$name">(.*?)</string>""").find(strings)?.groupValues?.get(1) ?: error("no $name in $folder")
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the question is in the three languages, names the tab, and says it cannot be undone`() {
         val words = mapOf(

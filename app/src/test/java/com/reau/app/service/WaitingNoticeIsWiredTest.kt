@@ -56,6 +56,7 @@ class WaitingNoticeIsWiredTest {
         assertTrue(latch, "val kept = CompositorRules.badgeAfterPicture(staleBadge, badgeLeavesWithPicture)\n                        if (kept != staleBadge) setStaleBadge(kept)" in latch)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the text is in the three languages as the owner worded it`() {
         val res = File("src/main/res")

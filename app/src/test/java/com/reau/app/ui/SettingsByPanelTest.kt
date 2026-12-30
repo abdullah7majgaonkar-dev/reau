@@ -203,6 +203,7 @@ class SettingsByPanelTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the new texts of the settings are in the four languages and say the new words`() {
         val keys = listOf(

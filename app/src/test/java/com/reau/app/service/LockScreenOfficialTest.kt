@@ -117,6 +117,7 @@ class LockScreenOfficialTest {
         assertTrue("if (!mode.pocketDark) Surface(\n            Modifier.fillMaxSize().swallowTouches {\n                mode.touched()" in screen && "color = LockBlack,\n        ) {" in screen)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `two small paragraphs say not to use the power button and that the screen will go off, in the four languages, and take nothing away`() {
         assertEquals("Não use o botão de bloqueio do celular", string("values-pt", "lock_hint_power"))
@@ -270,6 +271,7 @@ class LockScreenOfficialTest {
         )
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the notice of the cleaning of the recent apps has its own words, the same on every phone, and Ver os passos before Entendi`() {
         for (listed in listOf(true, false)) {
@@ -290,6 +292,7 @@ class LockScreenOfficialTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `how it works on a phone of the list says why, with the dash connected, in the owner's words and in each language`() {
         assertEquals(
@@ -309,6 +312,7 @@ class LockScreenOfficialTest {
         assertTrue(string("values-es", "lock_notice_how_listed").startsWith("Los teléfonos de esta marca suelen cerrar REau con la pantalla apagada."))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the suggestion asks Turn on now or Not now, and the others are understood, with the maker's steps on a phone of the list`() {
         assertEquals(listOf(Action.TURN_ON, Action.NOT_NOW), LockModeNoticeLook.buttons(Kind.SUGGEST, listed = true))
@@ -321,6 +325,7 @@ class LockScreenOfficialTest {
         assertEquals("Agora não", string("values-pt", "lock_notice_not_now"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the words of the notice are in the four languages and say tap Lock, pocket, ride and drag to leave`() {
         val all = listOf(

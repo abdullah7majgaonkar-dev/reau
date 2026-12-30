@@ -178,6 +178,7 @@ class CreditsTest {
     }
 
     /** Audit of 17/12/2026: the file HeadQLink's value lived in was removed in 0.3.1, so the credit left the screen, the NOTICE and the resources. */
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `HeadQLink is gone from the screen, the NOTICE and the resources of every language`() {
         assertTrue(all.none { it.name == "HeadQLink" })
@@ -239,6 +240,7 @@ class CreditsTest {
         assertTrue(java.io.File("src/main/java/com/reau/app/data/SolarClock.kt").isFile)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the public domain licence is said in the rider's language, and only that one`() {
         val en = java.io.File("src/main/res/values/strings_extra.xml").readText()

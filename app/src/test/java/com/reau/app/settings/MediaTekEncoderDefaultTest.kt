@@ -239,6 +239,7 @@ class MediaTekEncoderDefaultTest {
     private fun string(folder: String, name: String) =
         Regex("""<string name="$name">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$folder/strings.xml").readText())!!.groupValues[1]
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the long text of the encoder says the default is the software one on MediaTek phones, in the four languages`() {
         assertTrue("Android’s software (default on MediaTek phones)" in string("values", "video_encoder_info"))

@@ -95,6 +95,7 @@ class LockModeDefaultTest {
         assertEquals(listOf("PanelTypeGroup", "ScreenKeepGroup", "LanguageGroup", "MapGroup", "OnDashGroup"), groups.take(5))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `its name lost the test mark in the four languages and its row is not red any more`() {
         assertEquals("Modo de bloqueio do REau", string("values-pt", "lock_mode_title"))

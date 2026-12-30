@@ -79,6 +79,7 @@ class WeatherNightTest {
         assertEquals(5, WeatherCondition.PARTLY_CLOUDY.dashIcon)
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the description of the moon's icon says night in the four languages and the written name stays the same`() {
         val names = mapOf(

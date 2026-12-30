@@ -70,6 +70,7 @@ class AaRepairNoticeTest {
         )
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the texts name the two menu items and warn against the one below them, in every language`() {
         for ((folder, items) in mapOf(

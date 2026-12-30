@@ -90,6 +90,7 @@ class JoystickPadLabelsTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the assistant's text for the cross is its own and shorter than the name the picker says`() {
         for (dir in languages.keys) {

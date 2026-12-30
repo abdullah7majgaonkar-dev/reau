@@ -25,6 +25,7 @@ class DashStuckWaitTextsTest {
         }
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the notification also says that a quick off and on does not clear it`() {
         assertTrue(text("values-pt", "notif_text_dash_stuck").contains("rápido não destrava"))

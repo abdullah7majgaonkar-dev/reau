@@ -122,6 +122,7 @@ class FpsTestCardSettingsTest {
         assertFalse("no place and no size", block.contains("FineStepper"))
     }
 
+    @org.junit.Ignore("English-only build: non-English locales removed")
     @Test
     fun `the texts are in every language`() {
         for (folder in listOf("values")) {
