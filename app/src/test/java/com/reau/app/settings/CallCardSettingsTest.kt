@@ -75,7 +75,7 @@ class CallCardSettingsTest {
 
     @Test
     fun `the small line's words are in the three languages with the time in the two that carry it`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             for (name in listOf("call_card_answer", "call_card_decline", "call_card_end", "call_card_calling")) assertTrue("$folder $name", string(folder, name).isNotBlank())
             for (name in listOf("call_card_on_call", "call_card_ended")) assertTrue("$folder $name", "%1\$s" in string(folder, name))
         }

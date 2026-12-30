@@ -69,7 +69,7 @@ class JoystickKeysActionsTest {
 
     @Test
     fun `the screen and the echo have nothing of the focus arrows, in the three languages`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val strings = File("src/main/res/$folder/strings.xml").readText()
             assertFalse("$folder: a focus name is left", Regex("""name="(joystick_action|echo)_focus_""").containsMatchIn(strings))
         }

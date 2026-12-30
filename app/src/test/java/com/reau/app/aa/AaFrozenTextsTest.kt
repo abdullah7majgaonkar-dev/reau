@@ -26,7 +26,7 @@ class AaFrozenTextsTest {
 
     @Test
     fun `the notice of the previous session closing says it too in the three languages, and still never suggests a force stop`() {
-        val words = mapOf("values" to ("restricted battery" to "froze"), "values-pt" to ("bateria restrita" to "congelou"), "values-es" to ("batería restringida" to "congeló"))
+        val words = mapOf("values" to ("restricted battery" to "froze"))
         for ((folder, pair) in words) {
             val xml = File("src/main/res/$folder/strings.xml").readText()
             val text = Regex("""<string name="aa_closing_previous_warning">(.*?)</string>""").find(xml)!!.groupValues[1]

@@ -26,7 +26,7 @@ class CallCardsTest {
         ended = { string(folder, "call_card_ended").replace("%1\$s", it) },
         missed = string(folder, "call_card_missed"),
         // Asked only of the languages the tests below read it in; every language having it is the parity test's to say.
-        ringing = if (folder == "values" || folder == "values-pt") string(folder, "call_card_ringing") else "",
+        ringing = if (folder == "values") string(folder, "call_card_ringing") else "",
     )
 
     private fun line(folder: String, card: CallCard, byJoystick: Boolean = true) = CallCards.plain(CallCards.spans(card, words(folder), byJoystick))

@@ -32,7 +32,7 @@ class AnswerCallsTextTest {
 
     @Test
     fun `the map and media tabs have no note about calls, the call tab explains them`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val file = File("src/main/res/$folder/strings.xml").readText()
             assertFalse("$folder still has the note under the buttons", file.contains("name=\"joystick_calls\""))
             assertTrue("$folder keeps the call tab's own text", file.contains("name=\"joystick_call_intro\""))

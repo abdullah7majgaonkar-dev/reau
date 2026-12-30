@@ -97,7 +97,7 @@ class PodPermissionLookTest {
     @Test
     fun `no language promises the caller's name on the pod, and each has its own title`() {
         val pledged = listOf("Caller", "Nome (ou número) de quem liga, no Pod", "Nombre (o número)", "Nom (ou numéro)", "Name (oder Nummer)", "Nome (o numero)", "Nama (atau nomor)", "नाम (या नंबर)", "ชื่อ (หรือหมายเลข)")
-        for (folder in listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")) {
+        for (folder in listOf("values")) {
             val title = text(folder, "caller_title_pod")
             val sub = text(folder, "caller_sub_pod")
             assertTrue("$folder title", !title.isNullOrBlank())
@@ -111,7 +111,7 @@ class PodPermissionLookTest {
 
     @Test
     fun `the settings group of the dash is named as the home screen's side is named, where that is Dash`() {
-        val titles = mapOf("values" to "On the Dash", "values-pt" to "No Dash", "values-es" to "En el Dash", "values-hi" to "Dash पर", "values-th" to "บน Dash")
+        val titles = mapOf("values" to "On the Dash")
         for ((folder, title) in titles) {
             assertEquals(folder, title, text(folder, "group_on_dash"))
             assertEquals("$folder: the side's label is the same word", "Dash", text(folder, "side_label_dash"))

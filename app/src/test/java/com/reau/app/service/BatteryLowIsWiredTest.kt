@@ -65,7 +65,7 @@ class BatteryLowIsWiredTest {
 
     @Test
     fun `the notice's words are in the four languages, with the level`() {
-        for (dir in listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")) {
+        for (dir in listOf("values")) {
             val text = strings(dir)
             assertTrue("$dir: the voice's phrase, with no placeholder", Regex("""name="voice_battery_low">[^<%]+\.|name="voice_battery_low">[^<%]+।|name="voice_battery_low">[^<%]+[\u0E01-\u0E5B]</""").containsMatchIn(text))
             assertTrue(dir, Regex("""name="notif_text_battery_low">[^<]*%1\${'$'}d%%""").containsMatchIn(text))
@@ -80,7 +80,7 @@ class BatteryLowIsWiredTest {
         assertTrue(warn, "if (plugged) VoiceCue.BATTERY_LOW_PLUGGED else VoiceCue.BATTERY_LOW" in warn)
         assertTrue("if (plugged) R.string.notif_text_battery_low_plugged else R.string.notif_text_battery_low" in source("service/ProjectionNotification.kt"))
         assertTrue("if (plugged) R.string.battery_pill_hint_plugged else R.string.battery_pill_hint" in source("service/LiveSides.kt"))
-        for (dir in listOf("values", "values-pt")) {
+        for (dir in listOf("values")) {
             val text = strings(dir)
             assertTrue(dir, Regex("""name="notif_text_battery_low_plugged">[^<]*%1\${'$'}d%%""").containsMatchIn(text))
             assertTrue(dir, "name=\"voice_battery_low_plugged\">" in text && "name=\"battery_pill_hint_plugged\">" in text)

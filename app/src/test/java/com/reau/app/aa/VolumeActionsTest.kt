@@ -153,7 +153,7 @@ class VolumeActionsTest {
 
     @Test
     fun `the level the title says fits the title in each language, with the most digits a stream may have`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val strings = File("src/main/res/$folder/strings.xml").readText()
             for (name in listOf("volume_echo_level", "volume_echo_call")) {
                 val format = Regex("""<string name="$name">(.*?)</string>""").find(strings)?.groupValues?.get(1)

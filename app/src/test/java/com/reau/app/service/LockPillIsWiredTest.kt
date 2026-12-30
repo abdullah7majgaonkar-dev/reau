@@ -61,7 +61,7 @@ class LockPillIsWiredTest {
 
     @Test
     fun `the words are in the ten languages and quote the button's own label`() {
-        val dirs = listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")
+        val dirs = listOf("values")
         for (dir in dirs) {
             val text = File("src/main/res/$dir/strings.xml").readText()
             fun word(name: String) = Regex("""name="$name">([^<]+)<""").find(text)!!.groupValues[1]

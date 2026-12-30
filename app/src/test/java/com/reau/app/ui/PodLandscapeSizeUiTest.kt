@@ -31,11 +31,7 @@ class PodLandscapeSizeUiTest {
 
     @Test
     fun `the explanation no longer says that it only counts on its side, in any language`() {
-        val old = mapOf(
-            "values" to "It only counts on its side", "values-pt" to "Só vale deitado", "values-es" to "Solo vale en horizontal", "values-de" to "Gilt nur quer",
-            "values-fr" to "Ne compte que sur le côté", "values-in" to "Hanya berlaku saat miring", "values-it" to "Vale solo di lato", "values-hi" to "केवल लेटे हुए रुख़ में लागू होता है",
-            "values-th" to "มีผลเฉพาะในแนวนอน", "values-ko" to "가로에서만 적용",
-        )
+        val old = mapOf("values" to "It only counts on its side")
         for ((dir, text) in old) {
             val info = File("src/main/res/$dir/strings.xml").readText().substringAfter("name=\"pod_landscape_size_info\">").substringBefore("</string>")
             assertFalse("$dir still says it is only for the phone on its side", info.contains(text, ignoreCase = true))
@@ -60,7 +56,7 @@ class PodLandscapeSizeUiTest {
 
     @Test
     fun `the upright words and the explanation say it is only with the 1080p picture, in every language`() {
-        for (dir in listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")) {
+        for (dir in listOf("values")) {
             val xml = File("src/main/res/$dir/strings.xml").readText()
             for (name in listOf("pod_landscape_size_info", "pod_landscape_size_sub_large_upright", "pod_landscape_size_sub_larger_upright")) {
                 val text = xml.substringAfter("name=\"$name\">").substringBefore("</string>")
@@ -72,7 +68,7 @@ class PodLandscapeSizeUiTest {
     @Test
     fun `every string is in the nine languages`() {
         val names = listOf("title", "normal", "large", "larger", "sub_normal", "sub_large", "sub_larger", "sub_large_upright", "sub_larger_upright", "info").map { "pod_landscape_size_$it" }
-        for (dir in listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")) {
+        for (dir in listOf("values")) {
             val xml = File("src/main/res/$dir/strings.xml").readText()
             for (n in names) assertEquals("$dir $n", 1, Regex("<string name=\"$n\">[^<]+</string>").findAll(xml).count())
         }

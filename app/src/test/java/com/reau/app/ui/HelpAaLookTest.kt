@@ -11,10 +11,7 @@ import org.junit.Test
  */
 class HelpAaLookTest {
     private val docs = File("../docs").takeIf { it.isDirectory } ?: File("docs")
-    private val folders = mapOf(
-        "values" to "en", "values-pt" to "pt", "values-es" to "es", "values-it" to "it", "values-de" to "de", "values-fr" to "fr", "values-hi" to "hi", "values-th" to "th",
-        "values-in" to "id", "values-ko" to "ko",
-    )
+    private val folders = mapOf("values" to "en")
 
     @Test
     fun `the tip leads to the dark theme by the names of the app, in the app and in the FAQ of the ten languages`() {

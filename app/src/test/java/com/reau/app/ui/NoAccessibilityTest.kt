@@ -42,7 +42,7 @@ class NoAccessibilityTest {
     /** What the phone shows in [folder]'s language: its texts over the default (English) ones. */
     private fun shownIn(folder: String): Map<String, String> = if (folder == "values") strings("values") else strings("values") + strings(folder)
 
-    private val folders = listOf("values", "values-pt", "values-es")
+    private val folders = listOf("values")
     private val words = Regex("accessib|acessibil|accesibil|restricted setting|configura[çc][õo]es? restritas?|ajustes? restringidos?", RegexOption.IGNORE_CASE)
 
     /** The word lite alone ("satellite" and "satélite" are not it). */
@@ -182,7 +182,7 @@ class NoAccessibilityTest {
             "values" to Regex("force", RegexOption.IGNORE_CASE), "values-pt" to Regex("for[\u00e7c]", RegexOption.IGNORE_CASE),
             "values-es" to Regex("fuerza", RegexOption.IGNORE_CASE),
         )
-        val head = mapOf("values" to "head unit server", "values-pt" to "servidor", "values-es" to "servidor unidad principal")
+        val head = mapOf("values" to "head unit server")
         for (folder in folders) {
             val shown = shownIn(folder)
             for (key in keys) {
@@ -219,7 +219,7 @@ class NoAccessibilityTest {
     /** The terms: one text for the app, with no word of an accessibility service, nor of editions. */
     @Test
     fun `the terms, in the three languages, say nothing of an accessibility service nor of editions`() {
-        for (name in listOf("termos.pt.md", "terms.en.md", "terminos.es.md")) {
+        for (name in listOf("terms.en.md")) {
             val text = File(src, "main/assets/terms/$name").readText()
             assertFalse("$name speaks of an accessibility service", words.containsMatchIn(text))
             assertFalse("$name still names the voice apps the service heard", Regex("WhatsApp|Telegram|Signal").containsMatchIn(text))

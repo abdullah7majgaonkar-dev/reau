@@ -17,10 +17,7 @@ class SiteGroupNameTest {
         "pt" to "Ajustes", "en" to "Settings", "es" to "Ajustes", "hi" to "सेटिंग्स", "th" to "การตั้งค่า",
         "de" to "Einstellungen", "fr" to "Réglages", "id" to "Setelan", "it" to "Impostazioni", "ko" to "설정",
     )
-    private val resources = mapOf(
-        "pt" to "values-pt", "en" to "values", "es" to "values-es", "hi" to "values-hi", "th" to "values-th",
-        "de" to "values-de", "fr" to "values-fr", "id" to "values-in", "it" to "values-it", "ko" to "values-ko",
-    )
+    private val resources = mapOf("en" to "values")
     private val oldNames = mapOf(
         "pt" to "No painel", "en" to "On the dash", "es" to "En el tablero", "hi" to "डैश पर", "th" to "บนหน้าปัด",
     )

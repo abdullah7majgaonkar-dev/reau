@@ -51,7 +51,7 @@ class BlurredFillGoneTest {
 
     @Test
     fun `the texts of the switch are gone in the three languages`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val strings = File("src/main/res/$folder/strings.xml").readText()
             assertFalse("$folder", Regex("""name="blurred_fill_""").containsMatchIn(strings))
         }

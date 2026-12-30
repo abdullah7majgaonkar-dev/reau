@@ -228,11 +228,7 @@ class SwapMapMusicActionTest {
 
     @Test
     fun `its name on the screen is in the three languages`() {
-        val expected = mapOf(
-            "values" to "Switch map and music",
-            "values-pt" to "Alternar mapa e música",
-            "values-es" to "Alternar mapa y música",
-        )
+        val expected = mapOf("values" to "Switch map and music")
         for ((folder, text) in expected) {
             val strings = File("src/main/res/$folder/strings.xml").readText()
             val found = Regex("""<string name="joystick_action_swap_map_music">(.*?)</string>""").find(strings)
@@ -242,7 +238,7 @@ class SwapMapMusicActionTest {
 
     @Test
     fun `the removed actions' names are gone from the three languages`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val strings = File("src/main/res/$folder/strings.xml").readText()
             for (gone in listOf("joystick_action_open_navigation", "joystick_action_open_phone", "joystick_action_cycle_apps")) {
                 assertFalse("$folder still has $gone", strings.contains("\"$gone\""))

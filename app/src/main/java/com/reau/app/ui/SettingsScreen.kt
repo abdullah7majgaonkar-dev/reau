@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.dp
 import com.reau.app.R
 import com.reau.app.phone.HelmetMic
 import com.reau.app.settings.AppLanguage
-import com.reau.app.settings.AppLanguages
 import com.reau.app.settings.MapTheme
 import com.reau.app.settings.REauSettings
 import com.reau.app.ui.components.Info
@@ -46,7 +45,6 @@ import com.reau.app.ui.components.InfoSheet
 import com.reau.app.ui.components.MsIcon
 import com.reau.app.ui.components.NavRow
 import com.reau.app.ui.components.NowChip
-import com.reau.app.ui.components.PickSheet
 import com.reau.app.ui.components.PickerRow
 import com.reau.app.ui.components.REauTopBar
 import com.reau.app.ui.components.SegmentedRow
@@ -123,34 +121,22 @@ fun SettingsScreen(
  * a tap opens the list (the phone's own on top, then each language in its own), a tap on one applies it at once and closes it.
  */
 @Composable
-private fun LanguageGroup(onLanguage: (AppLanguage) -> Unit) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    // Held here, not read from the system at each draw: choosing the language the phone already speaks (Portuguese on a
-    // Portuguese phone, or back to the phone's own from it) changes no configuration, so the system recreates nothing and
-    // nothing would redraw the line. A real change recreates the screen and this starts again from the saved choice.
-    var chosen by remember { mutableStateOf(AppLanguages.current(context)) }
-    // Not saved with the screen: the system recreates it right after a choice, and the list must not come back open.
-    var choosing by remember { mutableStateOf(false) }
-    SettingsGroup(R.drawable.ic_ms_tune, stringResource(R.string.group_language), listOf(
-        {
+private fun LanguageGroup(@Suppress("UnusedParameter") onLanguage: (AppLanguage) -> Unit) {
+    SettingsGroup(
+        R.drawable.ic_ms_tune,
+        stringResource(R.string.group_language),
+        listOf({
             PickerRow(
-                stringResource(R.string.language_title), stringResource(chosen.nameRes), { choosing = true }, "language",
-                sub = stringResource(R.string.language_sub), now = true,
+                stringResource(R.string.language_title),
+                stringResource(AppLanguage.EN.nameRes),
+                {},
+                "language",
+                sub = stringResource(R.string.language_sub),
+                now = true,
             )
-        },
-    ), tag = "group_language")
-    if (choosing) {
-        val all = AppLanguage.entries
-        PickSheet(
-            stringResource(R.string.language_title), all.map { stringResource(it.nameRes) to "language_${it.name}" }, all.indexOf(chosen),
-            {
-                choosing = false
-                chosen = all[it]
-                onLanguage(chosen)
-            },
-            { choosing = false }, tag = "language_sheet",
-        )
-    }
+        }),
+        tag = "group_language",
+    )
 }
 
 /** The strip on top: the NA HORA chip and what it means; a tap (or its (i)) opens the whole text. */

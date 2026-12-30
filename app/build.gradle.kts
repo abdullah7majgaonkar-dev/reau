@@ -88,6 +88,9 @@ android {
         buildConfigField("long", "GIT_COMMIT_TIME_MS", "${buildGitCommitTimeMs}L")
 
         testInstrumentationRunner = "com.reau.app.KeepAppStateRunner"
+        androidResources {
+            localeFilters += listOf("en")
+        }
     }
 
     // One app, com.reau.app (and its debug build beside it, com.reau.app.dev), no product flavors (until 0.2.0 there were two editions; their sources are not in this repository

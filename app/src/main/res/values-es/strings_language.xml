@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="group_language">Idioma</string>
-    <string name="language_title">Idioma de la app</string>
-    <string name="language_sub">Automático sigue el idioma del teléfono, o elige otro de la lista</string>
-    <string name="language_auto">Automático</string>
-</resources>

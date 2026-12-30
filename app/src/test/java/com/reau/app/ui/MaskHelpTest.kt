@@ -29,18 +29,7 @@ class MaskHelpTest {
         val screen = File("src/main/java/com/reau/app/ui/AndroidAutoScreen.kt").readText()
         assertTrue("if (!full && mask?.on == true) MaskHelp()" in screen)
         assertTrue("R.string.mask_help" in screen)
-        val words = mapOf(
-            "values" to "turn it off",
-            "values-pt" to "desligue-a",
-            "values-es" to "desactívala",
-            "values-hi" to "बंद करें",
-            "values-it" to "spegnila",
-            "values-th" to "ปิดมาสก์",
-            "values-de" to "schalte sie aus",
-            "values-fr" to "désactivez-le",
-            "values-in" to "matikan",
-            "values-ko" to "끄세요",
-        )
+        val words = mapOf("values" to "turn it off")
         for ((folder, word) in words) {
             val text = Regex("""<string name="mask_help">(.*?)</string>""").find(File("src/main/res/$folder/strings.xml").readText())!!.groupValues[1]
             assertTrue("$folder: $text", word in text)

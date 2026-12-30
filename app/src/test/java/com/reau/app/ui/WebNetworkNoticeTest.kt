@@ -46,7 +46,7 @@ class WebNetworkNoticeTest {
     @Test
     fun `the notice shows what the old warning does not, and the old warning stays`() {
         // The old line (with the server on) says who sees the picture; the new one says where it is safe to switch it on.
-        for (folder in listOf("values-pt", "values", "values-es")) {
+        for (folder in listOf("values")) {
             assertTrue(text(folder, "web_warning").isNotBlank())
             assertTrue(text(folder, "web_network_notice") != text(folder, "web_warning"))
         }

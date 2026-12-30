@@ -192,7 +192,7 @@ class CreditsTest {
 
     @Test
     fun `the new credits have their role in the nine languages, and the headunit-revived holder names André Rinas in each`() {
-        val dirs = listOf("values", "values-pt", "values-es", "values-it", "values-de", "values-fr", "values-hi", "values-th", "values-in", "values-ko")
+        val dirs = listOf("values")
         for (d in dirs) {
             val text = java.io.File("src/main/res/$d/strings_extra.xml").readText()
             for (key in listOf("credit_role_ridescreen_aa", "credit_role_tripperdashplusplus", "credit_role_wazetripper")) {

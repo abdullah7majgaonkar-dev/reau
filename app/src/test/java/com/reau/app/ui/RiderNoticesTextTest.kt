@@ -13,7 +13,7 @@ import org.junit.Test
 class RiderNoticesTextTest {
     private val src = File("src").takeIf { it.isDirectory } ?: File("app/src")
     private val docs = File("docs").takeIf { it.isDirectory } ?: File("../docs")
-    private val folders = mapOf("en" to "values", "pt" to "values-pt", "es" to "values-es")
+    private val folders = mapOf("en" to "values")
 
     private fun string(lang: String, name: String): String {
         val xml = File(src, "main/res/${folders.getValue(lang)}/strings.xml").readText()

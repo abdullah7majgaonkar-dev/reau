@@ -32,7 +32,7 @@ class InfoTextsTest {
     }
 
     private val resourceFiles = listOf("main").flatMap { set ->
-        listOf("values", "values-pt", "values-es").flatMap { folder ->
+        listOf("values").flatMap { folder ->
             File(src, "$set/res/$folder").listFiles { f -> f.name.startsWith("strings") && f.extension == "xml" }.orEmpty().toList()
         }
     }
@@ -72,7 +72,7 @@ class InfoTextsTest {
     @Test
     fun `an info text has at most 3 sentences in each of the eight languages that mark their sentences`() {
         fun count(text: String) = text.trim().replace("\\n", " ").split(Regex("""(?<=[.!?।])["”’)]?\s+""")).count { it.isNotBlank() }
-        val folders = listOf("values", "values-pt", "values-es", "values-it", "values-de", "values-fr", "values-hi", "values-in", "values-ko")
+        val folders = listOf("values")
         val over = mutableListOf<String>()
         var found = 0
         for (folder in folders) {
@@ -113,7 +113,7 @@ class InfoTextsTest {
         assertTrue("${joystickNames.size} joystick strings", joystickNames.size >= 30)
         for (name in listOf("joystick_intro", "joystick_info_ring_note", "joystick_locked_up_note", "joystick_call_intro", "joystick_music_off")) {
             assertTrue("$name is not read by the screen", name in joystickNames)
-            for (folder in listOf("values", "values-pt", "values-es")) {
+            for (folder in listOf("values")) {
                 assertTrue("$folder/$name", joystickTexts.any { it.second == name && it.first.parentFile?.name == folder })
             }
         }
@@ -136,7 +136,7 @@ class InfoTextsTest {
     @Test
     fun `the info ring's note keeps what the rider must know, in the three languages`() {
         val note = joystickTexts.filter { it.second == "joystick_info_ring_note" }.associate { it.first.parentFile?.name to it.third }
-        assertEquals(setOf("values", "values-pt", "values-es"), note.keys)
+        assertEquals(setOf("values"), note.keys)
         for ((folder, text) in note) assertFalse("$folder: no button code in the text (too technical for the screen)", "0x15" in text)
         assertTrue(note.getValue("values").let { "info ring" in it && "maneuver ring" in it && "another action" in it && "stops sending" in it })
         assertTrue(note.getValue("values-pt").let { "anel de informações" in it && "anel de manobras" in it && "outra ação" in it && "deixa de mandar" in it })
@@ -145,7 +145,7 @@ class InfoTextsTest {
 
     @Test
     fun `the names of the zoom actions are only the name, with no explanation in parentheses`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val file = File(src, "main/res/$folder/strings.xml").readText()
             for (name in listOf("joystick_action_zoom_in", "joystick_action_zoom_out")) {
                 val label = Regex("""<string name="$name">(.*?)</string>""").find(file)!!.groupValues[1]

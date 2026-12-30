@@ -14,7 +14,7 @@ import org.junit.Test
  */
 class BrandLinkSourceTest {
     private val src = File("src").takeIf { it.isDirectory } ?: File("app/src")
-    private val folders = listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")
+    private val folders = listOf("values")
     private fun source(name: String) = File(src, "main/java/com/reau/app/$name").readText()
     private fun code(name: String) = source(name).replace(Regex("""/\*.*?\*/""", RegexOption.DOT_MATCHES_ALL), "").replace(Regex("""(?m)^\s*//.*$"""), "")
     private fun text(folder: String, name: String): String =

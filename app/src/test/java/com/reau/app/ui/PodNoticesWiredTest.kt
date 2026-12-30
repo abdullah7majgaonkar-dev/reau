@@ -81,7 +81,7 @@ class PodNoticesWiredTest {
             "pod_orientation_next", "pod_orientation_locked", "pod_no_map", "headline_pod_idle", "headline_pod_waiting", "pod_rotation_ignored",
             "pod_fallback_title", "pod_fallback_text", "pod_fallback_turn",
         )
-        for (dir in listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")) {
+        for (dir in listOf("values")) {
             val xml = File("src/main/res/$dir/strings.xml").readText()
             for (name in names) assertTrue("$dir $name", Regex("<string name=\"$name\">[^<]+</string>").findAll(xml).count() == 1)
         }

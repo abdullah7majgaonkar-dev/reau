@@ -82,7 +82,7 @@ class MusicModeIsWiredTest {
 
     @Test
     fun `the warning is in the three languages`() {
-        val texts = listOf("values", "values-pt", "values-es").map { dir ->
+        val texts = listOf("values").map { dir ->
             File("src/main/res/$dir/strings.xml").readText().between("<string name=\"joystick_ghost_side\">", "</string>")
         }
         assertEquals(3, texts.toSet().size)

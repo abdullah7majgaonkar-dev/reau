@@ -28,7 +28,7 @@ class WeatherSentLineTest {
 
     @Test
     fun `no language writes the unit in the text, and all three take a text and a name`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val text = template(folder)
             assertFalse("$folder: a fixed unit in $text", "°C" in text || "°F" in text)
             assertTrue("$folder: $text", "%1\$s" in text && "%2\$s" in text && "%1\$d" !in text)

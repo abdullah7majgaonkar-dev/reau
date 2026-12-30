@@ -16,7 +16,7 @@ import org.junit.Test
 class PanelTypeUiTest {
     private fun res(path: String) = File("src/main/res/$path")
     private fun main(path: String) = File("src/main/java/com/reau/app/$path").readText()
-    private val folders = listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")
+    private val folders = listOf("values")
     private fun xml(folder: String) = res("$folder/strings.xml").readText()
     private fun string(folder: String, name: String) = Regex("""<string name="$name">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(xml(folder))!!.groupValues[1]
 
@@ -86,14 +86,7 @@ class PanelTypeUiTest {
 
     @Test
     fun `the texts are in the tone of the app's, in four languages, and speak of no other app`() {
-        val said = mapOf(
-            "values" to "Which panel does your bike have?", "values-pt" to "Qual é o painel da sua moto?",
-            "values-es" to "¿Qué panel tiene tu moto?", "values-hi" to "आपकी बाइक में कौन-सा पैनल है?",
-            "values-it" to "Che pannello ha la tua moto?",
-            "values-th" to "มอเตอร์ไซค์ของคุณใช้จอแบบไหน?",
-            "values-de" to "Welche Anzeige hat dein Motorrad?", "values-fr" to "Quel afficheur a votre moto\u00a0?", "values-in" to "Panel mana yang dimiliki motor Anda?",
-            "values-ko" to "오토바이에 어떤 패널이 있나요?",
-        )
+        val said = mapOf("values" to "Which panel does your bike have?")
         for ((folder, title) in said) assertEquals(folder, title, string(folder, "panel_ask_title"))
         assertEquals("Painel da moto", string("values-pt", "panel_type_title"))
         assertEquals("Tipo de painel", string("values-pt", "group_panel_type"))

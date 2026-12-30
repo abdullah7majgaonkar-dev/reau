@@ -59,7 +59,7 @@ class MsClockTest {
         assertFalse("msClock" in source("ui/SettingsDebug.kt"))
         val section = source("ui/MsClockSection.kt")
         assertTrue("change(s.copy(msClock = it))" in section && "\"ms_clock\"" in section)
-        for (folder in listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")) {
+        for (folder in listOf("values")) {
             val xml = File("src/main/res/$folder/strings.xml").readText()
             for (name in listOf("ms_clock_title", "ms_clock")) assertTrue("$folder/$name", Regex("""<string name="$name">[^<]+</string>""").containsMatchIn(xml))
         }

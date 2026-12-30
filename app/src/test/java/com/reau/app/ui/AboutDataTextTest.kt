@@ -64,7 +64,7 @@ class AboutDataTextTest {
     /** What goes to the Tripper Pod and what is kept of it, in the ten languages, as the privacy page of the site says. */
     @Test
     fun `the page says what goes to the Pod over Bluetooth and that its address stays encrypted on the phone`() {
-        for (folder in listOf("values", "values-pt", "values-es", "values-it", "values-de", "values-fr", "values-hi", "values-th", "values-in", "values-ko")) {
+        for (folder in listOf("values")) {
             val body = Regex("""<string name="about_data_pod">(.*?)</string>""").find(File("src/main/res/$folder/strings.xml").readText())?.groupValues?.get(1).orEmpty()
             assertTrue("$folder: what goes and what stays: $body", Regex("Bluetooth").findAll(body).count() == 2 && "Pod" in body)
         }

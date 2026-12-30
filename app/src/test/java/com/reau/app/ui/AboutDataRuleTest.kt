@@ -19,7 +19,7 @@ class AboutDataRuleTest {
             Regex("""Summary\(R\.drawable\.\w+,\s*R\.string\.(\w+)\)""").findAll(screen).map { it.groupValues[1] }.toList()
 
     private val texts: List<Triple<String, String, String>> = listOf("main").flatMap { set ->
-        listOf("values", "values-pt", "values-es").flatMap { folder ->
+        listOf("values").flatMap { folder ->
             File(src, "$set/res/$folder").listFiles { f -> f.name.startsWith("strings") && f.extension == "xml" }.orEmpty().flatMap { file ->
                 Regex("""<string name="(about_\w+)"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).findAll(file.readText())
                     .filter { it.groupValues[1] in names && it.groupValues[2].isNotBlank() }.map { Triple(folder, it.groupValues[1], it.groupValues[2]) }.toList()
@@ -34,7 +34,7 @@ class AboutDataRuleTest {
     @Test
     fun `the screen's body texts are found, three lines and ten parts, in the three languages`() {
         assertEquals("three lines on top and ten parts: $names", 13, names.size)
-        for (name in names) for (folder in listOf("values", "values-pt", "values-es")) {
+        for (name in names) for (folder in listOf("values")) {
             assertTrue("$folder/$name", texts.any { it.first == folder && it.second == name })
         }
     }
@@ -52,7 +52,7 @@ class AboutDataRuleTest {
     /** The line under REau and its logo on the credits screen (owner, 28/10/2026): at most 2 sentences and 40 words, and it still names the brands. */
     @Test
     fun `the opening line of the credits is short, in the three languages, and still names the brands and the tap`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val text = string("main", folder, "credits_independent")!!
             assertTrue("$folder: ${sentences(text)} sentences", sentences(text) <= 2)
             assertTrue("$folder: ${words(text)} words", words(text) <= 40)

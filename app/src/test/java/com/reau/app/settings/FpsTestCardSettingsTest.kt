@@ -124,7 +124,7 @@ class FpsTestCardSettingsTest {
 
     @Test
     fun `the texts are in every language`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val text = File("src/main/res/$folder/strings.xml").readText()
             for (name in listOf("section_fps_test_card", "fps_test_card_title", "fps_test_card_info", "fps_test_card_rate_title")) {
                 assertTrue("$folder: $name", Regex("""<string name="$name">.+</string>""").containsMatchIn(text))

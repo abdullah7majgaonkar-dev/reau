@@ -14,7 +14,7 @@ import org.junit.Test
  */
 class HelpByPanelTest {
     private val src = File("src/main")
-    private val folders = listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")
+    private val folders = listOf("values")
     private fun strings(folder: String) = File(src, "res/$folder/strings.xml").readText()
     private fun text(folder: String, name: String) = Regex("""<string name="$name">([^<]*)</string>""").find(strings(folder))?.groupValues?.get(1)
 
@@ -109,12 +109,7 @@ class HelpByPanelTest {
             assertTrue("$folder: $pin", pin.contains("3") && pin.contains("2"))
             assertTrue("$folder: not found says 30", text(folder, "help_pod_not_found_text")!!.contains("30"))
             // The way to try again is to switch REau off and on, in the same words as the card of the main screen (sub_pod_gave_up), never a loose "it".
-            val phrase = mapOf(
-                "values" to "Switch REau off and on to try again", "values-pt" to "Desligue e ligue o REau para tentar de novo",
-                "values-es" to "Apaga y vuelve a encender REau para intentar de nuevo", "values-hi" to "फिर कोशिश के लिए REau बंद करके चालू करें", "values-it" to "Disattiva e riattiva REau per riprovare", "values-th" to "ปิดแล้วเปิด REau ใหม่เพื่อลองอีกครั้ง",
-                "values-de" to "Schalte REau aus und wieder ein, um es erneut zu versuchen", "values-fr" to "Désactivez puis réactivez REau pour réessayer", "values-in" to "Nonaktifkan lalu aktifkan REau untuk mencoba lagi",
-                "values-ko" to "다시 시도하려면 REau를 껐다가 켜세요",
-            ).getValue(folder)
+            val phrase = mapOf("values" to "Switch REau off and on to try again").getValue(folder)
             // The sentence may end with its full stop: "." or, in Hindi, the danda.
             assertTrue("$folder: help says it", text(folder, "help_pod_gave_up_text")!!.let { it.endsWith(phrase) || it.endsWith("$phrase.") || it.endsWith("$phrase।") })
             assertTrue("$folder: the card says it too", text(folder, "sub_pod_gave_up")!!.contains(phrase))

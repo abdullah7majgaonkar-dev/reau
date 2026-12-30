@@ -113,7 +113,7 @@ class InfoTitleSettingsTest {
         assertEquals("Info in the title (instead of the ring)", string("values", "info_title_title"))
         assertEquals("Informações no título (no lugar do anel)", string("values-pt", "info_title_title"))
         assertEquals("Información en el título (en lugar del anillo)", string("values-es", "info_title_title"))
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             for (name in listOf("info_title_sub", "info_title_info", "info_title_replaces_ring")) assertTrue("$folder $name", string(folder, name).isNotBlank())
             assertTrue("$folder: says the 500 m", "500 m" in string(folder, "info_title_info"))
         }

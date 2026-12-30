@@ -34,7 +34,7 @@ class DensityChoiceTest {
 
     @Test
     fun `the hint names the three values in every language`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val text = File("src/main/res/$folder/strings.xml").readText()
             val hint = Regex("""<string name="density_hint">(.*?)</string>""").find(text)?.groupValues?.get(1).orEmpty()
             for (value in REauSettings.DENSITIES) assertTrue("$folder: $hint", hint.contains(value.toString()))

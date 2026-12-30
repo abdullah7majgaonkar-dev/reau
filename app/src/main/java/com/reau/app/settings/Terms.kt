@@ -25,47 +25,11 @@ object Terms {
         @param:StringRes val scrolling: Int,
     )
 
-    /** The languages that have their terms, in the order the list offers them. */
+    /** The languages that have their terms (English only). */
     val TEXTS: Map<AppLanguage, TermsText> = linkedMapOf(
-        AppLanguage.PT to TermsText(
-            "terms/termos.pt.md",
-            R.string.terms_decline_pt, R.string.terms_accept_pt, R.string.terms_scroll_pt, R.string.terms_scrolling_pt,
-        ),
         AppLanguage.EN to TermsText(
             "terms/terms.en.md",
             R.string.terms_decline_en, R.string.terms_accept_en, R.string.terms_scroll_en, R.string.terms_scrolling_en,
-        ),
-        AppLanguage.ES to TermsText(
-            "terms/terminos.es.md",
-            R.string.terms_decline_es, R.string.terms_accept_es, R.string.terms_scroll_es, R.string.terms_scrolling_es,
-        ),
-        AppLanguage.IT to TermsText(
-            "terms/termini.it.md",
-            R.string.terms_decline_it, R.string.terms_accept_it, R.string.terms_scroll_it, R.string.terms_scrolling_it,
-        ),
-        AppLanguage.DE to TermsText(
-            "terms/bedingungen.de.md",
-            R.string.terms_decline_de, R.string.terms_accept_de, R.string.terms_scroll_de, R.string.terms_scrolling_de,
-        ),
-        AppLanguage.FR to TermsText(
-            "terms/conditions.fr.md",
-            R.string.terms_decline_fr, R.string.terms_accept_fr, R.string.terms_scroll_fr, R.string.terms_scrolling_fr,
-        ),
-        AppLanguage.HI to TermsText(
-            "terms/sharten.hi.md",
-            R.string.terms_decline_hi, R.string.terms_accept_hi, R.string.terms_scroll_hi, R.string.terms_scrolling_hi,
-        ),
-        AppLanguage.TH to TermsText(
-            "terms/khokamnot.th.md",
-            R.string.terms_decline_th, R.string.terms_accept_th, R.string.terms_scroll_th, R.string.terms_scrolling_th,
-        ),
-        AppLanguage.ID to TermsText(
-            "terms/ketentuan.id.md",
-            R.string.terms_decline_id, R.string.terms_accept_id, R.string.terms_scroll_id, R.string.terms_scrolling_id,
-        ),
-        AppLanguage.KO to TermsText(
-            "terms/yakgwan.ko.md",
-            R.string.terms_decline_ko, R.string.terms_accept_ko, R.string.terms_scroll_ko, R.string.terms_scrolling_ko,
         ),
     )
 

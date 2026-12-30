@@ -49,7 +49,7 @@ class FitTabTest {
         val note = panel.substringAfter("private fun AutoCropOffNote()").substringBefore("\n}\n")
         assertTrue(note, "stringResource(R.string.auto_crop_off_note)" in note && "testTag(\"auto_crop_off_note\")" in note)
         // It names the place in the words of the settings and of the group.
-        for (folder in listOf("values", "values-pt", "values-es", "values-it", "values-de", "values-fr", "values-hi", "values-th", "values-in", "values-ko")) {
+        for (folder in listOf("values")) {
             val xml = File("src/main/res/$folder/strings.xml").readText()
             fun text(name: String) = Regex("""<string name="$name">(.*?)</string>""").find(xml)!!.groupValues[1]
             val said = text("auto_crop_off_note")

@@ -132,7 +132,7 @@ class ExperimentsGoneTest {
 
     @Test
     fun `no string of an experiment is left in any language, and the three still agree`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val xml = File("src/main/res/$folder/strings.xml").readText()
             assertFalse("$folder", Regex("""name="exp_""").containsMatchIn(xml))
             assertFalse("$folder", xml.contains("_experiments\""))

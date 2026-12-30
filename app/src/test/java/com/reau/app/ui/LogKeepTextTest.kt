@@ -25,7 +25,7 @@ class LogKeepTextTest {
 
     @Test
     fun `the info text and the line say the ceiling of the build, in the three languages, with no fixed 200 MB`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             for (name in listOf("log_keep_days", "log_keep_sub_never")) {
                 val text = string(folder, name)
                 assertTrue("$folder/$name has a place for the logs' ceiling", "%1\$d" in text && "%2\$d" in text)
@@ -51,7 +51,7 @@ class LogKeepTextTest {
     fun `the update notice's note has at most 2 sentences and 40 words in the three languages, and the line before the tap is only the version`() {
         fun words(s: String) = Regex("""\S+""").findAll(s).count()
         fun sentences(s: String) = s.trim().split(Regex("""(?<=[.!?])["”’)]?\s+""")).count { it.isNotBlank() }
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val note = string(folder, "update_notice_sub")
             assertTrue("$folder: ${sentences(note)} sentences: $note", sentences(note) <= 2)
             assertTrue("$folder: ${words(note)} words: $note", words(note) <= 40)

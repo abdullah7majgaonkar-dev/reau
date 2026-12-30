@@ -258,7 +258,7 @@ class UpdateNoticeTest {
 
     @Test
     fun `the old texts are gone from the three languages and the new ones are there, each its own`() {
-        val folders = listOf("values", "values-pt", "values-es")
+        val folders = listOf("values")
         val new = listOf("update_notice_title", "update_notice_sub", "notif_update_channel_name", "notif_update_channel_desc", "notif_update_title", "notif_update_text")
         val english = mutableMapOf<String, String>()
         for (folder in folders) {

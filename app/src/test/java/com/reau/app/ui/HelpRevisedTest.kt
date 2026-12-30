@@ -13,9 +13,7 @@ import org.junit.Test
 class HelpRevisedTest {
     private val src = File("src/main")
     private val docs = File("../docs").takeIf { it.isDirectory } ?: File("docs")
-    private val folders = mapOf(
-        "pt" to "values-pt", "en" to "values", "es" to "values-es", "it" to "values-it", "de" to "values-de", "fr" to "values-fr", "hi" to "values-hi", "th" to "values-th", "id" to "values-in", "ko" to "values-ko",
-    )
+    private val folders = mapOf("en" to "values")
 
     private fun text(language: String, name: String): String =
         Regex("""<string name="$name">([^<]*)</string>""").find(File(src, "res/${folders.getValue(language)}/strings.xml").readText())?.groupValues?.get(1) ?: error("$language: no $name")

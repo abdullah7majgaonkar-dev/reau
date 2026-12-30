@@ -12,7 +12,7 @@ import org.junit.Test
 class PermissionsOrderTest {
     private val manifest = File("src/main/AndroidManifest.xml").readText()
     private val declared = Regex("""<uses-permission\s+android:name="([^"]+)"""").findAll(manifest).map { it.groupValues[1] }.toList()
-    private val strings = File("src/main/res/values-pt/strings.xml").readText()
+    private val strings = File("src/main/res/values/strings.xml").readText()
 
     private fun rowsOf(kind: AppPermissions.Kind): List<String> =
         AppPermissions.rows(declared.reversed(), { true }, batteryExempt = true)

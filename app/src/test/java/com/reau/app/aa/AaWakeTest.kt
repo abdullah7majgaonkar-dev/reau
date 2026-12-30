@@ -296,7 +296,7 @@ class AaWakeTest {
         val store = File("src/main/java/com/reau/app/settings/SettingsStore.kt").readText()
         assertFalse(store.contains("wake_aa") || store.contains("WAKE_AA"))
         assertFalse(File("src/main/java/com/reau/app/ui").walkTopDown().any { it.isFile && it.readText().contains("exp_wake_aa") })
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             assertFalse(folder, File("src/main/res/$folder/strings.xml").readText().contains("exp_wake_aa"))
         }
     }

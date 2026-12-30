@@ -15,10 +15,7 @@ class TextsFollowTheCodeTest {
     private val docs = File("../docs")
 
     /** The site's language to the folder of the app's texts. */
-    private val folders = mapOf(
-        "pt" to "values-pt", "en" to "values", "es" to "values-es", "it" to "values-it", "de" to "values-de",
-        "fr" to "values-fr", "hi" to "values-hi", "th" to "values-th", "id" to "values-in", "ko" to "values-ko",
-    )
+    private val folders = mapOf("en" to "values")
 
     private fun string(language: String, name: String): String =
         Regex("""<string name="$name"[^>]*>(.*?)</string>""").find(File("src/main/res/${folders.getValue(language)}/strings.xml").readText())?.groupValues?.get(1)

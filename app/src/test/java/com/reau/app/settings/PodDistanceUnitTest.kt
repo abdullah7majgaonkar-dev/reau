@@ -118,7 +118,7 @@ class PodDistanceUnitTest {
 
     @Test
     fun `the texts are in the ten languages, short, and the explanation names the choices as the buttons do`() {
-        val folders = listOf("values", "values-pt", "values-es", "values-it", "values-fr", "values-de", "values-hi", "values-in", "values-th", "values-ko")
+        val folders = listOf("values")
         for (folder in folders) {
             val xml = File("src/main/res/$folder/strings.xml").readText()
             fun text(name: String) = xml.substringAfter("<string name=\"$name\">", "").substringBefore("</string>")

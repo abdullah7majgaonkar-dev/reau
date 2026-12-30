@@ -48,7 +48,6 @@ import com.reau.app.settings.Terms.Block
 import com.reau.app.ui.components.CardAction
 import com.reau.app.ui.components.GoldButton
 import com.reau.app.ui.components.MsIcon
-import com.reau.app.ui.components.PickSheet
 import com.reau.app.ui.components.REauTopBar
 import com.reau.app.ui.components.SupportButton
 import com.reau.app.ui.components.accentTint
@@ -70,11 +69,7 @@ import kotlinx.coroutines.withContext
 fun TermsScreen(gate: Boolean, onAccept: () -> Unit, onDecline: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val appLanguage = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
-    val appText = Terms.languageOf(appLanguage)
-    var picked by rememberSaveable { mutableStateOf(appText.name) }
-    var choosing by remember { mutableStateOf(false) }
-    // Before accepting the rider may read any of the languages; once accepted, only the app's own.
-    val language = if (gate) AppLanguage.entries.firstOrNull { it.name == picked && it in Terms.TEXTS } ?: appText else appText
+    val language = Terms.languageOf(appLanguage)
     val blocks = remember(language) { Terms.load(context, Terms.TEXTS.getValue(language).asset) }
     BackHandler(onBack = if (gate) onDecline else onBack)
     val scroll = rememberScrollState()
@@ -90,34 +85,10 @@ fun TermsScreen(gate: Boolean, onAccept: () -> Unit, onDecline: () -> Unit, onBa
                     .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp).testTag("terms_text"),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (gate) OtherLanguage(stringResource(R.string.terms_other_language)) { choosing = true }
                 blocks.forEach { BlockView(it) }
             }
             if (gate) TermsFoot(readToEnd, Terms.TEXTS.getValue(language), scroll, onAccept, onDecline)
         }
-        if (gate && choosing) {
-            val offered = Terms.TEXTS.keys.toList()
-            PickSheet(
-                stringResource(R.string.terms_other_language),
-                offered.map { stringResource(it.nameRes) to "terms_lang_${it.name.lowercase()}" }, offered.indexOf(language),
-                { choosing = false; picked = offered[it].name }, { choosing = false }, tag = "terms_lang_sheet",
-            )
-        }
-    }
-}
-
-/** The line that opens the list of the languages of the terms: its words in the app's language, a chevron down, 48 dp tall. */
-@Composable
-private fun OtherLanguage(label: String, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        Modifier.heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 4.dp).testTag("terms_other_language"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(label, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), color = accentTint())
-        MsIcon(R.drawable.ic_ms_expand_more, 20.dp, colors.onSurfaceVariant)
     }
 }
 

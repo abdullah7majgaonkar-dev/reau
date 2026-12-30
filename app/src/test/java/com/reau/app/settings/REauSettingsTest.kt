@@ -304,7 +304,7 @@ class REauSettingsTest {
         // The minus at the least stays at the least, the plus at the most stays at the most.
         assertEquals(7, (7 - 1).coerceIn(com.reau.app.weather.RingOptions.SECONDS))
         assertEquals(30, (30 + 1).coerceIn(com.reau.app.weather.RingOptions.SECONDS))
-        for (lang in listOf("values", "values-pt", "values-es")) {
+        for (lang in listOf("values")) {
             val strings = java.io.File("src/main/res/$lang/strings.xml").readText()
             val sub = Regex("""name="info_ring_seconds_sub">([^<]*)<""").find(strings)!!.groupValues[1]
             assertTrue("$lang: $sub", "7" in sub && "30" in sub && "5" !in sub)

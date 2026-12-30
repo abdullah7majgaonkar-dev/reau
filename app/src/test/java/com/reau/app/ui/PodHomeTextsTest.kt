@@ -9,7 +9,7 @@ import org.junit.Test
 
 /** The home screen's shortcuts and the server's touch row say the pod's own words in the pod mode, in the four languages; the panel's words are as they were. */
 class PodHomeTextsTest {
-    private val folders = listOf("values", "values-pt", "values-es", "values-hi", "values-it", "values-th", "values-de", "values-fr", "values-in", "values-ko")
+    private val folders = listOf("values")
 
     private fun string(folder: String, name: String) =
         Regex("""<string name="$name">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$folder/strings.xml").readText())?.groupValues?.get(1)
@@ -23,7 +23,7 @@ class PodHomeTextsTest {
             assertTrue("$f $pod", !text.isNullOrBlank())
             assertNotEquals("$f $pod", string(f, panel), text)
         }
-        for (f in listOf("values", "values-pt", "values-es")) for (n in listOf("tile_aa_screen_sub_pod", "tile_settings_sub_pod")) {
+        for (f in listOf("values")) for (n in listOf("tile_aa_screen_sub_pod", "tile_settings_sub_pod")) {
             val text = string(f, n)!!.lowercase()
             for (bad in listOf("painel", "tablero", "dash", "encaix", "fit", "ajustar")) assertFalse("$f $n says $bad", bad in text)
         }

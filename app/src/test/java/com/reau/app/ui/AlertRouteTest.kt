@@ -106,7 +106,7 @@ class AlertRouteTest {
 
     @Test
     fun `the button's words exist in the three languages and differ from the settings' ones`() {
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val xml = File("src/main/res/$folder/strings.xml").readText()
             val allow = Regex("""<string name="action_allow_alerts">(.*?)</string>""").find(xml)?.groupValues?.get(1)
             val open = Regex("""<string name="action_open_alert_settings">(.*?)</string>""").find(xml)?.groupValues?.get(1)

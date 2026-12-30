@@ -58,7 +58,7 @@ class RainAmountTest {
             if (file != "weather/InfoRing.kt") assertFalse("$file: no mm/h", source.contains("mm/h"))
             assertFalse("$file: no rate", Regex("""\brate\b|rainRate|RATE_""").containsMatchIn(source))
         }
-        for (folder in listOf("values", "values-pt", "values-es")) {
+        for (folder in listOf("values")) {
             val text = File("src/main/res/$folder/strings.xml").readText()
             assertFalse("$folder: no rain rate title", text.contains("title_rain_rate"))
             val info = Regex("""<string name="info_ring_data_rain_info">(.*)</string>""").find(text)!!.groupValues[1]
@@ -103,7 +103,7 @@ class RainAmountTest {
 
     @Test
     fun `the amount is spoken in words in the three languages`() {
-        for ((folder, word) in mapOf("values" to "millimeters of rain", "values-pt" to "milímetros de chuva", "values-es" to "milímetros de lluvia")) {
+        for ((folder, word) in mapOf("values" to "millimeters of rain") {
             val text = File("src/main/res/$folder/strings.xml").readText()
             assertTrue(folder, text.contains("""<string name="weather_rain_amount_cd">%1${'$'}s $word</string>"""))
         }

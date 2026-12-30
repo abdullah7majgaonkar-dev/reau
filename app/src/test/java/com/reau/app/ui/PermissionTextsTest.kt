@@ -30,7 +30,7 @@ class PermissionTextsTest {
             ("LIBRARY" to "perm_library_why")
 
     private val files = listOf("main").flatMap { set ->
-        listOf("values", "values-pt", "values-es").flatMap { folder ->
+        listOf("values").flatMap { folder ->
             File(src, "$set/res/$folder").listFiles { f -> f.name.startsWith("strings") && f.extension == "xml" }.orEmpty().map { folder to it }
         }
     }
@@ -51,7 +51,7 @@ class PermissionTextsTest {
         val classified = catalog.map { it.second }.toSet()
         val unclassified = texts.map { it.second }.toSet() - classified
         assertEquals("texts with no section in AppPermissions: $unclassified", emptySet<String>(), unclassified)
-        for (name in classified) for (folder in listOf("values", "values-pt", "values-es")) {
+        for (name in classified) for (folder in listOf("values")) {
             assertTrue("$folder/$name", texts.any { it.first == folder && it.second == name })
         }
     }
@@ -70,7 +70,7 @@ class PermissionTextsTest {
 
     @Test
     fun `the opening line of the screen is one sentence of at most 33 words`() {
-        for ((name, limit) in strict) for (folder in listOf("values", "values-pt", "values-es")) {
+        for ((name, limit) in strict) for (folder in listOf("values")) {
             val text = texts.firstOrNull { it.first == folder && it.second == name }?.third ?: stringsOf(folder, name)
             assertTrue("$folder/$name: ${sentences(text)} sentences", sentences(text) <= limit.sentences)
             assertTrue("$folder/$name: ${words(text)} words", words(text) <= limit.words)
