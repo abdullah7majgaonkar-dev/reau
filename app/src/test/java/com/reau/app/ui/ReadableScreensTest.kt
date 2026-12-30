@@ -43,7 +43,7 @@ class ReadableScreensTest {
         val warning = source("ui/MainParts.kt").substringAfter("Warning.NAME_NEEDED ->").substringBefore("tag = \"dash_name_warning\"")
         assertTrue(warning.contains("R.string.action_open_bike_data_short"))
         assertTrue(warning.contains("extras.onOpenWifi"))
-        for ((folder, page) in listOf("values" to "Bike data") {
+        for ((folder, page) in listOf("values" to "Bike data")) {
             val strings = File("src/main/res/$folder/strings.xml").readText()
             fun text(name: String) = Regex("""<string name="$name">([^<]*)</string>""").find(strings)!!.groupValues[1]
             assertTrue("$folder: the button", text("action_open_bike_data_short").endsWith(page))

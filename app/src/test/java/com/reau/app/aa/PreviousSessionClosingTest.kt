@@ -318,7 +318,7 @@ class PreviousSessionClosingTest {
     fun `the closing texts tell the truth in both languages and never suggest a force stop`() {
         val src = listOf(File("src"), File("app/src")).first { File(it, "main/res").isDirectory }
         val keys = listOf("headline_android_auto_closing_previous", "sub_closing_previous", "aa_closing_previous_warning", "notif_text_closing_previous", "warn_closing_previous_title", "link_closing_previous", "notif_title_closing_previous")
-        for ((folder, force) in listOf("values" to Regex("force", RegexOption.IGNORE_CASE)) {
+        for ((folder, force) in listOf("values" to Regex("force", RegexOption.IGNORE_CASE))) {
             val text = File(src, "main/res/$folder/strings.xml").readText()
             for (key in keys) {
                 val found = Regex("""<string name="$key">(.*?)</string>""").find(text)

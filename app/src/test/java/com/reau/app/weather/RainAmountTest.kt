@@ -103,7 +103,7 @@ class RainAmountTest {
 
     @Test
     fun `the amount is spoken in words in the three languages`() {
-        for ((folder, word) in mapOf("values" to "millimeters of rain") {
+        for ((folder, word) in mapOf("values" to "millimeters of rain")) {
             val text = File("src/main/res/$folder/strings.xml").readText()
             assertTrue(folder, text.contains("""<string name="weather_rain_amount_cd">%1${'$'}s $word</string>"""))
         }

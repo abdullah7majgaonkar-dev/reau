@@ -80,7 +80,7 @@ class IdleLockIsWiredTest {
 
     @Test
     fun `the text of the switch says the screen goes into REau's lock instead of turning off`() {
-        for ((folder, words) in listOf("values" to "goes into REau") {
+        for ((folder, words) in listOf("values" to "goes into REau")) {
             val text = Regex("""<string name="lock_mode_info">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$folder/strings.xml").readText())!!.groupValues[1]
             assertTrue("$folder: $text", words in text)
         }

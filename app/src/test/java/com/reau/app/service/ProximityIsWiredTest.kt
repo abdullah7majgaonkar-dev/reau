@@ -215,7 +215,7 @@ class ProximityIsWiredTest {
     @Test
     fun `the text of the switch says the pocket, in the three languages`() {
         for ((folder, words) in // 0.4.1: the pocket is the proximity sensor OR the light (the plan B), so the text says what the rider sees, not which sensor did it.
-        listOf("values" to "in a pocket the screen goes off or black without locking the phone") {
+        listOf("values" to "in a pocket the screen goes off or black without locking the phone")) {
             val text = Regex("""<string name="lock_mode_info">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$folder/strings.xml").readText())!!.groupValues[1]
             assertTrue("$folder: $text", words in text)
         }
