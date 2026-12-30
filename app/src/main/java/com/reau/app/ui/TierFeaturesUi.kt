@@ -111,9 +111,14 @@ private fun clockSpotLabelRes(spot: DashVisualStyle.ClockSpot): Int = when (spot
 
 private fun accentLookLabelRes(look: DashVisualStyle.AccentLook): Int = when (look) {
     DashVisualStyle.AccentLook.AMBER -> R.string.tier_look_amber
+    DashVisualStyle.AccentLook.GOLD -> R.string.ds_look_gold
     DashVisualStyle.AccentLook.ICE_WHITE -> R.string.tier_look_white
     DashVisualStyle.AccentLook.EMERALD -> R.string.tier_look_emerald
     DashVisualStyle.AccentLook.CYAN -> R.string.tier_look_cyan
+    DashVisualStyle.AccentLook.MINT -> R.string.ds_look_mint
+    DashVisualStyle.AccentLook.ROSE -> R.string.ds_look_rose
+    DashVisualStyle.AccentLook.LIME -> R.string.ds_look_lime
+    DashVisualStyle.AccentLook.ORANGE -> R.string.ds_look_orange
     DashVisualStyle.AccentLook.CRIMSON -> R.string.tier_look_crimson
 }
 

@@ -28,8 +28,21 @@ object SettingsSearch {
         Item(Target.RIDER_NAME, listOf("rider", "name", "welcome", "profile")),
         Item(Target.APP_COLOR, listOf("color", "colour", "theme", "accent", "gold", "blue", "emerald")),
         Item(Target.SEMICIRCLE_MODE, listOf("semicircle", "semi", "dome", "round", "screen", "layout", "fit")),
-        Item(Target.DASH_STYLE, listOf("clock", "spot", "gauge", "speed", "dash", "badge", "color")),
-        Item(Target.GREETING, listOf("greeting", "startup", "welcome", "message", "duration", "banner")),
+        Item(
+            Target.DASH_STYLE,
+            listOf(
+                "clock", "spot", "gauge", "speed", "speedometer", "dash", "badge", "color",
+                "display", "style", "calibration", "bezel", "cyan", "lcd", "neon", "glass",
+                "chips", "rally", "overspeed",
+            ),
+        ),
+        Item(
+            Target.GREETING,
+            listOf(
+                "greeting", "startup", "welcome", "message", "duration", "banner",
+                "opening", "silhouette", "himalayan", "guerrilla", "bear",
+            ),
+        ),
         Item(Target.QUIET_RIDING, listOf("quiet", "dnd", "do not disturb", "silence", "notifications")),
         Item(Target.RIDER_PROFILE, listOf("papers", "insurance", "puc", "rc", "license", "medical", "ice", "blood", "digilocker", "mparivahan")),
         Item(Target.FUEL_COST, listOf("fuel", "cost", "mileage", "petrol", "km/l", "csv", "expense")),

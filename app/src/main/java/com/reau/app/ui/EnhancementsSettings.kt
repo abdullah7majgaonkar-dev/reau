@@ -198,7 +198,7 @@ internal fun RiderWelcomeGroup(s: REauSettings, change: (REauSettings) -> Unit) 
         )
     }
     if (showGreetingStyle) {
-        GreetingAndDashStyleDialog(s, change) { showGreetingStyle = false }
+        DisplayStylesDialog(s, change) { showGreetingStyle = false }
     }
     if (showQuiet) {
         QuietRidingDialog(s, change) { showQuiet = false }

@@ -477,7 +477,44 @@ internal class LiveSides(
             badgeWelcome != null -> badgeWelcome
             else -> null
         }
+        val settingsNow = tuned
+        val isWelcome = !badgeWaiting && !badgeStale && badgeWelcome != null
+        compositor.setWelcomeStyle(
+            isWelcome = isWelcome,
+            style = settingsNow?.dashOpeningStyle ?: com.reau.app.video.DashVisualStyle.DashOpeningStyle.TEXT_ONLY,
+            colorArgb = (settingsNow?.dashAccentLook ?: com.reau.app.video.DashVisualStyle.AccentLook.AMBER).argb,
+        )
         compositor.setStaleBadge(text, leavesWithPicture = badgeWaiting)
+    }
+
+    private fun syncDashHud(settings: REauSettings) {
+        if (!started || wallpaper) return
+        val nowTime = java.time.LocalTime.now()
+        val nowDate = java.time.LocalDate.now()
+        val bm = appContext.getSystemService(android.os.BatteryManager::class.java)
+        val rawBattery = bm?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)
+        val batteryPct = rawBattery?.takeIf { it in 0..100 }
+        val speedKmh = navSpeed.kmhAt(android.os.SystemClock.elapsedRealtime())?.toInt()?.coerceAtLeast(0)
+        val hud = com.reau.app.video.DashVisualStyle.DashHudState(
+            semicircleMask = settings.semicircleMode.usesArcMask,
+            calibrationFrame = settings.dashCalibrationFrame,
+            clockEnabled = settings.dashClockEnabled,
+            clockSpot = settings.dashClockSpot,
+            clockLook = settings.dashClockLook,
+            clock24h = settings.dashClock24h,
+            clockSeconds = settings.dashClockSeconds,
+            clockShowDate = settings.dashClockShowDate,
+            clockShowBattery = settings.dashClockShowBattery,
+            speedLook = settings.dashSpeedLook,
+            speedLimitKmh = settings.dashSpeedLimitKmh,
+            accentLook = settings.dashAccentLook,
+            timeText = com.reau.app.video.DashVisualStyle.formatClockText(nowTime, settings.dashClock24h, settings.dashClockSeconds),
+            dateText = com.reau.app.video.DashVisualStyle.formatDateText(nowDate),
+            batteryPercent = batteryPct,
+            speedKmh = speedKmh,
+            imperial = navImperial(),
+        )
+        compositor.setHudLayer(hud)
     }
 
     // The distances to the dash in miles and feet or in metres: what the dash says it is set to, else the country of the phone's own locales (not the app's language); said in the log when it changes.
@@ -813,8 +850,17 @@ internal class LiveSides(
             if (started) {
                 compositor.setOverlay(it.overlay)
                 compositor.setButtonOverlay(it.buttonLook)
-                compositor.setSemicircleMask(it.semicircleMode.usesArcMask)
                 compositor.setBadgeColor(it.dashAccentLook.argb)
+                syncDashHud(it)
+            }
+        }
+        if (started && !wallpaper) {
+            scope.launch {
+                while (isActive) {
+                    tuned?.let { syncDashHud(it) }
+                    val fast = tuned?.let { it.dashClockEnabled && it.dashClockSeconds || it.dashSpeedLook != com.reau.app.video.DashVisualStyle.SpeedLook.OFF } == true
+                    delay(if (fast) 1_000L else 10_000L)
+                }
             }
         }
         if (started && receiver != null) {
@@ -1773,9 +1819,7 @@ internal class LiveSides(
             }
             if (LiveTuning.Step.BAR_MAP in steps) followBarMap(say = true)
             if (LiveTuning.Step.REFIT in steps) shown.changed(fitOf(settings))
-            if (!wallpaper && before.semicircleMode.usesArcMask != settings.semicircleMode.usesArcMask) {
-                compositor.setSemicircleMask(settings.semicircleMode.usesArcMask)
-            }
+            if (!wallpaper) syncDashHud(settings)
             if (!wallpaper && before.dashAccentLook != settings.dashAccentLook) compositor.setBadgeColor(settings.dashAccentLook.argb)
             // A burst of changes opens one session, [SessionSettle.IN_USE_MS] after the last, with its values.
             if (LiveTuning.Step.NEW_ANDROID_AUTO_SESSION in steps) {

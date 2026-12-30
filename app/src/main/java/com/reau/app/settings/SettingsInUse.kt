@@ -49,6 +49,9 @@ object SettingsInUse {
         "riderName", "welcomeRider", "accentColor", "semicircleMode",
         "greetingTemplate", "greetingDurationSec", "quietRiding", "dashClockSpot", "dashAccentLook",
         "crashDetection", "rainAlerts",
+        "dashTheme", "dashClockEnabled", "dashClockLook", "dashClock24h", "dashClockSeconds",
+        "dashClockShowDate", "dashClockShowBattery", "dashSpeedLook", "dashSpeedLimitKmh",
+        "dashCalibrationFrame", "dashOpeningStyle",
     )
 
     fun line(settings: REauSettings): String {

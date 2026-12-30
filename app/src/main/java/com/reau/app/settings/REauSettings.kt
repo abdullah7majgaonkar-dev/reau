@@ -415,6 +415,29 @@ data class REauSettings(
     val crashDetection: Boolean = false,
     /** Shows rain-soon alerts in the Rider Hub / Weather tools. */
     val rainAlerts: Boolean = true,
+    /** One-tap preset theme styling ClockSpot, SpeedLook, accent color, and startup bike card together. */
+    val dashTheme: com.reau.app.video.DashVisualStyle.DashTheme = com.reau.app.video.DashVisualStyle.DashTheme.CUSTOM,
+    /** Shows the live ClockSpot pill overlay on the Tripper Dash glass. */
+    val dashClockEnabled: Boolean = false,
+    /** Visual style of the live ClockSpot overlay. */
+    val dashClockLook: com.reau.app.video.DashVisualStyle.ClockLook = com.reau.app.video.DashVisualStyle.ClockLook.CLASSIC,
+    /** 24-hour clock format when true, 12-hour AM/PM when false. */
+    val dashClock24h: Boolean = true,
+    /** Displays seconds inside the live ClockSpot overlay. */
+    val dashClockSeconds: Boolean = false,
+    /** Displays short day/month date alongside time in the ClockSpot overlay. */
+    val dashClockShowDate: Boolean = false,
+    /** Displays phone battery percentage with amber/red low-battery tint in the ClockSpot overlay. */
+    val dashClockShowBattery: Boolean = true,
+    /** Live speedometer pill style driven by existing navigation speed (OFF by default). */
+    val dashSpeedLook: com.reau.app.video.DashVisualStyle.SpeedLook = com.reau.app.video.DashVisualStyle.SpeedLook.OFF,
+    /** Silent overspeed threshold in km/h (0 = off, 30..200 = tint speed red above threshold). */
+    val dashSpeedLimitKmh: Int = 0,
+    /** Draws a crisp cyan safe-area calibration arc around the visible curved dome boundary. */
+    val dashCalibrationFrame: Boolean = false,
+    /** Vector motorcycle silhouette card shown during the startup welcome banner. */
+    val dashOpeningStyle: com.reau.app.video.DashVisualStyle.DashOpeningStyle =
+        com.reau.app.video.DashVisualStyle.DashOpeningStyle.TEXT_ONLY,
 ) {
     /** The size the stream's encoder is built for: [videoFrame] after [sanitized] (528x304; the dash's own 526x300 only after the fall back, when no encoder takes 528x304). */
     val frameSize: DashConfig.FrameSize

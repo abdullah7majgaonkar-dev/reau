@@ -479,9 +479,24 @@ class DashCompositor(private val log: (String) -> Unit) {
      * notice); null takes it off. With [leavesWithPicture] it also goes by itself the moment the next picture of Android Auto is latched.
      */
     private var badgeColorArgb: Int = com.reau.app.video.DashVisualStyle.AccentLook.AMBER.argb
+    private var badgeIsWelcome: Boolean = false
+    private var badgeOpeningStyle: com.reau.app.video.DashVisualStyle.DashOpeningStyle =
+        com.reau.app.video.DashVisualStyle.DashOpeningStyle.TEXT_ONLY
+    private var hudState: com.reau.app.video.DashVisualStyle.DashHudState? = null
 
     /** Updates the text color used for the dash welcome/status badge pill. */
     fun setBadgeColor(colorArgb: Int) = onGlThread(wait = false) {
+        badgeColorArgb = colorArgb
+    }
+
+    /** Configures whether the next badge call renders a custom vector bike startup card. */
+    fun setWelcomeStyle(
+        isWelcome: Boolean,
+        style: com.reau.app.video.DashVisualStyle.DashOpeningStyle,
+        colorArgb: Int,
+    ) = onGlThread(wait = false) {
+        badgeIsWelcome = isWelcome
+        badgeOpeningStyle = style
         badgeColorArgb = colorArgb
     }
 
@@ -493,7 +508,14 @@ class DashCompositor(private val log: (String) -> Unit) {
             if (text == null) {
                 gl.setBadge(null)
             } else {
-                val picture = StaleBadgeInk.render(text, badgeColorArgb)
+                val picture = if (
+                    !leavesWithPicture && badgeIsWelcome &&
+                    badgeOpeningStyle != com.reau.app.video.DashVisualStyle.DashOpeningStyle.TEXT_ONLY
+                ) {
+                    DashHudRenderer.renderWelcomeCard(text, badgeOpeningStyle, badgeColorArgb)
+                } else {
+                    StaleBadgeInk.render(text, badgeColorArgb)
+                }
                 gl.setBadge(picture)
                 picture.recycle()
             }
@@ -506,20 +528,33 @@ class DashCompositor(private val log: (String) -> Unit) {
 
     /** Enables or disables the curved upper-corner semicircle mask over the bike display video. */
     fun setSemicircleMask(enabled: Boolean) = onGlThread(wait = false) {
-        if (enabled == semicircleMask) return@onGlThread
-        semicircleMask = enabled
+        val next = (hudState ?: com.reau.app.video.DashVisualStyle.DashHudState()).copy(semicircleMask = enabled)
+        applyHudLayer(next)
+    }
+
+    /** Uploads the unified full-frame overlay (mask + calibration outline + ClockSpot + SpeedLook). */
+    fun setHudLayer(state: com.reau.app.video.DashVisualStyle.DashHudState?) = onGlThread(wait = false) {
+        applyHudLayer(state)
+    }
+
+    private fun applyHudLayer(state: com.reau.app.video.DashVisualStyle.DashHudState?) {
+        val active = state?.hasAnyLayer == true
+        if (state == hudState && active == semicircleMask) return
+        hudState = state
+        semicircleMask = active
         runCatching {
-            if (!enabled) {
+            if (!active || state == null) {
                 gl.setSemicircleMask(null)
             } else {
-                val picture = SemicircleMask.render(area.width, area.height)
+                val picture = DashHudRenderer.renderLayer(area.width, area.height, state)
                 gl.setSemicircleMask(picture)
                 picture.recycle()
             }
         }.onFailure {
             semicircleMask = false
+            hudState = null
             gl.setSemicircleMask(null)
-            log("compositor: the semicircle mask failed and is off: $it")
+            log("compositor: the dash HUD layer failed and is off: $it")
         }
         redrawSoon()
     }

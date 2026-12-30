@@ -403,6 +403,26 @@ class SettingsStore(
             ),
             crashDetection = prefs.getBoolean(KEY_CRASH_DETECTION, defaults.crashDetection),
             rainAlerts = prefs.getBoolean(KEY_RAIN_ALERTS, defaults.rainAlerts),
+            dashTheme = com.reau.app.video.DashVisualStyle.DashTheme.fromStorage(
+                prefs.getString(KEY_DASH_THEME, defaults.dashTheme.name),
+            ),
+            dashClockEnabled = prefs.getBoolean(KEY_DASH_CLOCK_ENABLED, defaults.dashClockEnabled),
+            dashClockLook = com.reau.app.video.DashVisualStyle.ClockLook.fromStorage(
+                prefs.getString(KEY_DASH_CLOCK_LOOK, defaults.dashClockLook.name),
+            ),
+            dashClock24h = prefs.getBoolean(KEY_DASH_CLOCK_24H, defaults.dashClock24h),
+            dashClockSeconds = prefs.getBoolean(KEY_DASH_CLOCK_SECONDS, defaults.dashClockSeconds),
+            dashClockShowDate = prefs.getBoolean(KEY_DASH_CLOCK_DATE, defaults.dashClockShowDate),
+            dashClockShowBattery = prefs.getBoolean(KEY_DASH_CLOCK_BATTERY, defaults.dashClockShowBattery),
+            dashSpeedLook = com.reau.app.video.DashVisualStyle.SpeedLook.fromStorage(
+                prefs.getString(KEY_DASH_SPEED_LOOK, defaults.dashSpeedLook.name),
+            ),
+            dashSpeedLimitKmh = prefs.getInt(KEY_DASH_SPEED_LIMIT, defaults.dashSpeedLimitKmh)
+                .coerceIn(com.reau.app.video.DashVisualStyle.SPEED_LIMIT_RANGE),
+            dashCalibrationFrame = prefs.getBoolean(KEY_DASH_CALIBRATION, defaults.dashCalibrationFrame),
+            dashOpeningStyle = com.reau.app.video.DashVisualStyle.DashOpeningStyle.fromStorage(
+                prefs.getString(KEY_DASH_OPENING_STYLE, defaults.dashOpeningStyle.name),
+            ),
         ).sanitized(debugBuild)
     }
 
@@ -567,6 +587,17 @@ class SettingsStore(
             putString(KEY_DASH_ACCENT_LOOK, s.dashAccentLook.name)
             putBoolean(KEY_CRASH_DETECTION, s.crashDetection)
             putBoolean(KEY_RAIN_ALERTS, s.rainAlerts)
+            putString(KEY_DASH_THEME, s.dashTheme.name)
+            putBoolean(KEY_DASH_CLOCK_ENABLED, s.dashClockEnabled)
+            putString(KEY_DASH_CLOCK_LOOK, s.dashClockLook.name)
+            putBoolean(KEY_DASH_CLOCK_24H, s.dashClock24h)
+            putBoolean(KEY_DASH_CLOCK_SECONDS, s.dashClockSeconds)
+            putBoolean(KEY_DASH_CLOCK_DATE, s.dashClockShowDate)
+            putBoolean(KEY_DASH_CLOCK_BATTERY, s.dashClockShowBattery)
+            putString(KEY_DASH_SPEED_LOOK, s.dashSpeedLook.name)
+            putInt(KEY_DASH_SPEED_LIMIT, s.dashSpeedLimitKmh)
+            putBoolean(KEY_DASH_CALIBRATION, s.dashCalibrationFrame)
+            putString(KEY_DASH_OPENING_STYLE, s.dashOpeningStyle.name)
         }
     }
 
@@ -729,6 +760,17 @@ class SettingsStore(
         private const val KEY_DASH_ACCENT_LOOK = "dash_accent_look"
         private const val KEY_CRASH_DETECTION = "crash_detection"
         private const val KEY_RAIN_ALERTS = "rain_alerts"
+        private const val KEY_DASH_THEME = "dash_theme"
+        private const val KEY_DASH_CLOCK_ENABLED = "dash_clock_enabled"
+        private const val KEY_DASH_CLOCK_LOOK = "dash_clock_look"
+        private const val KEY_DASH_CLOCK_24H = "dash_clock_24h"
+        private const val KEY_DASH_CLOCK_SECONDS = "dash_clock_seconds"
+        private const val KEY_DASH_CLOCK_DATE = "dash_clock_show_date"
+        private const val KEY_DASH_CLOCK_BATTERY = "dash_clock_show_battery"
+        private const val KEY_DASH_SPEED_LOOK = "dash_speed_look"
+        private const val KEY_DASH_SPEED_LIMIT = "dash_speed_limit_kmh"
+        private const val KEY_DASH_CALIBRATION = "dash_calibration_frame"
+        private const val KEY_DASH_OPENING_STYLE = "dash_opening_style"
         private const val KEY_RESUME_AFTER_KILL = "resume_after_kill"
         private const val KEY_QUIET_REACTION = "quiet_reaction"
         private const val KEY_STRONGER_VIDEO = "stronger_video"
