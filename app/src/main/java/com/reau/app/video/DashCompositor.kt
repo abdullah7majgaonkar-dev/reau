@@ -538,12 +538,12 @@ class DashCompositor(private val log: (String) -> Unit) {
     }
 
     private fun applyHudLayer(state: com.reau.app.video.DashVisualStyle.DashHudState?) {
-        val active = state?.hasAnyLayer == true
+        val active = state != null && state.hasAnyLayer
         if (state == hudState && active == semicircleMask) return
         hudState = state
         semicircleMask = active
         runCatching {
-            if (!active || state == null) {
+            if (state == null || !state.hasAnyLayer) {
                 gl.setSemicircleMask(null)
             } else {
                 val picture = DashHudRenderer.renderLayer(area.width, area.height, state)
