@@ -1573,7 +1573,7 @@
     <string name="tier_im_ok">Je vais bien - Annuler</string>
     <string name="tier_look_amber">Ambre</string>
     <string name="tier_look_crimson">Cramoisi</string>
-    <string name="tier_look_cyan">Cyan</string>
+    <string name="tier_look_cyan">Cyan vif</string>
     <string name="tier_look_emerald">Émeraude</string>
     <string name="tier_look_white">Blanc glace</string>
     <string name="tier_medical_notes">Allergies ou notes médicales</string>
@@ -1618,11 +1618,11 @@
     <string name="tier_search_empty">Aucun réglage trouvé</string>
     <string name="tier_search_hint">Rechercher...</string>
     <string name="tier_share_card">Partager</string>
-    <string name="tier_sms_ice">SMS ICE</string>
+    <string name="tier_sms_ice">SMS d\'urgence</string>
     <string name="tier_sos_sms_body">Alerte sécurité REau : merci de prendre de mes nouvelles.</string>
     <string name="perm_dnd_title">Accès Ne pas déranger</string>
     <string name="perm_dnd_why">Optionnel, pour Conduite sereine : active Ne pas déranger pendant la conduite et rétablit ensuite.</string>
-    <string name="perm_vibrate_title">Vibration</string>
+    <string name="perm_vibrate_title">Vibreur</string>
     <string name="perm_vibrate_why">Optionnel, pour Détection de chute : vibre pendant le compte à rebours pour pouvoir annuler.</string>
     <!-- Dash Display Styles (Option C) -->
     <string name="ds_calibration_sub">Trace un arc cyan au bord visible pour régler sur la moto</string>
@@ -1635,15 +1635,15 @@
     <string name="ds_clock_enable">Afficher ClockSpot</string>
     <string name="ds_clock_glass">Verre</string>
     <string name="ds_clock_lcd">LCD</string>
-    <string name="ds_clock_minimal">Minimal</string>
+    <string name="ds_clock_minimal">Épuré</string>
     <string name="ds_clock_neon">Néon</string>
     <string name="ds_clock_seconds">Afficher les secondes</string>
     <string name="ds_clock_section">ClockSpot sur l\'écran</string>
     <string name="ds_look_gold">Or</string>
     <string name="ds_look_lime">Citron vert</string>
     <string name="ds_look_mint">Menthe</string>
-    <string name="ds_look_orange">Orange</string>
-    <string name="ds_look_rose">Rose</string>
+    <string name="ds_look_orange">Orangé</string>
+    <string name="ds_look_rose">Rosé</string>
     <string name="ds_open_bear">Bear 650</string>
     <string name="ds_open_guerrilla">Guerrilla 450</string>
     <string name="ds_open_himalayan">Himalayan 450</string>
